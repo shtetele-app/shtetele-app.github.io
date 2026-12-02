@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<script src="/shab.js?v=225"></script>
+<meta name="theme-color" content="#0b1030">
+<title>אידישע מעפ · שטעטעלע</title>
+<link rel="stylesheet" href="./vendor/maplibre5.css?v=524">
+<link rel="stylesheet" href="./map.css?v=234ex237n238l239rz307z2">
+<script src="./i18n.js?v=225x237y4y5"></script>
+</head>
+<body class="v201 v202 v203 v204 v205 v213">
+<div id="map" aria-label="מעפ"></div>
+<div id="start" class="start" role="dialog" aria-label="מעפ">
+  <div class="sbg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="shead"><a href="/" class="sback" aria-label="צוריק">›</a><div class="stitle"><b>מעפ</b><small>די גאנצע וועלט · אויף אידיש</small></div><button type="button" class="sset" data-st="set" aria-label="סעטינגס">⚙️</button></div>
+  <div class="sboxes">
+    <button class="sbox s-map" type="button" data-st="map">
+      <span class="sic"><svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><defs><linearGradient id="sgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf2ff"/><stop offset="1" stop-color="#6d7bff"/></linearGradient></defs><circle cx="32" cy="32" r="21" fill="none" stroke="url(#sgM)" stroke-width="3.2"/><ellipse cx="32" cy="32" rx="9" ry="21" fill="none" stroke="url(#sgM)" stroke-width="2.2" opacity=".85"/><path d="M12.5 25h39M12.5 39h39" stroke="url(#sgM)" stroke-width="2.2" opacity=".85"/><ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.4" transform="rotate(-18 32 32)"/><path d="M44 9c-4.4 0-8 3.4-8 7.7C36 22.5 44 30 44 30s8-7.5 8-13.3C52 12.4 48.4 9 44 9z" fill="#ffd38a" stroke="#0b1030" stroke-width="1.6"/><circle cx="44" cy="17" r="2.8" fill="#0b1030"/></svg></span>
+      <span class="stx"><b>מעפ</b><small>די גאנצע וועלט · זוכן אלעס · שולן, מקוואות, כשר, בתי חב"ד · זמנים · 🚗 פארן</small></span><span class="sgo" aria-hidden="true">‹</span>
+    </button>
+    <button class="sbox s-travel" type="button" data-st="travel">
+      <span class="sic"><svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><defs><linearGradient id="sgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd38a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><rect x="12" y="22" width="40" height="30" rx="7" fill="none" stroke="url(#sgT)" stroke-width="3.2"/><path d="M24 22v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5" fill="none" stroke="url(#sgT)" stroke-width="3.2"/><path d="M12 34h40" stroke="url(#sgT)" stroke-width="2.4" opacity=".7"/><circle cx="32" cy="34" r="3" fill="#ffd38a"/><path d="M6 46c10 9 42 9 52-4" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M57 39l3 4-5 1z" fill="#ffffff" fill-opacity=".7"/></svg></span>
+      <span class="stx"><b>רייזע</b><small>רייזע-פלאנער · האטעלן · הכנסת אורחים · כשר · פלייטס · פרעגט טאב פאר א פולע פלאן</small></span><span class="sgo" aria-hidden="true">‹</span>
+    </button>
+    <button class="sbox s-hist" type="button" data-st="hist">
+      <span class="sic"><svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><defs><linearGradient id="sgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#c8862a"/></linearGradient></defs><path d="M14 12h30a6 6 0 0 1 6 6v34H20a6 6 0 0 1-6-6z" fill="none" stroke="url(#sgH)" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 52a6 6 0 0 0 6-6V40H44v6a6 6 0 0 0 6 6" fill="none" stroke="url(#sgH)" stroke-width="3"/><path d="M22 24h20M22 31h20M22 38h14" stroke="url(#sgH)" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="56" r="3" fill="#ffd38a"/><path d="M6 56h52" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/></svg></span>
+      <span class="stx"><b>היסטאריע</b><small>די וועלט לויט די צייטן · פון אדם הראשון ביז היינט · א טיימליין</small></span><span class="sgo" aria-hidden="true">‹</span>
+    </button>
+  </div>
+  <button class="sdir" type="button" data-st="dir"><span>📍</span> מיינע אדרעסן <small>🏠 היים · 💼 ארבעט · ⭐ · א וועג פון דא</small></button>
+</div>
+<script>(function(){var s=document.getElementById('start');if(/[#&](trip|pt|list)=/.test(location.hash||''))s.hidden=true;})();</script>
+
+<div id="loading"><div class="spin"></div><div id="ltxt">לאדט די מעפ…</div></div>
+
+<header id="top">
+  <form id="sform" role="search" autocomplete="off">
+    <a id="back2" href="/" aria-label="צוריק">›</a>
+    <input id="q" type="search" dir="auto" enterkeyhint="search" placeholder="זוכט א שטאט, גאס, שול, כשר…" aria-label="זוכן">
+    <button id="qx" type="button" aria-label="אויסמעקן" hidden>✕</button>
+    <button id="qgo" type="submit" aria-label="זוכן"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button id="dirbtn" type="button" aria-label="א וועג פון דא אהין"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z" fill="currentColor"/><path d="M9 15v-3.2a1.8 1.8 0 0 1 1.8-1.8H15m-2.2-2.4L15.4 10l-2.6 2.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="results" hidden></div>
+  </form>
+  <div id="chips" role="group" aria-label="ערטער">
+    <button class="chip hch" id="hchip" type="button">✡ הכשר ▾</button>
+    <button class="chip on" data-c="f" style="--c:#d9480f"><span class="ci">🍽️</span>עסן</button>
+    <button class="chip on" data-c="g" style="--c:#2b8a3e"><span class="ci">🛒</span>גראסערי</button>
+    <button class="chip on" data-c="b" style="--c:#b7791f"><span class="ci">🥖</span>בעקעריי</button>
+    <button class="chip on" data-c="m" style="--c:#c92a2a"><span class="ci">🍴</span>רעסטוראנטן</button>
+    <button class="chip" data-c="s" style="--c:#1c64b8"><span class="ci">🕍</span>שולן</button>
+    <button class="chip" data-c="k" style="--c:#0b8f8f"><span class="ci">💧</span>מקוואות</button>
+    <button class="chip mkc" id="mkchip" type="button" hidden style="--c:#0b8f8f">💧 אלע ▾</button>
+    <button class="chip" data-c="z" style="--c:#7b2cbf"><span class="ci">🕯️</span>קברי צדיקים</button>
+    <button class="chip" data-c="h" style="--c:#e8590c"><span class="ci">🏠</span>הכנסת אורחים</button>
+    <button class="chip" data-c="c" style="--c:#5c5470"><span class="ci">🌳</span>בית החיים</button>
+    <button class="chip grey" data-c="u" style="--c:#9a94a8"><span class="ci">❔</span>נישט קאנפירמט</button>
+  </div>
+  <div id="fbar" hidden><button id="ftog" type="button" hidden></button><span id="fdots"></span></div>
+</header>
+
+<div id="hint" hidden></div>
+<div id="addbar" hidden><span>🧳 <b>צולייגן:</b> זוכט אויבן, אדער האלט דעם פינגער אויף די מעפ</span><button id="addx" type="button">פארטיג</button></div>
+<div id="rbar" hidden><span id="rtxt"></span><button id="rx" type="button" aria-label="אויסמעקן דעם וועג">✕</button></div>
+
+<div id="fabs">
+  <button id="rep" class="fab rep" type="button" aria-label="ריפארטן טרעפיק">🚩</button>
+  <button id="sat" class="fab" type="button" aria-label="סאטעליט"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5z" fill="currentColor" opacity=".9"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  <button id="world" class="fab" type="button" aria-label="די גאנצע וועלט"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button id="loc" class="fab" type="button" aria-label="וואו בין איך"><span class="locd"></span></button>
+</div>
+
+<nav id="bbar" aria-label="מעניו">
+  <button id="list" type="button"><span class="bi">⭐</span><span class="bl">מיינע ליסטס</span></button>
+  <button id="trip" type="button"><span class="bi">🧳</span><span class="bl">רייזע</span></button>
+  <button id="drv" type="button"><span class="bi">🚗</span><span class="bl">פארן</span></button>
+  <button id="zmb" type="button"><span class="bi">🕰️</span><span class="bl">זמנים</span></button>
+  <button id="dist" type="button"><span class="bi">📏</span><span class="bl">ווי ווייט</span></button>
+</nav>
+
+<section id="sheet" hidden aria-live="polite">
+  <button id="sclose" type="button" aria-label="פארמאכן">✕</button>
+  <div id="sbody"></div>
+</section>
+
+<div id="toast" hidden></div>
+<div id="satattr" hidden>Imagery: USGS/USDA · Sentinel-2 cloudless 2016 by EOX (CC BY 4.0), Copernicus data</div>
+
+<script>window.MAPV='223y5y6';</script>
+<script src="./vendor/maplibre5.js?v=524"></script>
+<script src="./vendor/tzlookup.js?v=225"></script>
+<script src="./zmanim.js?v=225"></script>
+<script src="./yistreets.js?v=yi6"></script>
+<script src="./map.js?v=225rz307z2y4y5"></script>
+<script src="./route.js?v=234ey4y5"></script>
+<script src="./yoel.js?v=227y4y5"></script>
+<script src="./travel.js?v=234ex237y4y5"></script>
+<script src="./alerts.js?v=227y4y5"></script>
+<script src="./hist.js?v=225y4y5"></script>
+<script src="./nav.js?v=234ez2y4y5"></script>
+<script src="./more.js?v=227y4y5"></script>
+<script src="./drive2.js?v=225y4y5"></script>
+<script src="./offline.js?v=225y4y5"></script>
+<script src="./signs.js?v=225y4y5"></script>
+<script src="./boxes.js?v=233y4y5"></script>
+<script src="/vs.js?v=237"></script>
+<script src="./tlist.js?v=234y4y5"></script><!-- v234 flights: book it for me, no outside link, no price; v233 flights + hotels as a list (Yiddish) -->
+<script src="./wtraffic.js?v=234ey4y5"></script><!-- v232 world traffic: government feeds only (no commercial traffic provider) -->
+</body>
+</html>
+
