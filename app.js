@@ -1,5 +1,5 @@
 /* static-host shim: former /api queries answered from static snapshots */
-(function(){const of=window.fetch.bind(window);window.fetch=function(u,o){try{const s=typeof u==='string'?u:(u&&u.url)||'';if(s.startsWith('/api/chok?')){const q=new URLSearchParams(s.split('?')[1]);return of('/api/chok/'+q.get('i')+'-'+q.get('d')+'.json',o)}
+(function(){const of=window.fetch.bind(window);window.fetch=function(u,o){try{const s=typeof u==='string'?u:(u&&u.url)||'';if(s.startsWith('/api/chok?')){const q=new URLSearchParams(s.split('?')[1]);let i=q.get('i');if(i===null){const p=(q.get('p')||'').toLowerCase().replace(/[^a-z]/g,'');i=PARSHIOS.findIndex(x=>x[1].split(' ').some(w=>w===p||(p&&w.replace(/[^a-z]/g,'')===p)));if(i<0)i=0}return of('/api/chok/'+i+'-'+q.get('d')+'.json',o)}
 if(s.startsWith('/api/gemara?')){return of('/api/gemara/list',o)}
 if(/^\/api\/s\//.test(s)){const k=s.split('?')[0];return of(k,o).then(r=>r.ok?r:new Response('{"items":[]}',{headers:{'Content-Type':'application/json'}}))}}catch(e){}return of(u,o)}})();
 /* v167 shab guard */ if (window.__SHAB_CLOSED) throw new Error('Shabbos / Yom Tov: the app is closed'); // shab.js shows the closed screen; nothing of the app starts
