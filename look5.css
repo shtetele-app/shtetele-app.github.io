@@ -176,3 +176,4 @@ body:not(.dark) #view .xcard.lev .xn, body:not(.dark) #view .xnext b { color: #7
 body:not(.dark) #view .kmbig.eli-news .tx b, body:not(.dark) #view .kmbig.eli-news .tx small, body:not(.dark) #view .kmbig.eli-news .ic { color: #2b1d0e !important; }
 body:not(.dark) #view .nowbtn small { color: rgba(255,255,255,.88) !important; opacity: 1 !important; }
 body:not(.dark) #view .simk { color: #8f6214 !important; }
+.hubbox.hb2[data-hub=st] { --img: url(/img/b3/sid.webp); } .hubbox.hb2[data-hub=all] { --img: url(/img/b3/bg.webp); }
