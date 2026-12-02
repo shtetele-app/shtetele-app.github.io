@@ -1,0 +1,33 @@
+/* v304yz tzaddikim yahrzeiten (tools/tzyz.css) */
+.tz-top { background: var(--card); border: 1px solid var(--line); border-radius: var(--r, 14px); padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow); text-align: center; }
+.tz-top .tz-k { font-weight: 800; color: var(--acc); font-size: .95rem; }
+.tz-top .tz-d { font-weight: 800; font-size: 1.35rem; margin: 2px 0; }
+.tz-top small { color: var(--ink3); font-size: .8rem; display: block; line-height: 1.4; }
+.tz-tabs { margin-bottom: 8px; }
+.tz-tabs { flex-wrap: nowrap; }
+.tz-tabs button { flex: 1 1 0; min-width: 0; padding: 3px 2px; font-size: .8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; min-height: 48px; white-space: nowrap; }
+.tz-g { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.tz-g::-webkit-scrollbar { display: none; }
+.tz-g button { flex: none; white-space: nowrap; min-height: 34px; font-size: .8rem; }
+.tz-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.tz-row { border: 1px solid var(--line); background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.tz-row > summary { display: flex; align-items: center; gap: 8px; padding: 9px 10px; min-height: 52px; cursor: pointer; list-style: none; }
+.tz-row > summary::-webkit-details-marker { display: none; }
+.tz-ic { flex: none; font-size: 1.2rem; }
+.tz-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tz-t b { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.tz-t small { color: var(--ink3); font-size: .8rem; line-height: 1.35; overflow-wrap: anywhere; }
+.tz-q { flex: none; width: 22px; height: 22px; border-radius: 11px; background: #f3e3c3; color: #8a5a00; font-weight: 800; font-size: .8rem; display: inline-flex; align-items: center; justify-content: center; }
+.tz-row.q .tz-t b { font-weight: 700; }
+.tz-det { padding: 0 12px 10px 12px; font-size: .85rem; line-height: 1.5; color: var(--ink2, var(--ink)); overflow-wrap: anywhere; }
+.tz-det .tz-en { color: var(--ink3); font-size: .78rem; text-align: left; }
+.tz-det .tz-src { color: var(--ink3); font-size: .78rem; margin-top: 4px; }
+.tz-det .tz-x { color: #a15c00; font-size: .78rem; margin-top: 4px; }
+.tz-day { margin: 10px 4px 2px; display: flex; flex-direction: column; }
+.tz-day b { font-size: 1rem; color: var(--acc); }
+.tz-day small { color: var(--ink3); font-size: .78rem; }
+.tz-sd { font-size: .78rem; color: var(--acc); font-weight: 700; margin: 4px 4px -2px; }
+.tz-two { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.tz-two label { flex: 1 0 100%; font-size: .8rem; color: var(--ink3); }
+.tz-two select { flex: 1 1 0; min-width: 0; }
+.tz-tabs button span { display: block; }
