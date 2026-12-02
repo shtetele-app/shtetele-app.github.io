@@ -1,3 +1,7 @@
+/* static-host shim: former /api queries answered from static snapshots */
+(function(){const of=window.fetch.bind(window);window.fetch=function(u,o){try{const s=typeof u==='string'?u:(u&&u.url)||'';if(s.startsWith('/api/chok?')){const q=new URLSearchParams(s.split('?')[1]);return of('/api/chok/'+q.get('i')+'-'+q.get('d')+'.json',o)}
+if(s.startsWith('/api/gemara?')){return of('/api/gemara/list',o)}
+if(/^\/api\/s\//.test(s)){const k=s.split('?')[0];return of(k,o).then(r=>r.ok?r:new Response('{"items":[]}',{headers:{'Content-Type':'application/json'}}))}}catch(e){}return of(u,o)}})();
 /* v167 shab guard */ if (window.__SHAB_CLOSED) throw new Error('Shabbos / Yom Tov: the app is closed'); // shab.js shows the closed screen; nothing of the app starts
 // v118 (Eli 9:04 "I close everything"): a cold start always begins on home — before anything else runs
 try { if (location.hash && location.hash !== '#/' && location.hash !== '#') history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) {}
