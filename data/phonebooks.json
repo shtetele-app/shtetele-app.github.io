@@ -1,0 +1,154 @@
+{
+ "updated": "2026-11-01",
+ "books": [
+  {
+   "key": "jbd",
+   "name_yi": "דזשעי-בי-די – אידישע ביזנעס דירעקטארי (ביזנעסער און פריוואטע)",
+   "name_en": "JBD – Jewish Business Directory (businesses & residents)",
+   "place": "all",
+   "places": [
+    "wburg",
+    "bp",
+    "monsey",
+    "kj"
+   ],
+   "url": "https://thejbd.com/",
+   "kind": "search page",
+   "free": true,
+   "search": {
+    "type": "json",
+    "url": "https://thejbd.com/directory-search?q={q}&location={loc}",
+    "min_chars": 3,
+    "cors": false,
+    "loc_ids": {
+     "wburg": 5,
+     "bp": 1,
+     "monsey": 4,
+     "kj": 13,
+     "all": ""
+    },
+    "fields": "data[]: businessName, title, firstName, lastName, business(bool), businessCategories, locations[]: {location, fullAddress, telephone}"
+   },
+   "inapp": "YES via a small /api proxy in _worker.js (their JSON has no CORS header, so the browser cannot call it directly). Also iframe-able (no X-Frame-Options). Query live per search, do not store/copy their data.",
+   "note": "זוכט נאמען, נומער אדער אדרעס · ברוקלין, מאנסי, מאנרא/קרית יואל און מער"
+  },
+  {
+   "key": "jbd_bk",
+   "name_yi": "דזשעי-בי-די בוך – ברוקלין (אי-בוך)",
+   "name_en": "JBD Brooklyn book (e-book)",
+   "place": "wburg",
+   "places": [
+    "wburg",
+    "bp"
+   ],
+   "url": "https://thejbd.com/eBooks/Brooklyn/BK.html",
+   "kind": "pdf",
+   "free": true,
+   "inapp": "iframe OK (no X-Frame-Options) or link",
+   "note": "דאס גאנצע געדרוקטע בוך, בחינם"
+  },
+  {
+   "key": "jbd_ups",
+   "name_yi": "דזשעי-בי-די בוך – אפסטעיט (אי-בוך)",
+   "name_en": "JBD Upstate book (e-book)",
+   "place": "kj",
+   "places": [
+    "monsey",
+    "kj"
+   ],
+   "url": "https://thejbd.com/eBooks/Upstate/UPS.html",
+   "kind": "pdf",
+   "free": true,
+   "inapp": "iframe OK or link",
+   "note": "מאנסי, קרית יואל, סקווער און אפסטעיט"
+  },
+  {
+   "key": "info718",
+   "name_yi": "אינפא 718 – טעלעפאן בוך (ביזנעס און פריוואט)",
+   "name_en": "Info718 (business & residential search)",
+   "place": "all",
+   "places": [
+    "wburg",
+    "bp",
+    "monsey",
+    "kj"
+   ],
+   "url": "https://info718.com/residential",
+   "kind": "search page",
+   "free": true,
+   "search": {
+    "type": "form-post",
+    "url": "https://info718.com/residential/search",
+    "note": "מען זוכט אויף זייער בלאט"
+   },
+   "inapp": "iframe OK (no X-Frame-Options) — show their own page; no usable API",
+   "note": "ביזנעס · וויליאמסבורג, בארא פארק, קרית יואל, מאנסי, מאנרא"
+  },
+  {
+   "key": "smartlist",
+   "name_yi": "סמארטליסט – פריי טעלעפאן בוך",
+   "name_en": "Smartlist (free phone book app + white pages)",
+   "place": "all",
+   "places": [
+    "wburg",
+    "bp",
+    "monsey",
+    "kj"
+   ],
+   "url": "https://smartlistlocal.com/whitepages",
+   "kind": "app",
+   "free": true,
+   "inapp": "white-pages web page iframe OK (no X-Frame-Options); the full experience is their free Android app (apk link on smartlistlocal.com)",
+   "note": "100,000+ ליסטינגס, 25+ שטעט אריינגערעכנט בארא פארק, קרית יואל, מאנסי"
+  },
+  {
+   "key": "kp_monsey",
+   "name_yi": "קהילה פעידזשעס מאנסי (ביזנעסער)",
+   "name_en": "KehillaPages Monsey (business directory)",
+   "place": "monsey",
+   "places": [
+    "monsey"
+   ],
+   "url": "http://monsey.kehillapages.com/Business",
+   "kind": "search page",
+   "free": true,
+   "search": {
+    "type": "html",
+    "url": "http://monsey.kehillapages.com/Business/Search?q={q}",
+    "note": "די נומערן ווייזן זיך ווען מען דריקט"
+   },
+   "inapp": "link (http-only site; an https app cannot iframe it — mixed content)",
+   "note": "1,500+ מאנסי ביזנעסער"
+  },
+  {
+   "key": "jca",
+   "name_yi": "דזשואיש קאנסומער עדווייזער (אי-בוך)",
+   "name_en": "Jewish Consumer Advisor (e-book)",
+   "place": "all",
+   "places": [
+    "wburg",
+    "bp",
+    "monsey"
+   ],
+   "url": "https://jewishconsumeradvisor.com/e-book-2024/",
+   "kind": "pdf",
+   "free": true,
+   "inapp": "link (open their e-book page)",
+   "note": "בארא פארק, פלעטבוש, וויליאמסבורג, מאנסי, סקווער"
+  },
+  {
+   "key": "bpjcc_biz",
+   "name_yi": "בארא פארק ביזנעס דירעקטארי",
+   "name_en": "BPJCC Business Directory (Boro Park)",
+   "place": "bp",
+   "places": [
+    "bp"
+   ],
+   "url": "https://bpjcc.org/pages/business-directory",
+   "kind": "search page",
+   "free": true,
+   "inapp": "link only (site sends X-Frame-Options: DENY)",
+   "note": ""
+  }
+ ]
+}

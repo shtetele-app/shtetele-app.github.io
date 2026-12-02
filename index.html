@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head><script>window.SHTETL_FRIEND=1</script>
+<script>try{if(location.hash&&location.hash!=="#/"&&location.hash!=="#")history.replaceState(null,"",location.pathname+location.search+"#/")}catch(e){}</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>שטעטעלע · Shtetele</title>
+<meta name="description" content="שטעטעלע — אידישע נייעס, קול מבשר, סידור, חק לישראל, זמנים און מער, אין איין קלארע אפ">
+<meta name="theme-color" content="#2b1d5e">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest?v=228">
+<link rel="icon" href="/favicon.ico?v=228" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=228">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png?v=228">
+<link rel="icon" type="image/svg+xml" href="/icons/logo-c2.svg?v=228">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=228">
+<meta property="og:title" content="שטעטעלע · Shtetele">
+<meta property="og:description" content="נייעס · קול מבשר · סידור · חק לישראל · זמנים — אלעס אין איין קלארע אפ">
+<meta property="og:image" content="https://shtetl-chaverim.sites.tab.bot/icons/og.png">
+<link rel="preload" href="/fonts/noto-serif-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=228">
+<link rel="stylesheet" href="/look2.css?v=228">
+<link rel="stylesheet" href="/look3.css?v=228">
+<link rel="stylesheet" href="/look4.css?v=229">
+<link rel="stylesheet" href="/look5.css?v=343">
+</head>
+<body>
+<header class="top" id="top">
+  <button class="backbtn" id="back" hidden aria-label="Back · צוריק"><span class="arr">→</span> <span id="backtxt">צוריק</span></button>
+  <a class="brand" href="#/" id="brand" aria-label="Home"><img src="/icons/logo-c2.svg?v=228" alt="" width="36" height="36"><b id="appname">שטעטעלע</b></a>
+  <h1 class="vtitle" id="vtitle" hidden></h1>
+  <button class="iconbtn" id="gear" aria-label="Settings · סעטינגס">⚙</button>
+</header>
+<div class="instbar" id="instbar" hidden>
+  <span id="insttext">📲 לייג אריין די אפ</span>
+  <button id="instgo" hidden>Install</button><button class="x" id="instx" aria-label="Close">✕</button>
+</div>
+
+<main id="view" class="view" aria-live="polite"></main>
+
+<!-- video player: big page while watching; a small bar at the bottom while browsing (nothing covers the picture) -->
+<section id="player" class="player" hidden aria-label="Video player">
+  <div class="pframe" id="pframe"><div id="yt"></div><div class="ytshield" id="ytshield"></div><div class="ytctl" id="ytctl"><button id="ytplay" aria-label="Play">❚❚</button><button id="ytback" aria-label="Back 15">↺15</button><input type="range" id="ytseek" min="0" max="1000" value="0" aria-label="Position"><span id="yttime">0:00</span><button id="ytfwd" aria-label="Forward 15">15↻</button></div><video id="hv" playsinline controls autopictureinpicture preload="metadata"></video><div class="pfhint" id="pfhint" hidden></div></div>
+  <div class="pmini">
+    <div class="ptitle" id="ptitle" dir="auto"></div>
+    <div class="pminibtns"><button class="pbtn" id="vexpand" aria-label="Big">⤢</button><button class="pbtn" id="vminiclose" aria-label="Close">✕</button></div>
+  </div>
+  <div class="pbar">
+    <div class="vgrid">
+      <button class="vb accent" id="vpip"></button>
+      <button class="vb" id="vfull"></button>
+      <button class="vb" id="vmini"></button>
+      <button class="vb" id="vaudio" hidden></button>
+      <button class="vb red" id="vclose"></button>
+    </div>
+    <div class="lbl" id="vspeedlbl"></div>
+    <div class="speeds" id="vspeeds"></div>
+    <p class="hint" id="piphint"></p>
+  </div>
+</section>
+
+<!-- bottom player: Kol Mevaser, podcasts, and stories read aloud -->
+<section id="audio" class="audio" hidden aria-label="Player">
+  <div class="arow1">
+    <div class="ameta"><div id="atitle" dir="auto"></div><div id="asrc"></div></div>
+    <button class="pbtn" id="aclose" aria-label="Close">✕</button>
+  </div>
+  <input type="range" id="aseek" dir="ltr" min="0" max="1000" value="0" aria-label="Position">
+  <div class="arow2">
+    <span id="atime">0:00</span>
+    <button class="pbtn" id="aprev" aria-label="Previous part" hidden>⏮</button>
+    <button class="pbtn" id="aback" aria-label="Back">↺15</button>
+    <button class="pbtn big" id="aplay" aria-label="Play / pause">▶</button>
+    <button class="pbtn" id="afwd" aria-label="Forward">15↻</button>
+    <button class="pbtn" id="anext" aria-label="Next part" hidden>⏭</button>
+    <button class="pbtn" id="aspeed" aria-label="Speed">1x</button>
+  </div>
+  <audio id="aud" preload="none"></audio>
+</section>
+
+<div id="geoask" class="overlay" hidden><div class="obox"><div class="big">📍</div><h2 id="geoh">וואו זענט איר?</h2><p id="geop">כדי צו ווייזן די ריכטיגע זמנים און וועטער פאר אייער לאקעישן. דריקט "Allow" אויף דעם קעסטל וואס קומט ארויף.</p><button id="geono" class="pbtn wide">נוץ וויליאמסבורג</button></div></div>
+<script src="/config.js"></script>
+<script src="/ytfast.js?v=1" defer></script><!--v2tt-->
+<script src="/icons.js?v=229" defer></script>
+<script src="/tzdaf_typed.js?v=343" defer></script>
+<script src="/gemara_daf.js?v=343" defer></script>
+<script src="/shab.js?v=228"></script>
+<script src="/vs.js?v=343" defer></script>
+<script src="/app.js?v=343" defer></script>
+</body>
+</html>
+

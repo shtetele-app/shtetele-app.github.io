@@ -1,0 +1,82 @@
+
+.sdtop{background:var(--card,#fff);border:1px solid #e6dccb;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.45}
+.nchips{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.nchips span{font-weight:700}
+.nchip{border:1px solid #c9b48a;background:transparent;border-radius:18px;padding:5px 14px;font-size:15px;font-family:inherit;color:inherit;font-weight:600}
+.nchip.on{background:#7a5a1e;color:#fff;border-color:#7a5a1e;font-weight:700}
+.sdday{font-weight:700;margin:2px 0}
+.sdline{font-size:14px}
+.sdgo{display:block;width:100%;margin-top:8px;padding:9px;border-radius:10px;border:0;background:#2f5d3a;color:#fff;font-size:15px;font-family:inherit;text-align:start}
+.sdomer{margin-top:8px;padding:8px;border-radius:10px;background:#fff3cf;color:#3a2a00}
+.heb .sd-on{border-inline-start:4px solid #3d8b4f;padding-inline-start:8px;position:relative}
+.heb .sd-on::before{content:"✅ היינט · " attr(data-sdc);display:block;font:700 12px/1.6 system-ui,sans-serif;color:#2f6b3c}
+.heb h2.sd-on::before,.heb .sd-ins::before{content:none}
+.heb .sd-ins{border-inline-start:4px solid #3d8b4f}
+.heb .sd-off{max-height:24px;overflow:hidden;opacity:.45;border-inline-start:4px dashed #bbb;padding-inline-start:8px;cursor:pointer}
+.heb .sd-off::before{content:"⛔ היינט נישט · " attr(data-sdc) " ▾";display:block;font:700 12px/1.8 system-ui,sans-serif;color:#8a2b2b}
+.heb .sd-off.sd-open{max-height:none;opacity:.8}
+.heb h2.sd-off{max-height:none;opacity:.5;text-decoration:line-through}
+.heb h2.sd-off::before{content:"⛔ היינט נישט";display:block;font:700 12px system-ui,sans-serif;color:#8a2b2b;text-decoration:none}
+.heb .sd-tonight{background:#fff3cf;color:#3a2a00;border-radius:8px;opacity:1;max-height:none}
+.heb .sd-tonight::before{content:"🌾 היינט ביינאכט";display:block;font:700 12px system-ui,sans-serif;color:#7a5a1e}
+
+.heb .sd-ins.sd-off{display:none}
+.heb .sd-ins.sd-on::before{content:none}
+.nchips{flex-wrap:nowrap}
+.nchip{flex:1 1 0;min-width:0;padding:5px 6px}
+
+/* krias hatorah (v98) */
+.krbtn{background:linear-gradient(135deg,#7a5a14,#a07a22)!important;color:#fff!important}.krbtn small,.krbtn b{color:#fff!important}
+.krtop .krchips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;-webkit-overflow-scrolling:touch}
+.krtop .krchips .nchip{flex:0 0 auto;line-height:1.15;padding:6px 10px;font-size:14px}
+.krtop .krchips .nchip small{font-size:11px;opacity:.8}
+.krdet{margin:8px 0;border:1px solid rgba(200,170,90,.5);border-radius:12px;padding:8px 10px;background:transparent;color:inherit}
+.krdet summary{font-weight:700;font-size:17px;cursor:pointer;color:inherit}
+.krh{margin-top:18px}
+.heb h2 small{font-size:.62em;font-weight:400;color:inherit!important;opacity:.95}
+.krp{line-height:1.9}
+.krv sup{font-size:.55em;color:#9a7b2c;font-weight:700;margin-inline-end:2px}
+.krbr p small{font-size:.65em;opacity:.7}
+.krbtn b{font-size:16px!important;line-height:1.3}
+
+/* v144 (Eli 7:34 AM Nov 2 "what we're not doing today should just disappear"): no greyed 'היינט נישט' blocks — gone */
+.heb .sd-off,.heb h2.sd-off,.heb .sd-off.sd-open{display:none!important}
+
+/* v152: today's leining inside the tefillah */
+.heb .krins{border-inline-start:4px solid #c9a227;padding-inline-start:10px;margin:12px 0;background:rgba(201,162,39,.06);border-radius:8px}
+.heb .krins h2{font-size:1.02em;margin:10px 0 4px}
+.heb .krins .krh3{font-size:1em;margin:12px 0 4px}
+
+/* v-siddur (Eli Nov 8 2:56 PM "divide it more"): list of parts + pieces, one piece per page, next/back */
+.sdl-all{display:block;width:100%;margin:0 0 10px;padding:11px 12px;border-radius:12px;border:1px solid #c9b48a;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:700;text-align:start}
+.sdsec{margin:16px 0 6px}
+.sdrow{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 6px;padding:10px 12px;border-radius:12px;border:1px solid rgba(160,130,60,.35);background:var(--card,#fff);color:inherit;font:inherit;text-align:start;box-sizing:border-box}
+.sdrow b{flex:1 1 auto;min-width:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.sdrow small{flex:0 0 auto;font-size:13px;opacity:.75}
+.sdrow i{flex:0 0 auto;font-style:normal;font-size:20px;opacity:.6}
+.sdcard{margin:0 0 10px;border:1px solid rgba(160,130,60,.35);border-radius:14px;padding:6px;background:var(--card,#fff);box-sizing:border-box}
+.sdcard .sdrow{border:0;margin:0;background:transparent;padding:6px}
+.sdpcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px}
+.sdpc{min-height:48px;padding:8px;border-radius:10px;border:1px solid rgba(160,130,60,.4);background:rgba(201,162,39,.08);color:inherit;font:inherit;text-align:start;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;box-sizing:border-box}
+.sdpc b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.sdpc small{font-size:11.5px;opacity:.7;overflow-wrap:anywhere}
+.sdoffl{margin:12px 0;opacity:.85}.sdoffl summary{padding:10px 4px;font-weight:700;cursor:pointer}
+.sdcrumb{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border-radius:10px;border:0;background:rgba(201,162,39,.12);color:inherit;font:inherit;font-size:14px;text-align:start;overflow-wrap:anywhere;box-sizing:border-box}
+.sdpt{margin:4px 0 8px;font-size:22px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.sdpt small{font-size:13px;font-weight:400;opacity:.7}
+.heb h2.sdh2{display:none}
+.sdpcs-in{margin:0 0 10px;padding:0}
+.sdnav{display:flex;flex-direction:column;gap:8px;margin:18px 0 8px}
+.sdnext,.sdprev{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:10px 12px;border-radius:12px;font:inherit;text-align:start;box-sizing:border-box}
+.sdnext{border:0;background:#2f5d3a;color:#fff}
+.sdprev{border:1px solid rgba(160,130,60,.45);background:transparent;color:inherit}
+.sdnext b,.sdprev b{flex:1 1 auto;min-width:0;font-size:17px;overflow-wrap:anywhere}.sdnext small,.sdprev small{flex:0 0 auto;font-size:13px;opacity:.85}.sdnext i,.sdprev i{font-style:normal;font-size:20px}
+.sdlist{width:100%;padding:10px;border-radius:12px;border:0;background:rgba(201,162,39,.12);color:inherit;font:inherit;font-size:15px}
+.sdnot{margin:14px 0;padding:12px;border-radius:12px;background:#fde2e2;color:#5a1a1a;font-size:16px;font-family:system-ui,sans-serif}
+.sdnot .sdshow{display:block;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid #c88;background:#fff;color:#5a1a1a;font:inherit}
+.heb.sdall .sd-off,.heb.sdall h2.sd-off,.heb.sdall .sd-off.sd-open{display:block!important;opacity:.75;max-height:none}
+
+/*v282ch*/ .sdnch{display:block;margin-bottom:6px}.sdnch summary{cursor:pointer;list-style:none;font-size:1rem;padding:4px 0}.sdnch summary::-webkit-details-marker{display:none}.sdnch summary small{opacity:.65;font-weight:400;font-size:.8rem}
+/*v282ch*/ .sdnchl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sdnchb{font:inherit;font-size:.95rem;padding:7px 11px;border-radius:16px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;min-height:38px}.sdnchb.on{background:rgba(160,120,40,.22);border-color:transparent;font-weight:700}
+/*v282ch*/ .sdnchn{font-size:.82rem;opacity:.8;margin:4px 0 2px;line-height:1.4}
+
+/*sd5c: room under the last siddur lines for the round 'דיין' button (bottom-right) */ #view .heb{padding-bottom:calc(96px + env(safe-area-inset-bottom))}

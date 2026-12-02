@@ -1,0 +1,2567 @@
+{
+ "subs": [
+  {
+   "id": "butter",
+   "kw_yi": [
+    "פוטער",
+    "בוטער",
+    "פוטער נישט"
+   ],
+   "kw_en": [
+    "butter",
+    "no butter"
+   ],
+   "yi": "אנשטאט 1 כאפ פוטער נעמט 1 כאפ מארדזשארין, אדער ¾ כאפ אויל. מיט מארדזשארין אדער אויל ווערט עס פארעוו, גוט פאר א פליישיגע סעודה. אין קעיקס מיט אויל ווערט עס א ביסל ווייכער.",
+   "en": "Instead of 1 cup butter use 1 cup margarine, or ¾ cup oil. With margarine or oil it becomes pareve, good for a fleishig meal. In cakes, oil makes it a little softer."
+  },
+  {
+   "id": "margarine",
+   "kw_yi": [
+    "מארדזשארין",
+    "מארגארין",
+    "מארגארינע"
+   ],
+   "kw_en": [
+    "margarine"
+   ],
+   "yi": "אנשטאט 1 כאפ מארדזשארין נעמט ¾ כאפ אויל, אדער 1 כאפ פוטער אין א מילכיגע זאך. געדענקט: מיט פוטער ווערט עס מילכיג. פאר קיכלעך וואס דארפן בלייבן פעסט, נעמט שארטנינג אנשטאט אויל.",
+   "en": "Instead of 1 cup margarine use ¾ cup oil, or 1 cup butter in a milchig dish. Remember: with butter it becomes milchig. For cookies that need to hold their shape, use shortening instead of oil."
+  },
+  {
+   "id": "milk",
+   "kw_yi": [
+    "מילך",
+    "מילעך",
+    "קיין מילך"
+   ],
+   "kw_en": [
+    "milk",
+    "no milk"
+   ],
+   "yi": "אנשטאט 1 כאפ מילך נעמט 1 כאפ פארעווע קרימער מיט א ביסל וואסער, אדער סויע- אדער אלמאנד-מילך מיט א הכשר. אין א קעיק גייט אויך 1 כאפ וואסער אדער אראנזש דזשוס. מיט די פארעווע זאכן ווערט עס פארעוו.",
+   "en": "Instead of 1 cup milk use 1 cup pareve creamer thinned with a little water, or soy or almond milk with a hechsher. In a cake 1 cup water or orange juice also works. With these it becomes pareve."
+  },
+  {
+   "id": "cream",
+   "kw_yi": [
+    "שמאנט",
+    "סמעטענע זיסע",
+    "הייוי קרים",
+    "קרים",
+    "שלאג שמאנט"
+   ],
+   "kw_en": [
+    "cream",
+    "heavy cream",
+    "whipping cream"
+   ],
+   "yi": "אנשטאט 1 כאפ שמאנט (הייוי קרים) נעמט 1 כאפ פארעווע קרימער אדער פארעווע וויפ, דאן ווערט עס פארעוו. אין א מילכיגע זאס גייט אויך ¾ כאפ מילך מיט ¼ כאפ צעלאזטע פוטער. צום שלאגן דארף מען פארעווע וויפ אדער אמת'דיגע שמאנט.",
+   "en": "Instead of 1 cup heavy cream use 1 cup pareve creamer or pareve whip, then it is pareve. In a milchig sauce ¾ cup milk with ¼ cup melted butter also works. For whipping you need pareve whip or real cream."
+  },
+  {
+   "id": "sour_cream",
+   "kw_yi": [
+    "סמעטענע",
+    "סאוער קרים",
+    "זויערע שמאנט"
+   ],
+   "kw_en": [
+    "sour cream"
+   ],
+   "yi": "אנשטאט 1 כאפ סמעטענע נעמט 1 כאפ דיקע יאגורט אדער גריכישע יאגורט (מילכיג). פאר פארעוו: 1 כאפ פארעווע סמעטענע מיט א הכשר, אדער מעיאנעז מיט א ביסל לימענע. אין א פליישיגע זאך קען מען נאר נעמען די פארעווע.",
+   "en": "Instead of 1 cup sour cream use 1 cup thick or Greek yogurt (milchig). For pareve: 1 cup pareve sour cream with a hechsher, or mayonnaise with a little lemon. In a fleishig dish only the pareve one may be used."
+  },
+  {
+   "id": "yogurt",
+   "kw_yi": [
+    "יאגורט",
+    "יאגורטס",
+    "יוגורט"
+   ],
+   "kw_en": [
+    "yogurt",
+    "yoghurt"
+   ],
+   "yi": "אנשטאט 1 כאפ יאגורט נעמט 1 כאפ סמעטענע, אדער ¾ כאפ מילך מיט 1 לעפל לימענע. פאר פארעוו נעמט פארעווע יאגורט אדער סמעטענע מיט א הכשר.",
+   "en": "Instead of 1 cup yogurt use 1 cup sour cream, or ¾ cup milk with 1 tablespoon lemon juice. For pareve use pareve yogurt or sour cream with a hechsher."
+  },
+  {
+   "id": "buttermilk",
+   "kw_yi": [
+    "באטערמילך",
+    "פוטערמילך",
+    "באטער מילק"
+   ],
+   "kw_en": [
+    "buttermilk"
+   ],
+   "yi": "מאכט אליין: לייגט 1 לעפל לימענע אדער עסיג אין א כאפ, פילט אן מיט מילך ביז 1 כאפ, לאזט שטיין 5 מינוט. פאר פארעוו טוט דאס זעלבע מיט סויע-מילך אדער קרימער.",
+   "en": "Make your own: put 1 tablespoon lemon juice or vinegar in a cup, fill to 1 cup with milk, let stand 5 minutes. For pareve do the same with soy milk or creamer."
+  },
+  {
+   "id": "cream_cheese",
+   "kw_yi": [
+    "קרים טשיז",
+    "קרים קעז",
+    "שמיר קעז",
+    "קרימטשיז"
+   ],
+   "kw_en": [
+    "cream cheese"
+   ],
+   "yi": "אנשטאט 1 פעקל קרים טשיז (8 אונס) נעמט פארמער טשיז אדער ריקאטא, גוט צעמישט ביז ס'איז גלאט. פאר פארעוו נעמט פארעווע קרים טשיז מיט א הכשר. קעז נאר חלב ישראל מיט א הכשר.",
+   "en": "Instead of 1 package (8 oz) cream cheese use farmer cheese or ricotta, mixed until smooth. For pareve use pareve cream cheese with a hechsher. Cheese only cholov yisroel with a hechsher."
+  },
+  {
+   "id": "farmer_cheese",
+   "kw_yi": [
+    "פארמער טשיז",
+    "פארמער קעז",
+    "טרוקענע קעז",
+    "ווייסע קעז",
+    "טווארעג"
+   ],
+   "kw_en": [
+    "farmer cheese",
+    "farmers cheese",
+    "pot cheese"
+   ],
+   "yi": "אנשטאט פארמער טשיז נעמט ריקאטא, אדער קאטעדזש טשיז וואס איר לאזט אפרינען אין א זיפ א האלבע שעה. פאר בלינצעס און קעז-קוכן קען מען האלב מיט קרים טשיז. אלע קעז מיט א הכשר, חלב ישראל.",
+   "en": "Instead of farmer cheese use ricotta, or cottage cheese drained in a sieve for half an hour. For blintzes and cheesecake you can use half cream cheese. All cheese with a hechsher, cholov yisroel."
+  },
+  {
+   "id": "eggs_baking",
+   "kw_yi": [
+    "אייער",
+    "איי",
+    "אייער אין קעיק",
+    "קיין אייער"
+   ],
+   "kw_en": [
+    "egg",
+    "eggs",
+    "no eggs",
+    "egg in cake"
+   ],
+   "yi": "אין א קעיק, אנשטאט 1 איי: 1 לעפל געמאלענע לינסיד (flax) מיט 3 לעפל וואסער, לאזט שטיין 5 מינוט. אדער ¼ כאפ עפל-סאס, אדער א האלבע צעקוועטשטע באנאנע. ביז 2 אייער גייט עס גוט, מער נישט.",
+   "en": "In a cake, instead of 1 egg: 1 tablespoon ground flaxseed with 3 tablespoons water, left 5 minutes. Or ¼ cup applesauce, or half a mashed banana. Works well up to 2 eggs, not more."
+  },
+  {
+   "id": "eggs_kugel",
+   "kw_yi": [
+    "אייער אין קוגל",
+    "קוגל אן אייער",
+    "קוגל אייער"
+   ],
+   "kw_en": [
+    "egg in kugel",
+    "kugel without eggs"
+   ],
+   "yi": "אין קוגל האלטן די אייער אלעס צוזאמען, ס'איז שווער אן זיי. אנשטאט 1 איי קען מען נעמען 2 לעפל קארטאפל-מעל (פאטעיטא סטארטש) מיט 2 לעפל וואסער. פאר קארטאפל-קוגל לייגט נאך 1 לעפל אויל.",
+   "en": "In kugel the eggs hold everything together, so it is hard without them. Instead of 1 egg use 2 tablespoons potato starch with 2 tablespoons water. For potato kugel add 1 more tablespoon oil."
+  },
+  {
+   "id": "egg_whites",
+   "kw_yi": [
+    "ווייסל",
+    "אייער ווייסל",
+    "ווייסע פון איי",
+    "עג ווייטס"
+   ],
+   "kw_en": [
+    "egg white",
+    "egg whites"
+   ],
+   "yi": "1 גרויס איי ווייסל = בערך 2 לעפל. פון א פעקל ווייסל נעמט 2 לעפל פאר יעדן איי. צום שלאגן (מערינג) זאלן די ווייסל זיין צימער-ווארעם און די באולע גאנץ טרוקן, אן א טראפן געל.",
+   "en": "1 large egg white = about 2 tablespoons. From a carton use 2 tablespoons per egg. For whipping (meringue) the whites should be room temperature and the bowl completely dry, without a drop of yolk."
+  },
+  {
+   "id": "flour_sauce",
+   "kw_yi": [
+    "מעל אין סאס",
+    "דיקער מאכן",
+    "מעל פאר געדיכט"
+   ],
+   "kw_en": [
+    "flour in sauce",
+    "thicken sauce",
+    "thickener"
+   ],
+   "yi": "אנשטאט 1 לעפל מעל צו מאכן א סאס דיקער, נעמט ½ לעפל קארן סטארטש אדער קארטאפל-מעל, צעמישט מיט א ביסל קאלט וואסער. גיסט עס אריין אין דעם קאכנדיגן סאס און מישט 1–2 מינוט.",
+   "en": "Instead of 1 tablespoon flour to thicken a sauce, use ½ tablespoon cornstarch or potato starch mixed with a little cold water. Pour into the boiling sauce and stir 1–2 minutes."
+  },
+  {
+   "id": "flour_baking",
+   "kw_yi": [
+    "מעל",
+    "ווייסע מעל",
+    "ברויט מעל",
+    "שפעלט",
+    "ספעלט"
+   ],
+   "kw_en": [
+    "flour",
+    "all purpose flour",
+    "bread flour",
+    "spelt"
+   ],
+   "yi": "ברויט-מעל און געווענליכע (אָל פּוירפּאס) מעל קען מען טוישן 1 פאר 1; מיט ברויט-מעל ווערט די חלה א ביסל עלאסטישער. מיט ספעלט מעל לייגט 2 לעפל ווייניגער וואסער פאר יעדן כאפ. זיפט די מעל און טשעקט פאר וואָרעם.",
+   "en": "Bread flour and all-purpose flour swap 1 for 1; bread flour makes challah a little chewier. With spelt flour use 2 tablespoons less liquid per cup. Sift the flour and check for bugs."
+  },
+  {
+   "id": "self_rising",
+   "kw_yi": [
+    "סעלף רייזינג",
+    "סעלף רייזינג מעל",
+    "מעל מיט בעיקינג פאודער"
+   ],
+   "kw_en": [
+    "self rising flour",
+    "self-rising flour",
+    "self raising"
+   ],
+   "yi": "מאכט אליין: 1 כאפ מעל + 1½ טעלעפל בעיקינג פאודער + ¼ טעלעפל זאלץ. מישט גוט, און נוצט עס 1 פאר 1.",
+   "en": "Make your own: 1 cup flour + 1½ teaspoons baking powder + ¼ teaspoon salt. Mix well and use 1 for 1."
+  },
+  {
+   "id": "cake_flour",
+   "kw_yi": [
+    "קעיק מעל",
+    "קעיק פלאור",
+    "ווייכע מעל"
+   ],
+   "kw_en": [
+    "cake flour"
+   ],
+   "yi": "מאכט אליין: נעמט 1 כאפ מעל, נעמט ארויס 2 לעפל, און לייגט צו 2 לעפל קארן סטארטש. זיפט עס צוזאמען 2 מאל.",
+   "en": "Make your own: take 1 cup flour, remove 2 tablespoons, and add 2 tablespoons cornstarch. Sift together twice."
+  },
+  {
+   "id": "breadcrumbs",
+   "kw_yi": [
+    "ברויט קרומען",
+    "ברעדקרומס",
+    "ברייט קרומען",
+    "פירורים"
+   ],
+   "kw_en": [
+    "breadcrumbs",
+    "bread crumbs",
+    "panko"
+   ],
+   "yi": "אנשטאט 1 כאפ ברויט-קרומען נעמט 1 כאפ מצה מעל, צעמאלענע קארן פלעיקס, אדער האלבע כאפ האבער (אוטס). פאר שניצל גייט אויך צעמאלענע קרעקערס. מאכט זיכער אז ס'איז פארעוו, אויב איר מאכט פלייש.",
+   "en": "Instead of 1 cup breadcrumbs use 1 cup matzo meal, crushed cornflakes, or half a cup oats. For schnitzel crushed crackers also work. Make sure it is pareve if you are making meat."
+  },
+  {
+   "id": "matzo_meal",
+   "kw_yi": [
+    "מצה מעל",
+    "מצות מעל",
+    "מאצא מיל"
+   ],
+   "kw_en": [
+    "matzo meal",
+    "matzah meal",
+    "matza meal"
+   ],
+   "yi": "אנשטאט 1 כאפ מצה מעל נעמט 1 כאפ ברויט-קרומען, אדער צעמאלט מצה אליין אין א פוד פראסעסער. אויף פסח: נאר מצה מעל כשר לפסח; ווער ס'עסט נישט געבראקטס, נעמט קארטאפל-מעל אדער געמאלענע אלמאנדן — לויט אייער מנהג.",
+   "en": "Instead of 1 cup matzo meal use 1 cup breadcrumbs, or grind matzo in a food processor. On Pesach: only kosher-for-Pesach matzo meal; if you don't eat gebrokts use potato starch or ground almonds — follow your minhag."
+  },
+  {
+   "id": "potato_starch",
+   "kw_yi": [
+    "קארטאפל מעל",
+    "פאטעיטא סטארטש",
+    "קארטאפל שטערקע"
+   ],
+   "kw_en": [
+    "potato starch"
+   ],
+   "yi": "אנשטאט 1 לעפל קארטאפל-מעל נעמט 1 לעפל קארן סטארטש (נישט אויף פסח). אין א פסח'דיגער קעיק איז קארטאפל-מעל די הויפט מעל, און מ'קען עס נישט טוישן מיט קארן — דאס איז קטניות.",
+   "en": "Instead of 1 tablespoon potato starch use 1 tablespoon cornstarch (not on Pesach). In a Pesach cake potato starch is the main flour and cannot be replaced with corn — that is kitniyos."
+  },
+  {
+   "id": "cornstarch",
+   "kw_yi": [
+    "קארן סטארטש",
+    "קורן סטארטש",
+    "קארנסטארטש",
+    "מייזענע"
+   ],
+   "kw_en": [
+    "cornstarch",
+    "corn starch",
+    "cornflour"
+   ],
+   "yi": "אנשטאט 1 לעפל קארן סטארטש נעמט 1 לעפל קארטאפל-מעל, אדער 2 לעפל מעל (דאן קאכט עס א ביסל לענגער). אויף פסח נוצט מען נאר קארטאפל-מעל.",
+   "en": "Instead of 1 tablespoon cornstarch use 1 tablespoon potato starch, or 2 tablespoons flour (then cook it a little longer). On Pesach only potato starch."
+  },
+  {
+   "id": "baking_powder",
+   "kw_yi": [
+    "בעיקינג פאודער",
+    "בייקינג פאודער",
+    "באקפולווער"
+   ],
+   "kw_en": [
+    "baking powder"
+   ],
+   "yi": "אנשטאט 1 טעלעפל בעיקינג פאודער נעמט ¼ טעלעפל בעיקינג סאודע מיט ½ טעלעפל לימענע אדער עסיג (אדער מיט ½ כאפ יאגורט/באטערמילך אנשטאט אנדערע נאסקייט). באקט גלייך, אזוי לאזט עס נישט ארויס די לופט.",
+   "en": "Instead of 1 teaspoon baking powder use ¼ teaspoon baking soda with ½ teaspoon lemon juice or vinegar (or with ½ cup yogurt/buttermilk in place of other liquid). Bake right away so it doesn't lose its rise."
+  },
+  {
+   "id": "baking_soda",
+   "kw_yi": [
+    "בעיקינג סאודע",
+    "בייקינג סאדע",
+    "סאודע",
+    "בעיקינג סאדע"
+   ],
+   "kw_en": [
+    "baking soda",
+    "bicarbonate",
+    "bicarb"
+   ],
+   "yi": "אנשטאט ½ טעלעפל בעיקינג סאודע נעמט 1½–2 טעלעפל בעיקינג פאודער. דער טעם קען זיין א ביסל אנדערש, אבער עס הייבט זיך גוט.",
+   "en": "Instead of ½ teaspoon baking soda use 1½–2 teaspoons baking powder. The taste may be slightly different, but it rises well."
+  },
+  {
+   "id": "yeast",
+   "kw_yi": [
+    "הייוון",
+    "הייוון פרישע",
+    "טרוקענע הייוון",
+    "ייסט",
+    "דריי ייסט"
+   ],
+   "kw_en": [
+    "yeast",
+    "fresh yeast",
+    "dry yeast",
+    "instant yeast"
+   ],
+   "yi": "1 פעקל טרוקענע הייוון (¼ אונס, 2¼ טעלעפל) = בערך 0.6 אונס פרישע הייוון. טרוקענע הייוון לאזט אויף אין ווארעם וואסער (נישט הייס) מיט א ביסל צוקער 10 מינוט. אינסטאנט הייוון מעג מען לייגן גלייך אין די מעל.",
+   "en": "1 packet dry yeast (¼ oz, 2¼ tsp) = about 0.6 oz fresh yeast. Dissolve dry yeast in warm (not hot) water with a little sugar for 10 minutes. Instant yeast can go straight into the flour."
+  },
+  {
+   "id": "sugar",
+   "kw_yi": [
+    "צוקער",
+    "ווייסע צוקער",
+    "קיין צוקער"
+   ],
+   "kw_en": [
+    "sugar",
+    "white sugar",
+    "no sugar"
+   ],
+   "yi": "אנשטאט 1 כאפ צוקער נעמט ¾ כאפ האניג (און 3 לעפל ווייניגער נאסקייט), אדער 1 כאפ ברוינע צוקער. מיט האניג ווערט עס ברוינער, באקט 25°F (15°C) נידעריגער.",
+   "en": "Instead of 1 cup sugar use ¾ cup honey (and 3 tablespoons less liquid), or 1 cup brown sugar. Honey browns faster, so bake 25°F (15°C) lower."
+  },
+  {
+   "id": "brown_sugar",
+   "kw_yi": [
+    "ברוינע צוקער",
+    "בראון שוגער",
+    "ברוינער צוקער"
+   ],
+   "kw_en": [
+    "brown sugar"
+   ],
+   "yi": "מאכט אליין: 1 כאפ ווייסע צוקער + 1 לעפל מעלאסעס (מאלאסעס), גוט צעמישט. אדער נעמט פשוט ווייסע צוקער — דער טעם איז א ביסל ווייניגער טיף.",
+   "en": "Make your own: 1 cup white sugar + 1 tablespoon molasses, mixed well. Or just use white sugar — the taste is a little less deep."
+  },
+  {
+   "id": "powdered_sugar",
+   "kw_yi": [
+    "פאודער צוקער",
+    "קאנפעקשאנערס שוגער",
+    "שטויב צוקער",
+    "פודער צוקער",
+    "אייסינג שוגער"
+   ],
+   "kw_en": [
+    "powdered sugar",
+    "confectioners sugar",
+    "icing sugar"
+   ],
+   "yi": "מאכט אליין: מאלט 1 כאפ צוקער מיט 1 לעפל קארן סטארטש (אויף פסח: קארטאפל-מעל) אין א בלענדער ביז ס'ווערט ווי שטויב.",
+   "en": "Make your own: blend 1 cup sugar with 1 tablespoon cornstarch (on Pesach: potato starch) in a blender until it is like powder."
+  },
+  {
+   "id": "vanilla",
+   "kw_yi": [
+    "ווענילע",
+    "ווענילע שוגער",
+    "וואנילע",
+    "ווענילע עקסטראקט",
+    "וואניל צוקער"
+   ],
+   "kw_en": [
+    "vanilla",
+    "vanilla sugar",
+    "vanilla extract"
+   ],
+   "yi": "1 פעקל ווענילע שוגער (בערך 2 לעפל) = בערך 1 טעלעפל ווענילע עקסטראקט + 1 לעפל צוקער. נעמט אלעס מיט א הכשר, ספעציעל עקסטראקט.",
+   "en": "1 packet vanilla sugar (about 2 tablespoons) = about 1 teaspoon vanilla extract + 1 tablespoon sugar. Use everything with a hechsher, especially extract."
+  },
+  {
+   "id": "honey",
+   "kw_yi": [
+    "האניג",
+    "האניק",
+    "האני"
+   ],
+   "kw_en": [
+    "honey"
+   ],
+   "yi": "אנשטאט 1 כאפ האניג נעמט 1¼ כאפ צוקער מיט ¼ כאפ מער נאסקייט, אדער 1 כאפ סירופ (מעיפל אדער סילען/דאטל-האניג) מיט א הכשר.",
+   "en": "Instead of 1 cup honey use 1¼ cups sugar plus ¼ cup more liquid, or 1 cup syrup (maple or date silan) with a hechsher."
+  },
+  {
+   "id": "maple_syrup",
+   "kw_yi": [
+    "מעיפל סירופ",
+    "מייפל סירופ",
+    "סירופ"
+   ],
+   "kw_en": [
+    "maple syrup",
+    "syrup"
+   ],
+   "yi": "אנשטאט 1 כאפ מעיפל סירופ נעמט 1 כאפ האניג, אדער 1 כאפ ברוינע צוקער מיט ¼ כאפ וואסער, אויפגעקאכט. אלעס מיט א הכשר.",
+   "en": "Instead of 1 cup maple syrup use 1 cup honey, or 1 cup brown sugar boiled with ¼ cup water. Everything with a hechsher."
+  },
+  {
+   "id": "oil",
+   "kw_yi": [
+    "אויל",
+    "בוימל",
+    "קאנאלא",
+    "אליוו אויל",
+    "וועדזשטעבל אויל"
+   ],
+   "kw_en": [
+    "oil",
+    "canola oil",
+    "olive oil",
+    "vegetable oil"
+   ],
+   "yi": "פאר באקן און פרעגלען נעמט קאנאלא אדער וועדזשטעבל אויל — אן טעם. פאר סאלאטן און דיפס איז אליוו אויל געשמאקער. אנשטאט ½ כאפ אויל אין א קעיק קען מען נעמען ½ כאפ עפל-סאס, אבער דאן ווערט עס טרוקענער.",
+   "en": "For baking and frying use canola or vegetable oil — no taste. For salads and dips olive oil is tastier. Instead of ½ cup oil in a cake you can use ½ cup applesauce, but it gets drier."
+  },
+  {
+   "id": "soup_consomme",
+   "kw_yi": [
+    "הינדל זופ",
+    "יויך",
+    "קאנסאמע",
+    "זופ פאודער",
+    "טשיקן סטאק",
+    "באליאן"
+   ],
+   "kw_en": [
+    "chicken soup",
+    "chicken stock",
+    "consomme",
+    "soup mix",
+    "broth",
+    "bouillon"
+   ],
+   "yi": "אנשטאט הינדל-זופ נעמט וואסער מיט פארעווע זופ פאודער (קאנסאמע) מיט א הכשר — 1 לעפל פאר 4 כאפ וואסער. פאר א מילכיגע זאך נאר פארעווע זופ פאודער, קיינמאל נישט פון אמת'דיגן הינדל. קוקט אויפ'ן פעקל: פליישיג אדער פארעוו.",
+   "en": "Instead of chicken soup use water with pareve soup powder (consommé) with a hechsher — 1 tablespoon per 4 cups water. For a milchig dish only pareve soup powder, never real chicken stock. Check the package: fleishig or pareve."
+  },
+  {
+   "id": "wine_cooking",
+   "kw_yi": [
+    "וויין",
+    "ווייַן",
+    "וויין אין עסן",
+    "ווייסע וויין",
+    "רויטע וויין"
+   ],
+   "kw_en": [
+    "wine",
+    "cooking wine",
+    "white wine",
+    "red wine"
+   ],
+   "yi": "אנשטאט ½ כאפ וויין נעמט ½ כאפ ווייַנטרויבן-זאפט (גרעיפ דזשוס), עפל-זאפט, אדער זופ מיט 1 לעפל עסיג. וויין און ווייַנטרויבן-זאפט נאר מיט א גוטן הכשר.",
+   "en": "Instead of ½ cup wine use ½ cup grape juice, apple juice, or stock with 1 tablespoon vinegar. Wine and grape juice only with a reliable hechsher."
+  },
+  {
+   "id": "lemon_juice",
+   "kw_yi": [
+    "לימענע",
+    "לימענע זאפט",
+    "ציטרין",
+    "לימאן"
+   ],
+   "kw_en": [
+    "lemon",
+    "lemon juice",
+    "lime"
+   ],
+   "yi": "אנשטאט 1 לעפל לימענע זאפט נעמט ½ לעפל עסיג, אדער 1 לעפל ליים (גרינע לימענע) זאפט. פאר טעם אין א קעיק גייט אויך א ביסל אראנזש-שאלעכץ.",
+   "en": "Instead of 1 tablespoon lemon juice use ½ tablespoon vinegar, or 1 tablespoon lime juice. For flavor in a cake a little orange zest also works."
+  },
+  {
+   "id": "vinegar",
+   "kw_yi": [
+    "עסיג",
+    "ווינעגער",
+    "עפל עסיג"
+   ],
+   "kw_en": [
+    "vinegar",
+    "apple cider vinegar"
+   ],
+   "yi": "אנשטאט 1 לעפל עסיג נעמט 1–2 לעפל לימענע זאפט. ווייסע עסיג און עפל-עסיג קען מען טוישן 1 פאר 1. מיט א הכשר.",
+   "en": "Instead of 1 tablespoon vinegar use 1–2 tablespoons lemon juice. White vinegar and apple cider vinegar swap 1 for 1. With a hechsher."
+  },
+  {
+   "id": "tomato",
+   "kw_yi": [
+    "טאמאטע פעיסט",
+    "טאמאטען סאס",
+    "טאמאטע סאס",
+    "קעטשאפ",
+    "טאמאטעס"
+   ],
+   "kw_en": [
+    "tomato paste",
+    "tomato sauce",
+    "ketchup",
+    "tomatoes"
+   ],
+   "yi": "אנשטאט 1 לעפל טאמאטע פעיסט נעמט 3 לעפל טאמאטע סאס, און קאכט עס א ביסל לענגער. אנשטאט 1 כאפ טאמאטע סאס: ⅓ כאפ פעיסט מיט ⅔ כאפ וואסער. אין א זיסן סאס גייט אויך קעטשאפ.",
+   "en": "Instead of 1 tablespoon tomato paste use 3 tablespoons tomato sauce and cook it a little longer. Instead of 1 cup tomato sauce: ⅓ cup paste with ⅔ cup water. In a sweet sauce ketchup also works."
+  },
+  {
+   "id": "garlic_onion",
+   "kw_yi": [
+    "קנאבל",
+    "ציבעלע",
+    "ציבעלעס",
+    "קנאבל פאודער",
+    "ציבעלע פאודער",
+    "זיבעלע"
+   ],
+   "kw_en": [
+    "garlic",
+    "onion",
+    "garlic powder",
+    "onion powder"
+   ],
+   "yi": "1 צינדל פרישער קנאבל = ⅛ טעלעפל קנאבל פאודער, אדער 1 פראזן קיוב. 1 מיטלע ציבעלע = 1 לעפל ציבעלע פאודער, אדער 1 כאפ פראזענע געשניטענע ציבעלעס. נעמט נאר מיט א הכשר.",
+   "en": "1 clove fresh garlic = ⅛ teaspoon garlic powder, or 1 frozen cube. 1 medium onion = 1 tablespoon onion powder, or 1 cup frozen chopped onion. With a hechsher only."
+  },
+  {
+   "id": "herbs",
+   "kw_yi": [
+    "דיל",
+    "קאפער",
+    "פעטרישקע",
+    "פעטרושקע",
+    "גרינס",
+    "פרישע גרינס",
+    "קרויטעכץ"
+   ],
+   "kw_en": [
+    "dill",
+    "parsley",
+    "fresh herbs",
+    "herbs",
+    "cilantro"
+   ],
+   "yi": "1 לעפל פרישע גרינס (דיל, פעטרישקע) = 1 טעלעפל טרוקענע, אדער 1 פראזן קיוב. פרישע גרינס האבן אפט וואָרעם — טשעקט גוט, אדער נעמט געטשעקטע פראזענע מיט א הכשר; פאלגט אייער רב.",
+   "en": "1 tablespoon fresh herbs (dill, parsley) = 1 teaspoon dried, or 1 frozen cube. Fresh herbs often have bugs — check well, or use checked frozen ones with a hechsher; follow your rav."
+  },
+  {
+   "id": "paprika",
+   "kw_yi": [
+    "פאפריקע",
+    "זיסע פאפריקע",
+    "שארפע פאפריקע",
+    "פאפריקא"
+   ],
+   "kw_en": [
+    "paprika",
+    "sweet paprika",
+    "hot paprika"
+   ],
+   "yi": "אנשטאט שארפע פאפריקע נעמט זיסע פאפריקע מיט א קנייפ קאיען פעפער אדער טשילי פלעיקס. אנשטאט זיסע פאפריקע — נאר זיסע; שארפע איז צו שטארק פאר א גאנץ לעפל. לייגט פאפריקע אריין אויף נידעריגן פייער, אזוי ווערט זי נישט ביטער.",
+   "en": "Instead of hot paprika use sweet paprika with a pinch of cayenne or chili flakes. Instead of sweet paprika — only sweet; hot is too strong for a full tablespoon. Add paprika over low heat so it doesn't turn bitter."
+  },
+  {
+   "id": "mayonnaise",
+   "kw_yi": [
+    "מעיאנעז",
+    "מאיאנעז",
+    "מייאנעז",
+    "מאיא"
+   ],
+   "kw_en": [
+    "mayonnaise",
+    "mayo"
+   ],
+   "yi": "אנשטאט 1 כאפ מעיאנעז אין א סאלאט קען מען נעמען האלב מעיאנעז און האלב אליוו אויל מיט לימענע. אין א מילכיגן סאלאט גייט סמעטענע אדער גריכישע יאגורט. מעיאנעז איז פארעוו — מיט א הכשר.",
+   "en": "Instead of 1 cup mayonnaise in a salad you can use half mayo and half olive oil with lemon. In a milchig salad sour cream or Greek yogurt works. Mayonnaise is pareve — with a hechsher."
+  },
+  {
+   "id": "chocolate",
+   "kw_yi": [
+    "שאקאלאד",
+    "טשאקלעט",
+    "שאקאלאדע",
+    "טשאקלעט טשיפס",
+    "שאקאלאד טשיפס"
+   ],
+   "kw_en": [
+    "chocolate",
+    "chocolate chips",
+    "dark chocolate"
+   ],
+   "yi": "נעמט פארעווע שאקאלאד (מיט א הכשר) פאר א פליישיגע סעודה; מילכיגע שאקאלאד איז נאר פאר מילכיג. אנשטאט 1 אונס שאקאלאד: 3 לעפל קאקאו + 1 לעפל אויל + 1 לעפל צוקער. קוקט גוט אויפ'ן הכשר: פארעוו, חלב, אדער D.E.",
+   "en": "Use pareve chocolate (with a hechsher) for a fleishig meal; milk chocolate is only for milchig. Instead of 1 oz chocolate: 3 tablespoons cocoa + 1 tablespoon oil + 1 tablespoon sugar. Check the hechsher label: pareve, dairy, or D.E."
+  },
+  {
+   "id": "cocoa",
+   "kw_yi": [
+    "קאקאו",
+    "קאקא",
+    "קאקאו פאודער"
+   ],
+   "kw_en": [
+    "cocoa",
+    "cocoa powder"
+   ],
+   "yi": "אנשטאט 3 לעפל קאקאו נעמט 1 אונס שאקאלאד, און 1 לעפל ווייניגער אויל. קאקאו איז געווענליך פארעוו — קוקט אויפ'ן הכשר.",
+   "en": "Instead of 3 tablespoons cocoa use 1 oz chocolate, and 1 tablespoon less oil. Cocoa is usually pareve — check the hechsher."
+  },
+  {
+   "id": "nuts",
+   "kw_yi": [
+    "ניס",
+    "נוס",
+    "וואלניס",
+    "אלמאנדן",
+    "פעקאנס",
+    "ניס אלערגיע",
+    "אלערגיע"
+   ],
+   "kw_en": [
+    "nuts",
+    "walnuts",
+    "almonds",
+    "pecans",
+    "nut allergy",
+    "nut free"
+   ],
+   "yi": "ביי ניס-אלערגיע לאזט אויס די ניס, אדער נעמט האבער (אוטס), קאקאסנוס, אדער זונרויז-קערלעך (סאנפלאוער סידס). אויב איינער האט אן אלערגיע, פרעגט א דאקטער וואס איז זיכער, און באקט אין ריינע כלים.",
+   "en": "For a nut allergy leave the nuts out, or use oats, coconut, or sunflower seeds. If someone has an allergy, ask a doctor what is safe, and bake in clean dishes."
+  },
+  {
+   "id": "noodles",
+   "kw_yi": [
+    "לאקשן",
+    "לאקשען",
+    "נודלס",
+    "פאסטא",
+    "אייער לאקשן"
+   ],
+   "kw_en": [
+    "noodles",
+    "lokshen",
+    "pasta",
+    "egg noodles"
+   ],
+   "yi": "אנשטאט אייער-לאקשן קען מען נעמען יעדע פאסטא פון דער זעלבער גרויס. פאר גלוטן-פריי: רייז-לאקשן אדער קווינאָוא-פאסטא מיט א הכשר. 1 פונט לאקשן = בערך 8 כאפ געקאכט.",
+   "en": "Instead of egg noodles you can use any pasta of the same size. For gluten-free: rice noodles or quinoa pasta with a hechsher. 1 pound noodles = about 8 cups cooked."
+  },
+  {
+   "id": "rice",
+   "kw_yi": [
+    "רייז",
+    "רייס",
+    "ברוינע רייז"
+   ],
+   "kw_en": [
+    "rice",
+    "brown rice"
+   ],
+   "yi": "אנשטאט רייז קען מען נעמען קווינאָוא (1 כאפ מיט 2 כאפ וואסער, 15 מינוט) אדער גערשטן. ברוינע רייז דארף מער וואסער (2½ כאפ) און 45 מינוט. רייז טשעקט פאר וואָרעם — פאלגט אייער רב.",
+   "en": "Instead of rice use quinoa (1 cup with 2 cups water, 15 minutes) or barley. Brown rice needs more water (2½ cups) and 45 minutes. Check rice for bugs — follow your rav."
+  },
+  {
+   "id": "barley",
+   "kw_yi": [
+    "גערשטן",
+    "גערשט",
+    "פערל בארלי",
+    "בארלי"
+   ],
+   "kw_en": [
+    "barley",
+    "pearl barley"
+   ],
+   "yi": "אין טשאלנט אדער זופ, אנשטאט ¾ כאפ גערשטן קען מען נעמען ¾ כאפ ברוינע רייז אדער קישקע. ווער ס'עסט נישט גלוטן: לאזט אויס, און לייגט מער קארטאפל.",
+   "en": "In cholent or soup, instead of ¾ cup barley use ¾ cup brown rice or kishke. For gluten-free: leave it out and add more potatoes."
+  },
+  {
+   "id": "beans",
+   "kw_yi": [
+    "בעבלעך",
+    "בינס",
+    "באנדלעך",
+    "טרוקענע בעבלעך",
+    "קאנסערוו בעבלעך"
+   ],
+   "kw_en": [
+    "beans",
+    "dry beans",
+    "canned beans",
+    "kidney beans"
+   ],
+   "yi": "אנשטאט 1 כאפ טרוקענע בעבלעך (איבער נאכט איינגעווייקט) נעמט 2 קענס בעבלעך, אפגעשווענקט — דאן דארף מען נישט ווייקן. אין טשאלנט לייגט ווייניגער וואסער. בעבלעך דורכזוכן פאר שטיינדלעך און וואָרעם.",
+   "en": "Instead of 1 cup dry beans (soaked overnight) use 2 cans beans, rinsed — no soaking needed. In cholent use less water. Sort dry beans for stones and bugs."
+  },
+  {
+   "id": "kishke",
+   "kw_yi": [
+    "קישקע",
+    "קישקא",
+    "קישקע פראזן",
+    "דערמע"
+   ],
+   "kw_en": [
+    "kishke",
+    "kishka",
+    "derma"
+   ],
+   "yi": "אנשטאט קישקע מאכט א פשוטע: 1 כאפ מעל, ½ כאפ אויל, 1 געריבענע ציבעלע, 1 מער, 1 טעלעפל פאפריקע, זאלץ. ווייקלט עס איין אין פאויל (מיט לעכלעך) און לייגט אין טשאלנט. דאס איז פארעוו.",
+   "en": "Instead of kishke make a simple one: 1 cup flour, ½ cup oil, 1 grated onion, 1 carrot, 1 teaspoon paprika, salt. Wrap in foil (with holes) and put in the cholent. This is pareve."
+  },
+  {
+   "id": "meat_cuts",
+   "kw_yi": [
+    "פלאנקען",
+    "בריסקעט",
+    "טשאק",
+    "פלייש",
+    "טשאלנט פלייש",
+    "ראוסט",
+    "שולטער"
+   ],
+   "kw_en": [
+    "flanken",
+    "brisket",
+    "chuck",
+    "beef",
+    "roast",
+    "meat cut",
+    "short ribs"
+   ],
+   "yi": "פאר טשאלנט: פלאנקען, טשאק, אדער טשאלנט-פלייש — אלע ווערן ווייך נאך לאנג קאכן. פאר ראוסט: בריסקעט (זאפטיג, מיט פעטס) אדער א שולטער/טשאק ראוסט (ווייניגער פעטס). א מאגערע שטיק ווערט טרוקן ביי לאנג קאכן — לייגט מער נאסקייט. פלייש נאר מיט א הכשר, שוין געכשרט.",
+   "en": "For cholent: flanken, chuck, or cholent meat — all get soft after long cooking. For a roast: brisket (juicy, with fat) or a shoulder/chuck roast (less fat). A lean cut dries out with long cooking — add more liquid. Meat only with a hechsher, already kashered."
+  },
+  {
+   "id": "chicken_parts",
+   "kw_yi": [
+    "הינדל",
+    "הינדל שטיקער",
+    "פולקעס",
+    "פילקעס",
+    "פרסות",
+    "טשיקן ברעסט",
+    "קורקע",
+    "שניצל",
+    "פערגיות"
+   ],
+   "kw_en": [
+    "chicken",
+    "chicken parts",
+    "drumsticks",
+    "thighs",
+    "chicken breast",
+    "cutlets",
+    "pargiyot"
+   ],
+   "yi": "פולקעס און פערגיות (אויבערשטע פיס אן ביין) בלייבן זאפטיג; ברוסט (שניצל) ווערט שנעל טרוקן, באקט קורצער. אנשטאט א גאנץ הינדל נעמט 8 שטיקער — 3–4 פונט. ברוסט אנשטאט פולקעס: באקט 20 מינוט ווייניגער.",
+   "en": "Drumsticks and boneless thighs (pargiyot) stay juicy; breast (cutlets) dries fast, bake shorter. Instead of a whole chicken use 8 pieces — 3–4 pounds. Breast instead of legs: bake 20 minutes less."
+  },
+  {
+   "id": "gefilte_fish",
+   "kw_yi": [
+    "געפילטע פיש",
+    "פיש פאר געפילטע",
+    "קארפ",
+    "הייכט",
+    "ווייספיש",
+    "פיקעראל"
+   ],
+   "kw_en": [
+    "gefilte fish",
+    "carp",
+    "whitefish",
+    "pike",
+    "fish for gefilte"
+   ],
+   "yi": "פאר געפילטע פיש מישט מען ווייספיש, פייק (הייכט) און קארפ. אנשטאט דעם קען מען נעמען בלויז ווייספיש, אדער האלב סאלמען — דאן ווערט עס רויטלעך. אדער קויפט א פראזענע לאָוף מיט א הכשר. פיש נאר מיט פלוספעדערן און שופן.",
+   "en": "For gefilte fish you mix whitefish, pike and carp. Instead you can use only whitefish, or half salmon — then it turns pinkish. Or buy a frozen loaf with a hechsher. Only fish with fins and scales."
+  },
+  {
+   "id": "pareve_whip",
+   "kw_yi": [
+    "פארעווע וויפ",
+    "וויפ",
+    "ריטש וויפ",
+    "שלאג קרים",
+    "וויפט קרים",
+    "פארעוו שמאנט"
+   ],
+   "kw_en": [
+    "pareve whip",
+    "non dairy whip",
+    "whipped topping",
+    "whip"
+   ],
+   "yi": "אנשטאט פארעווע וויפ: שלאגט 1 קען קאקאסנוס-מילך (פולע פעטס, איבער נאכט אין פרידזשידער), נעמט נאר דעם דיקן אויבן, מיט 2 לעפל פאודער צוקער. פאר מילכיג גייט אמת'דיגע שמאנט. מיט א הכשר.",
+   "en": "Instead of pareve whip: whip 1 can full-fat coconut milk (chilled overnight), using only the thick top, with 2 tablespoons powdered sugar. For milchig real cream works. With a hechsher."
+  },
+  {
+   "id": "cheese",
+   "kw_yi": [
+    "קעז",
+    "טשיז",
+    "שרעדעד טשיז",
+    "מאצערעלא",
+    "טשעדער",
+    "געלע קעז"
+   ],
+   "kw_en": [
+    "cheese",
+    "shredded cheese",
+    "mozzarella",
+    "cheddar"
+   ],
+   "yi": "מאצערעלא און טשעדער קען מען טוישן אין א פיצא אדער קוגל. פאר פארעוו: פארעווע קעז מיט א הכשר. קעז נאר חלב ישראל מיט א הכשר, און נאר אין מילכיגע כלים.",
+   "en": "Mozzarella and cheddar can swap in a pizza or kugel. For pareve: pareve cheese with a hechsher. Cheese only cholov yisroel with a hechsher, and only in milchig dishes."
+  },
+  {
+   "id": "potatoes",
+   "kw_yi": [
+    "קארטאפל",
+    "קארטאפלען",
+    "בולבעס",
+    "פאטעיטאס",
+    "זיסע קארטאפל"
+   ],
+   "kw_en": [
+    "potato",
+    "potatoes",
+    "sweet potato"
+   ],
+   "yi": "פאר קוגל נעמט רוסעט (אידאהא) קארטאפל — זיי זיינען מעליג. פאר זופ און טשאלנט גייט יעדע. זיסע קארטאפל קען מען נעמען אנשטאט, אבער זיי קאכן זיך שנעלער און זיינען זיס.",
+   "en": "For kugel use russet (Idaho) potatoes — they are starchy. For soup and cholent any kind works. Sweet potatoes can replace them, but they cook faster and are sweet."
+  }
+ ],
+ "faq": [
+  {
+   "id": "oven_temps",
+   "kw_yi": [
+    "אויוון",
+    "טעמפעראטור",
+    "פארענהייט",
+    "צעלזיוס",
+    "גראד",
+    "גאז"
+   ],
+   "kw_en": [
+    "oven",
+    "temperature",
+    "fahrenheit",
+    "celsius",
+    "degrees",
+    "gas mark"
+   ],
+   "q_yi": "וויפיל איז די אויוון אין צעלזיוס?",
+   "q_en": "Oven temperatures in Celsius and gas marks?",
+   "a_yi": "300°F = 150°C (גאז 2). 325°F = 160°C (גאז 3). 350°F = 180°C (גאז 4). 375°F = 190°C (גאז 5). 400°F = 200°C (גאז 6). 425°F = 220°C (גאז 7). 450°F = 230°C (גאז 8).",
+   "a_en": "300°F = 150°C (gas 2). 325°F = 160°C (gas 3). 350°F = 180°C (gas 4). 375°F = 190°C (gas 5). 400°F = 200°C (gas 6). 425°F = 220°C (gas 7). 450°F = 230°C (gas 8)."
+  },
+  {
+   "id": "cups_flour",
+   "kw_yi": [
+    "כאפ מעל",
+    "גראם מעל",
+    "וויפיל וועגט מעל"
+   ],
+   "kw_en": [
+    "cup flour",
+    "grams flour",
+    "flour weight"
+   ],
+   "q_yi": "וויפיל גראם איז א כאפ מעל?",
+   "q_en": "How many grams is a cup of flour?",
+   "a_yi": "1 כאפ מעל = בערך 125 גראם (4½ אונס). 1 פונט מעל = בערך 3½ כאפ. 5 פונט מעל = בערך 17–18 כאפ.",
+   "a_en": "1 cup flour = about 125 grams (4½ oz). 1 pound flour = about 3½ cups. 5 pounds flour = about 17–18 cups."
+  },
+  {
+   "id": "cups_sugar",
+   "kw_yi": [
+    "כאפ צוקער",
+    "גראם צוקער"
+   ],
+   "kw_en": [
+    "cup sugar",
+    "grams sugar"
+   ],
+   "q_yi": "וויפיל גראם איז א כאפ צוקער?",
+   "q_en": "How many grams is a cup of sugar?",
+   "a_yi": "1 כאפ ווייסע צוקער = 200 גראם (7 אונס). 1 כאפ ברוינע צוקער (געדריקט) = 220 גראם. 1 כאפ פאודער צוקער = 120 גראם.",
+   "a_en": "1 cup white sugar = 200 grams (7 oz). 1 cup packed brown sugar = 220 grams. 1 cup powdered sugar = 120 grams."
+  },
+  {
+   "id": "cups_liquid",
+   "kw_yi": [
+    "כאפ אויל",
+    "כאפ וואסער",
+    "גראם אויל",
+    "מל",
+    "מיליליטער",
+    "ליטער"
+   ],
+   "kw_en": [
+    "cup oil",
+    "cup water",
+    "ml",
+    "milliliter",
+    "liter",
+    "grams oil"
+   ],
+   "q_yi": "וויפיל איז א כאפ וואסער/אויל אין מל?",
+   "q_en": "How much is a cup of water or oil in ml?",
+   "a_yi": "1 כאפ = 240 מל. 1 כאפ וואסער וועגט 240 גראם; 1 כאפ אויל וועגט בערך 220 גראם. 4 כאפ = בערך 1 ליטער.",
+   "a_en": "1 cup = 240 ml. 1 cup water weighs 240 grams; 1 cup oil weighs about 220 grams. 4 cups = about 1 liter."
+  },
+  {
+   "id": "cups_butter",
+   "kw_yi": [
+    "כאפ פוטער",
+    "שטעקל פוטער",
+    "גראם פוטער",
+    "שטעקל מארדזשארין"
+   ],
+   "kw_en": [
+    "cup butter",
+    "stick butter",
+    "stick margarine",
+    "grams butter"
+   ],
+   "q_yi": "וויפיל איז א שטעקל פוטער/מארדזשארין?",
+   "q_en": "How much is a stick of butter or margarine?",
+   "a_yi": "1 שטעקל = ½ כאפ = 8 לעפל = 113 גראם (4 אונס). 2 שטעקלעך = 1 כאפ. 4 שטעקלעך = 1 פונט.",
+   "a_en": "1 stick = ½ cup = 8 tablespoons = 113 grams (4 oz). 2 sticks = 1 cup. 4 sticks = 1 pound."
+  },
+  {
+   "id": "spoons",
+   "kw_yi": [
+    "לעפל",
+    "טעלעפל",
+    "טייבלספון",
+    "טיספון",
+    "לעפעלע"
+   ],
+   "kw_en": [
+    "tablespoon",
+    "teaspoon",
+    "tbsp",
+    "tsp",
+    "spoon"
+   ],
+   "q_yi": "וויפיל טעלעפל זענען אין א לעפל?",
+   "q_en": "How many teaspoons in a tablespoon?",
+   "a_yi": "1 לעפל (tbsp) = 3 טעלעפל (tsp) = 15 מל. 1 טעלעפל = 5 מל. 16 לעפל = 1 כאפ. 4 לעפל = ¼ כאפ.",
+   "a_en": "1 tablespoon = 3 teaspoons = 15 ml. 1 teaspoon = 5 ml. 16 tablespoons = 1 cup. 4 tablespoons = ¼ cup."
+  },
+  {
+   "id": "meat_per_person",
+   "kw_yi": [
+    "וויפיל פלייש",
+    "פלייש פאר מענטש",
+    "פונט פלייש",
+    "וויפיל פונט"
+   ],
+   "kw_en": [
+    "how much meat",
+    "meat per person",
+    "pound of meat"
+   ],
+   "q_yi": "וויפיל פלייש דארף איך פאר יעדן מענטש?",
+   "q_en": "How much meat per person?",
+   "a_yi": "רעכנט בערך ½ פונט (רוי, אן ביין) פאר יעדן ערוואקסענעם. מיט ביין (פלאנקען, ריבס) ¾ פונט. ביי א שבת סעודה מיט אסאך עסן — ⅓ פונט איז גענוג.",
+   "a_en": "Plan about ½ pound (raw, boneless) per adult. With bone (flanken, ribs) ¾ pound. At a Shabbos meal with many courses, ⅓ pound is enough."
+  },
+  {
+   "id": "chicken_feeds",
+   "kw_yi": [
+    "וויפיל מענטשן הינדל",
+    "הינדל פאר וויפיל",
+    "א גאנץ הינדל"
+   ],
+   "kw_en": [
+    "how many does a chicken feed",
+    "chicken per person",
+    "whole chicken serves"
+   ],
+   "q_yi": "פאר וויפיל מענטשן איז א הינדל גענוג?",
+   "q_en": "How many people does a chicken feed?",
+   "a_yi": "א הינדל פון 3–4 פונט, אין 8 שטיקער, איז פאר 4 מענטשן. ביי א שבת סעודה מיט פיש, זופ און קוגל — פאר 5–6.",
+   "a_en": "A 3–4 pound chicken, cut in 8 pieces, feeds 4 people. At a Shabbos meal with fish, soup and kugel — 5–6."
+  },
+  {
+   "id": "challah_feeds",
+   "kw_yi": [
+    "וויפיל חלות",
+    "חלה פאר וויפיל",
+    "וויפיל חלה"
+   ],
+   "kw_en": [
+    "how many challahs",
+    "challah per person",
+    "challah serves"
+   ],
+   "q_yi": "פאר וויפיל מענטשן איז א חלה?",
+   "q_en": "How many people does a challah feed?",
+   "a_yi": "א מיטלע חלה (1 פונט) איז פאר בערך 6–8 מענטשן. פאר לחם משנה דארף מען 2 גאנצע חלות ביי יעדער סעודה. פון 5 פונט מעל ווערן בערך 6–8 מיטלע חלות.",
+   "a_en": "A medium challah (1 pound) feeds about 6–8 people. For lechem mishneh you need 2 whole challahs at each meal. 5 pounds of flour makes about 6–8 medium challahs."
+  },
+  {
+   "id": "bake_whole_chicken",
+   "kw_yi": [
+    "גאנץ הינדל",
+    "גאנצע הינדל באקן",
+    "ראוסט הינדל"
+   ],
+   "kw_en": [
+    "whole chicken",
+    "roast chicken",
+    "bake whole chicken"
+   ],
+   "q_yi": "וויפיל צייט באקט מען א גאנץ הינדל?",
+   "q_en": "How long to bake a whole chicken?",
+   "a_yi": "א גאנץ הינדל (4 פונט) באקט 1½ שעה אויף 350°F (180°C), צוגעדעקט די ערשטע שעה, דערנאך אפגעדעקט ביז ברוין. עס איז גרייט ווען דער זאפט איז קלאר און 165°F אין די דיקסטע שטיק.",
+   "a_en": "A whole chicken (4 lb) bakes 1½ hours at 350°F (180°C), covered the first hour, then uncovered until brown. It's done when the juices run clear and the thickest part reads 165°F."
+  },
+  {
+   "id": "bake_chicken_pieces",
+   "kw_yi": [
+    "הינדל שטיקער באקן",
+    "פולקעס באקן",
+    "באקן הינדל",
+    "הינדל אין אויוון"
+   ],
+   "kw_en": [
+    "chicken pieces",
+    "bake chicken",
+    "chicken legs",
+    "drumsticks bake"
+   ],
+   "q_yi": "וויפיל צייט באקט מען הינדל שטיקער?",
+   "q_en": "How long to bake chicken pieces?",
+   "a_yi": "הינדל שטיקער מיט ביין: 1¼–1½ שעה אויף 350°F (180°C), צוגעדעקט ¾ שעה, דערנאך אפגעדעקט. פערגיות אן ביין: 45 מינוט.",
+   "a_en": "Chicken pieces with bone: 1¼–1½ hours at 350°F (180°C), covered ¾ hour, then uncovered. Boneless thighs (pargiyot): 45 minutes."
+  },
+  {
+   "id": "cutlets",
+   "kw_yi": [
+    "שניצל",
+    "קאטלעטס",
+    "טשיקן קאטלעטס",
+    "הינדל ברוסט"
+   ],
+   "kw_en": [
+    "schnitzel",
+    "cutlets",
+    "chicken cutlets",
+    "chicken breast"
+   ],
+   "q_yi": "וויפיל צייט פרעגלט/באקט מען שניצל?",
+   "q_en": "How long to fry or bake chicken cutlets?",
+   "a_yi": "דינע שניצל פרעגלט 3–4 מינוט פון יעדע זייט אויף מיטלען פייער. אין אויוון: 20 מינוט אויף 400°F (200°C) אויף א שמירטער פאן, איבערדרייען אין מיטן. נישט צו לאנג — ס'ווערט טרוקן.",
+   "a_en": "Thin cutlets fry 3–4 minutes per side on medium heat. In the oven: 20 minutes at 400°F (200°C) on a greased pan, flipping halfway. Not too long — it dries out."
+  },
+  {
+   "id": "brisket",
+   "kw_yi": [
+    "בריסקעט",
+    "בריסקעט באקן",
+    "ראוסט באקן",
+    "ראוסט",
+    "פלייש באקן"
+   ],
+   "kw_en": [
+    "brisket",
+    "roast",
+    "bake brisket",
+    "pot roast"
+   ],
+   "q_yi": "וויפיל צייט באקט מען א בריסקעט אדער ראוסט?",
+   "q_en": "How long to bake a brisket or roast?",
+   "a_yi": "בריסקעט: בערך 1 שעה פאר יעדן פונט אויף 325°F (160°C), גוט צוגעדעקט מיט ציבעלעס און א ביסל נאסקייט. א 4-פונטיגע: 3½–4 שעה. ס'איז גרייט ווען א גאפל גייט לייכט אריין. שניידט עס קאלט, קעגן די פאסערן.",
+   "a_en": "Brisket: about 1 hour per pound at 325°F (160°C), tightly covered with onions and a little liquid. A 4-pound one: 3½–4 hours. It's done when a fork goes in easily. Slice it cold, against the grain."
+  },
+  {
+   "id": "meatballs",
+   "kw_yi": [
+    "מיטבאלס",
+    "פלייש בעלעך",
+    "פלייש קניידלעך",
+    "קאטלעטן"
+   ],
+   "kw_en": [
+    "meatballs",
+    "meat balls"
+   ],
+   "q_yi": "וויפיל צייט קאכט מען מיטבאלס?",
+   "q_en": "How long to cook meatballs?",
+   "a_yi": "מיטבאלס אין סאס: ברענגט דעם סאס צום קאכן, לייגט אריין די בעלעך, און קאכט אויף קליין פייער 45 מינוט–1 שעה, צוגעדעקט. אין אויוון: 1 שעה אויף 350°F (180°C) אין סאס, צוגעדעקט.",
+   "a_en": "Meatballs in sauce: bring the sauce to a boil, drop in the balls, and simmer covered 45 minutes–1 hour. In the oven: 1 hour at 350°F (180°C) in sauce, covered."
+  },
+  {
+   "id": "salmon",
+   "kw_yi": [
+    "סאלמען",
+    "לאקס",
+    "סאלמאן",
+    "פיש באקן"
+   ],
+   "kw_en": [
+    "salmon",
+    "bake salmon",
+    "bake fish"
+   ],
+   "q_yi": "וויפיל צייט באקט מען סאלמען?",
+   "q_en": "How long to bake salmon?",
+   "a_yi": "סאלמען שטיקער באקט 20–25 מינוט אויף 375°F (190°C), אפגעדעקט. ס'איז גרייט ווען ס'צעפאלט זיך לייכט מיט א גאפל. א גאנצע זייט: 30–35 מינוט.",
+   "a_en": "Salmon fillets bake 20–25 minutes at 375°F (190°C), uncovered. It's done when it flakes easily with a fork. A whole side: 30–35 minutes."
+  },
+  {
+   "id": "gefilte_loaf",
+   "kw_yi": [
+    "געפילטע פיש לאוף",
+    "פיש לאוף",
+    "געפילטע פיש באקן",
+    "פראזענע פיש"
+   ],
+   "kw_en": [
+    "gefilte fish loaf",
+    "fish loaf",
+    "frozen gefilte"
+   ],
+   "q_yi": "ווי לאנג באקט מען א פראזענע געפילטע פיש לאָוף?",
+   "q_en": "How long to bake a frozen gefilte fish loaf?",
+   "a_yi": "נעמט אראפ דאס דרויסנדיגע פאפיר, לאזט דאס באק-פאפיר אן (אדער ווייקלט איין אין פאויל), און באקט 1½ שעה אויף 350°F (180°C). מ'קען אויך קאכן 1½ שעה אין וואסער מיט ציבעלע און מער. לאזט אפקילן אין פרידזשידער.",
+   "a_en": "Remove the outer wrapper, keep the parchment on (or wrap in foil), and bake 1½ hours at 350°F (180°C). You can also boil it 1½ hours in water with onion and carrot. Chill in the fridge."
+  },
+  {
+   "id": "potato_kugel_time",
+   "kw_yi": [
+    "קארטאפל קוגל",
+    "קוגל באקן",
+    "פאטעיטא קוגל"
+   ],
+   "kw_en": [
+    "potato kugel",
+    "bake kugel"
+   ],
+   "q_yi": "וויפיל צייט באקט מען א קארטאפל קוגל?",
+   "q_en": "How long to bake potato kugel?",
+   "a_yi": "א 9×13 קארטאפל קוגל באקט 1½ שעה אויף 400°F (200°C), אפגעדעקט, ביז אויבן איז ברוין און קנוספערדיג. מאכט הייס דעם אויל אין דער פאן פריער — אזוי ווערט דער באדן קנוספערדיג.",
+   "a_en": "A 9×13 potato kugel bakes 1½ hours at 400°F (200°C), uncovered, until the top is brown and crisp. Heat the oil in the pan first — that makes a crispy bottom."
+  },
+  {
+   "id": "lokshen_kugel_time",
+   "kw_yi": [
+    "לאקשן קוגל",
+    "ירושלמי קוגל",
+    "זיסער קוגל"
+   ],
+   "kw_en": [
+    "lokshen kugel",
+    "noodle kugel",
+    "yerushalmi kugel"
+   ],
+   "q_yi": "וויפיל צייט באקט מען א לאקשן קוגל?",
+   "q_en": "How long to bake lokshen kugel?",
+   "a_yi": "א זיסער לאקשן קוגל (9×13) באקט 1 שעה אויף 350°F (180°C), ביז אויבן איז גאלד-ברוין. ירושלמי קוגל: 1 שעה אויף 350°F, אדער איבער נאכט אויף קליין פייער פאר שבת.",
+   "a_en": "A sweet lokshen kugel (9×13) bakes 1 hour at 350°F (180°C) until the top is golden. Yerushalmi kugel: 1 hour at 350°F, or overnight on low for Shabbos."
+  },
+  {
+   "id": "challah_bake",
+   "kw_yi": [
+    "חלה באקן",
+    "וויפיל צייט חלה",
+    "חלות באקן"
+   ],
+   "kw_en": [
+    "bake challah",
+    "challah time",
+    "how long challah"
+   ],
+   "q_yi": "וויפיל צייט באקט מען חלה?",
+   "q_en": "How long to bake challah?",
+   "a_yi": "מיטלע חלות באקט 30–35 מינוט אויף 350°F (180°C); קליינע 20–25 מינוט; גרויסע 40–45 מינוט. זי איז גרייט ווען זי איז גאלד-ברוין און קלינגט הויל ווען מ'קלאפט אונטן.",
+   "a_en": "Medium challahs bake 30–35 minutes at 350°F (180°C); small 20–25 minutes; large 40–45 minutes. It's done when golden brown and sounds hollow when you tap the bottom."
+  },
+  {
+   "id": "cake_bake",
+   "kw_yi": [
+    "קעיק באקן",
+    "וויפיל צייט קעיק",
+    "לעקעך",
+    "קוכן באקן"
+   ],
+   "kw_en": [
+    "bake cake",
+    "cake time",
+    "how long cake",
+    "sponge cake"
+   ],
+   "q_yi": "וויפיל צייט באקט מען א קעיק?",
+   "q_en": "How long to bake a cake?",
+   "a_yi": "א 9×13 קעיק: 35–45 מינוט אויף 350°F (180°C). א בונט/טוב פאן: 50–60 מינוט. א לאָוף: 50–60 מינוט. טשעקט מיט א ציינשטעכער — ער קומט ארויס ריין.",
+   "a_en": "A 9×13 cake: 35–45 minutes at 350°F (180°C). A bundt/tube pan: 50–60 minutes. A loaf: 50–60 minutes. Check with a toothpick — it comes out clean."
+  },
+  {
+   "id": "cookies_bake",
+   "kw_yi": [
+    "קיכלעך",
+    "קוקיס",
+    "קיכעלעך באקן"
+   ],
+   "kw_en": [
+    "cookies",
+    "bake cookies",
+    "how long cookies"
+   ],
+   "q_yi": "וויפיל צייט באקט מען קיכלעך?",
+   "q_en": "How long to bake cookies?",
+   "a_yi": "רוב קיכלעך באקט 10–12 מינוט אויף 350°F (180°C). נעמט זיי ארויס ווען די עקן זענען ליכטיג-ברוין — זיי ווערן נאך הארט ביים אפקילן.",
+   "a_en": "Most cookies bake 10–12 minutes at 350°F (180°C). Take them out when the edges are lightly brown — they firm up as they cool."
+  },
+  {
+   "id": "hard_eggs",
+   "kw_yi": [
+    "געקאכטע אייער",
+    "הארטע אייער",
+    "אייער קאכן",
+    "הארט געקאכט"
+   ],
+   "kw_en": [
+    "hard boiled eggs",
+    "boil eggs",
+    "boiled egg"
+   ],
+   "q_yi": "וויפיל צייט קאכט מען הארטע אייער?",
+   "q_en": "How long to hard-boil eggs?",
+   "a_yi": "לייגט די אייער אין קאלט וואסער, ברענגט צום קאכן, דעקט צו, לעשט אויס דאס פייער און לאזט שטיין 12 מינוט. דערנאך אין קאלט וואסער — זיי שיילן זיך לייכטער.",
+   "a_en": "Put the eggs in cold water, bring to a boil, cover, turn off the heat and let stand 12 minutes. Then into cold water — they peel easier."
+  },
+  {
+   "id": "rice_ratio",
+   "kw_yi": [
+    "רייז",
+    "רייז וואסער",
+    "וויפיל וואסער רייז",
+    "רייז קאכן"
+   ],
+   "kw_en": [
+    "rice",
+    "water",
+    "ratio",
+    "cook rice"
+   ],
+   "q_yi": "וויפיל וואסער פאר רייז?",
+   "q_en": "How much water for rice?",
+   "a_yi": "1 כאפ ווייסע רייז + 2 כאפ וואסער + ½ טעלעפל זאלץ + 1 לעפל אויל. ברענגט צום קאכן, דעקט צו, קאכט 18 מינוט אויף גאנץ קליין פייער, לאזט שטיין 5 מינוט. 1 כאפ רוי = 3 כאפ געקאכט.",
+   "a_en": "1 cup white rice + 2 cups water + ½ tsp salt + 1 tbsp oil. Bring to a boil, cover, cook 18 minutes on very low, let stand 5 minutes. 1 cup raw = 3 cups cooked."
+  },
+  {
+   "id": "lokshen_cook",
+   "kw_yi": [
+    "לאקשן קאכן",
+    "פאסטא קאכן",
+    "וויפיל צייט לאקשן"
+   ],
+   "kw_en": [
+    "cook noodles",
+    "cook pasta",
+    "boil noodles"
+   ],
+   "q_yi": "וויפיל צייט קאכט מען לאקשן?",
+   "q_en": "How long to cook noodles?",
+   "a_yi": "ברענגט א גרויסן טאפ וואסער מיט זאלץ צום קאכן, לייגט אריין די לאקשן און מישט. דינע לאקשן 5–6 מינוט, ברייטע 8–10, פאסטא ווי אויפ'ן פעקל. פאר א קוגל — 1–2 מינוט ווייניגער.",
+   "a_en": "Bring a big pot of salted water to a boil, add the noodles and stir. Thin noodles 5–6 minutes, wide 8–10, pasta as on the package. For kugel — 1–2 minutes less."
+  },
+  {
+   "id": "potatoes_cook",
+   "kw_yi": [
+    "קארטאפל קאכן",
+    "קארטאפל באקן",
+    "קארטאפלען וויפיל צייט"
+   ],
+   "kw_en": [
+    "cook potatoes",
+    "boil potatoes",
+    "roast potatoes",
+    "bake potatoes"
+   ],
+   "q_yi": "וויפיל צייט קאכט/באקט מען קארטאפל?",
+   "q_en": "How long to boil or roast potatoes?",
+   "a_yi": "געשיילטע קארטאפל אין שטיקער: 15–20 מינוט אין קאכנדיג וואסער. געבראטענע שטיקער: 45 מינוט–1 שעה אויף 400°F (200°C), איבערמישן אין מיטן. א גאנצע קארטאפל באקט 1 שעה.",
+   "a_en": "Peeled potato chunks: 15–20 minutes in boiling water. Roasted chunks: 45 minutes–1 hour at 400°F (200°C), stirring halfway. A whole potato bakes 1 hour."
+  },
+  {
+   "id": "doneness",
+   "kw_yi": [
+    "ווי ווייס איך",
+    "איז עס גרייט",
+    "דורכגעבאקן",
+    "טערמאמעטער",
+    "ציינשטעכער"
+   ],
+   "kw_en": [
+    "is it done",
+    "doneness",
+    "thermometer",
+    "toothpick",
+    "internal temperature"
+   ],
+   "q_yi": "ווי ווייס איך אז עס איז גרייט?",
+   "q_en": "How do I know it's done?",
+   "a_yi": "הינדל: 165°F (74°C) אין די דיקסטע שטיק, דער זאפט איז קלאר. פלייש (ראוסט): א גאפל גייט לייכט אריין. פיש: צעפאלט זיך לייכט, 145°F. קעיק: א ציינשטעכער קומט ארויס ריין.",
+   "a_en": "Chicken: 165°F (74°C) in the thickest part, juices clear. Meat (roast): a fork goes in easily. Fish: flakes easily, 145°F. Cake: a toothpick comes out clean."
+  },
+  {
+   "id": "shabbos_warm",
+   "kw_yi": [
+    "ווארעם האלטן",
+    "שבת ווארעם",
+    "בלעך",
+    "פלאטע",
+    "הייס האלטן"
+   ],
+   "kw_en": [
+    "keep warm",
+    "shabbos warm",
+    "blech",
+    "hot plate",
+    "warming"
+   ],
+   "q_yi": "ווי האלט איך עסן ווארעם פאר שבת?",
+   "q_en": "How do I keep food warm for Shabbos?",
+   "a_yi": "פראקטיש: לייגט די עסנס אינגאנצן געקאכט, גוט צוגעדעקט, מיט א ביסל נאסקייט, אזוי ווערן זיי נישט טרוקן. טרוקענע זאכן (קוגל) — אויבן אויף א טאפ, נישט גלייך אויף די היץ. ווי אזוי מ'נוצט א בלעך אדער פלאטע אויף שבת — פרעגט אייער רב.",
+   "a_en": "Practically: put foods fully cooked, well covered, with a little liquid so they don't dry out. Dry foods (kugel) — on top of a pot, not straight on the heat. How to use a blech or hot plate on Shabbos — ask your rav."
+  },
+  {
+   "id": "cholent_dry",
+   "kw_yi": [
+    "טשאלנט טרוקן",
+    "טשאלנט ברענט",
+    "טשאלנט צוגעברענט",
+    "טשאלנט ווייניג וואסער"
+   ],
+   "kw_en": [
+    "cholent dry",
+    "cholent burnt",
+    "cholent sticking"
+   ],
+   "q_yi": "וואס טוט מען אז דער טשאלנט זאל נישט ווערן טרוקן?",
+   "q_en": "How do I keep cholent from drying out?",
+   "a_yi": "גיסט וואסער ביז 1 אינטש איבער אלעס פאר שבת. דעקט גוט צו. א קראק-פאט אויף LOW איז זיכערער ווי HIGH. קארטאפל אויבן, גערשטן אונטן, נישט צו פיל. אויב מ'מעג צולייגן וואסער אויף שבת — פרעגט אייער רב.",
+   "a_en": "Add water to 1 inch above everything before Shabbos. Cover tightly. A crock-pot on LOW is safer than HIGH. Potatoes on top, barley below, not too much. Whether you may add water on Shabbos — ask your rav."
+  },
+  {
+   "id": "freeze_challah",
+   "kw_yi": [
+    "חלה פרייזן",
+    "חלה פריזער",
+    "פרייזן חלה",
+    "חלות פריזן"
+   ],
+   "kw_en": [
+    "freeze challah",
+    "challah freezer"
+   ],
+   "q_yi": "מעג מען פרייזן חלה? ווי לאנג האלט עס?",
+   "q_en": "Can I freeze challah? How long does it keep?",
+   "a_yi": "יא. לאזט אפקילן אינגאנצן, ווייקלט איין גוט אין א זעקל אן לופט. עס האלט 2–3 חדשים. אויפטאיען אין זעקל 2–3 שעה; פאר פרישקייט מאכט ווארעם 10 מינוט אין אויוון.",
+   "a_en": "Yes. Cool completely, wrap well in a bag with no air. It keeps 2–3 months. Thaw in the bag 2–3 hours; for freshness warm 10 minutes in the oven."
+  },
+  {
+   "id": "freeze_kugel",
+   "kw_yi": [
+    "קוגל פרייזן",
+    "קוגל פריזער",
+    "פרייזן קוגל"
+   ],
+   "kw_en": [
+    "freeze kugel",
+    "kugel freezer"
+   ],
+   "q_yi": "מעג מען פרייזן א קוגל?",
+   "q_en": "Can I freeze kugel?",
+   "a_yi": "יא. לאקשן קוגל פרייזט זיך גוט, 2–3 חדשים. קארטאפל קוגל ווערט א ביסל וואסעריג, אבער אויפגעווארעמט אויף 375°F (190°C) אפגעדעקט ווערט ער ווידער קנוספערדיג. ווייקלט גוט איין.",
+   "a_en": "Yes. Lokshen kugel freezes well, 2–3 months. Potato kugel gets a little watery, but reheated uncovered at 375°F (190°C) it gets crisp again. Wrap well."
+  },
+  {
+   "id": "freeze_soup",
+   "kw_yi": [
+    "זופ פרייזן",
+    "זופ פריזער",
+    "פרייזן זופ"
+   ],
+   "kw_en": [
+    "freeze soup",
+    "soup freezer"
+   ],
+   "q_yi": "מעג מען פרייזן זופ?",
+   "q_en": "Can I freeze soup?",
+   "a_yi": "יא, 3 חדשים. לאזט אפקילן, גיסט אין קעסטלעך, לאזט 1 אינטש פלאץ אויבן. פרייזט אן לאקשן און קניידלעך — לייגט זיי צו ביים אויפווארעמען.",
+   "a_en": "Yes, 3 months. Cool, pour into containers, leave 1 inch of space at the top. Freeze without noodles and matzo balls — add them when reheating."
+  },
+  {
+   "id": "freeze_chicken",
+   "kw_yi": [
+    "געקאכטע הינדל פרייזן",
+    "פלייש פרייזן",
+    "הינדל פריזער"
+   ],
+   "kw_en": [
+    "freeze cooked chicken",
+    "freeze meat",
+    "freeze chicken"
+   ],
+   "q_yi": "ווי לאנג האלט געקאכטע הינדל/פלייש אין פריזער?",
+   "q_en": "How long does cooked chicken or meat keep in the freezer?",
+   "a_yi": "געקאכטע הינדל און פלייש: 2–3 חדשים, גוט איינגעווייקלט, בעסער מיט זאפט/סאס. רויע הינדל: ביז 9 חדשים; רויע פלייש: 6–12 חדשים.",
+   "a_en": "Cooked chicken and meat: 2–3 months, wrapped well, best with gravy/sauce. Raw chicken: up to 9 months; raw meat: 6–12 months."
+  },
+  {
+   "id": "freeze_cake",
+   "kw_yi": [
+    "קעיק פרייזן",
+    "קעיקס פריזער",
+    "לעקעך פרייזן"
+   ],
+   "kw_en": [
+    "freeze cake",
+    "cake freezer"
+   ],
+   "q_yi": "מעג מען פרייזן קעיקס?",
+   "q_en": "Can I freeze cakes?",
+   "a_yi": "יא, רוב קעיקס האלטן 2–3 חדשים. לאזט אפקילן, ווייקלט איין אין פלאסטיק און פאויל. מיט קרעם אדער גלעיז — פרייזט עס ערשט אפן 1 שעה, דערנאך ווייקלט איין.",
+   "a_en": "Yes, most cakes keep 2–3 months. Cool, wrap in plastic and foil. With frosting or glaze — freeze open 1 hour first, then wrap."
+  },
+  {
+   "id": "defrost",
+   "kw_yi": [
+    "אויפטאיען",
+    "אויפטויען",
+    "דיפראסט",
+    "פון פריזער"
+   ],
+   "kw_en": [
+    "defrost",
+    "thaw",
+    "from freezer"
+   ],
+   "q_yi": "ווי טאיט מען אויף זיכער?",
+   "q_en": "How do I defrost safely?",
+   "a_yi": "דאס זיכערסטע: אין פרידזשידער — הינדל אדער פלייש דארף 1 טאג פאר יעדע 4–5 פונט. שנעלער: אין א פארמאכט זעקל אין קאלט וואסער, טוישט דאס וואסער יעדע האלבע שעה. לאזט נישט רויע פלייש אדער הינדל אויפ'ן טיש.",
+   "a_en": "Safest: in the fridge — chicken or meat needs 1 day per 4–5 pounds. Faster: in a sealed bag in cold water, changing the water every half hour. Don't leave raw meat or chicken on the counter."
+  },
+  {
+   "id": "leftovers",
+   "kw_yi": [
+    "איבערגעבליבן",
+    "רעשטלעך",
+    "ווי לאנג אין פרידזשידער",
+    "לעפטאוווערס"
+   ],
+   "kw_en": [
+    "leftovers",
+    "fridge how long",
+    "how long in fridge"
+   ],
+   "q_yi": "ווי לאנג האלט איבערגעבליבענע עסן אין פרידזשידער?",
+   "q_en": "How long do leftovers keep in the fridge?",
+   "a_yi": "געקאכטע עסן: 3–4 טעג. פיש: 2 טעג. זופ: 3–4 טעג. לייגט עס אין פרידזשידער אין 2 שעה נאכ'ן עסן. ווען ס'שמעקט אדער זעט אויס נישט גוט — ווארפט ארויס.",
+   "a_en": "Cooked food: 3–4 days. Fish: 2 days. Soup: 3–4 days. Put it in the fridge within 2 hours after eating. If it smells or looks off — throw it out."
+  },
+  {
+   "id": "challah_rise",
+   "kw_yi": [
+    "חלה הייבט נישט",
+    "טייג הייבט זיך נישט",
+    "חלה שווער",
+    "חלה געדיכט",
+    "הייוון ארבעט נישט"
+   ],
+   "kw_en": [
+    "challah didn't rise",
+    "dough not rising",
+    "dense challah",
+    "heavy challah"
+   ],
+   "q_yi": "פארוואס האט די חלה זיך נישט געהויבן / איז שווער?",
+   "q_en": "Why didn't my challah rise / why is it dense?",
+   "a_yi": "אפט איז די הייוון אלט, אדער דאס וואסער איז געווען צו הייס (עס הרגט די הייוון) — עס דארף זיין לעבליך ווארעם. אויך: צו פיל מעל, צו ווייניג קנעטן, אדער א קאלטער צימער. לאזט עס הייבן אין א ווארעמען ארט ביז עס ווערט טאפל אזוי גרויס.",
+   "a_en": "Often the yeast is old, or the water was too hot (it kills the yeast) — it should be lukewarm. Also: too much flour, too little kneading, or a cold room. Let it rise in a warm place until doubled."
+  },
+  {
+   "id": "gray_kugel",
+   "kw_yi": [
+    "קוגל גרוי",
+    "קארטאפל ווערן שווארץ",
+    "קארטאפל ברוין",
+    "קוגל טונקל"
+   ],
+   "kw_en": [
+    "gray kugel",
+    "grey kugel",
+    "potatoes turning dark",
+    "kugel dark"
+   ],
+   "q_yi": "פארוואס ווערט מיין קארטאפל קוגל גרוי?",
+   "q_en": "Why does my potato kugel turn gray?",
+   "a_yi": "געריבענע קארטאפל ווערן גרוי פון לופט. ריבט די ציבעלע ערשט און מישט די קארטאפל גלייך אריין, לייגט צו די אייער און זאלץ שנעל, און באקט באלד. א ביסל קאכנדיג וואסער אדער הייסע אויל אויף די געריבענע קארטאפל העלפט אויך.",
+   "a_en": "Grated potatoes turn gray from air. Grate the onion first and mix the potatoes straight in, add the eggs and salt quickly, and bake right away. A little boiling water or hot oil over the grated potatoes also helps."
+  },
+  {
+   "id": "cake_fell",
+   "kw_yi": [
+    "קעיק איז געפאלן",
+    "קעיק איינגעפאלן",
+    "קעיק פאלט"
+   ],
+   "kw_en": [
+    "cake fell",
+    "cake sank",
+    "cake collapsed"
+   ],
+   "q_yi": "פארוואס איז מיין קעיק אריינגעפאלן?",
+   "q_en": "Why did my cake fall?",
+   "a_yi": "געווענליך: מ'האט געעפנט די אויוון צו פרי, צו פיל בעיקינג פאודער, נישט גענוג געבאקן, אדער די אייער-ווייסל זענען צו שטארק געשלאגן און צו שנעל אריינגעמישט. עפנט נישט די אויוון ביז ¾ פון דער צייט, און טשעקט מיט א ציינשטעכער.",
+   "a_en": "Usually: the oven was opened too early, too much baking powder, underbaked, or the whites were overbeaten and folded in too fast. Don't open the oven until ¾ of the time, and check with a toothpick."
+  },
+  {
+   "id": "salty_soup",
+   "kw_yi": [
+    "זופ צו געזאלצן",
+    "צו פיל זאלץ",
+    "געזאלצן",
+    "צו זאלציג"
+   ],
+   "kw_en": [
+    "too salty",
+    "salty soup",
+    "oversalted"
+   ],
+   "q_yi": "די זופ איז צו געזאלצן — וואס טוט מען?",
+   "q_en": "My soup is too salty — what do I do?",
+   "a_yi": "לייגט צו וואסער (אן זאלץ) און קאכט נאך א ביסל. אדער קאכט א געשיילטע קארטאפל אין דער זופ 15 מינוט — זי נעמט צו א טייל פון דעם זאלץ; נעמט זי ארויס. א טראפן לימענע אדער צוקער באלאנסירט אויך דעם טעם.",
+   "a_en": "Add water (no salt) and cook a bit more. Or cook a peeled potato in the soup 15 minutes — it absorbs some salt; take it out. A drop of lemon or sugar also balances the taste."
+  },
+  {
+   "id": "clear_soup",
+   "kw_yi": [
+    "קלארע זופ",
+    "זופ קלאר",
+    "זופ טריב",
+    "שוים"
+   ],
+   "kw_en": [
+    "clear soup",
+    "cloudy soup",
+    "foam",
+    "skim"
+   ],
+   "q_yi": "ווי מאכט מען א קלארע הינדל זופ?",
+   "q_en": "How do I make clear chicken soup?",
+   "a_yi": "לייגט דאס הינדל אין קאלט וואסער און ברענגט פאמעלעך צום קאכן. נעמט אראפ דעם שוים פון אויבן. דערנאך קאכט אויף גאנץ קליין פייער, נישט שטארק בולבלען, 2–3 שעה. גיסט עס דורך א זיפ מיט א טוך.",
+   "a_en": "Put the chicken in cold water and bring slowly to a boil. Skim the foam from the top. Then cook on very low, not a hard boil, 2–3 hours. Strain through a sieve lined with a cloth."
+  },
+  {
+   "id": "cholent_thick",
+   "kw_yi": [
+    "טשאלנט דיקער",
+    "טשאלנט צו וואסעריג",
+    "טשאלנט צו דיק",
+    "טשאלנט דינער"
+   ],
+   "kw_en": [
+    "cholent thicker",
+    "cholent watery",
+    "cholent too thick",
+    "cholent thinner"
+   ],
+   "q_yi": "ווי מאכט מען טשאלנט דיקער אדער דינער?",
+   "q_en": "How do I make cholent thicker or thinner?",
+   "a_yi": "דיקער: מער גערשטן אדער קארטאפל, אדער 1–2 לעפל קארטאפל-מעל צעמישט אין וואסער פאר שבת; ווייניגער וואסער. דינער: מער וואסער פאר שבת, ווייניגער גערשטן. וועגן צולייגן אויף שבת — פרעגט אייער רב.",
+   "a_en": "Thicker: more barley or potatoes, or 1–2 tbsp potato starch mixed with water before Shabbos; less water. Thinner: more water before Shabbos, less barley. About adding on Shabbos — ask your rav."
+  },
+  {
+   "id": "double_recipe",
+   "kw_yi": [
+    "טאפל",
+    "האלב",
+    "צוויי מאל",
+    "טאפלען",
+    "האלבירן"
+   ],
+   "kw_en": [
+    "double",
+    "halve",
+    "half recipe",
+    "double recipe",
+    "scale"
+   ],
+   "q_yi": "ווי טאפלט/האלבירט מען א רעצעפט?",
+   "q_en": "How do I double or halve a recipe?",
+   "a_yi": "מאלט אלעס מיט 2 (אדער טיילט אויף 2). א האלבע איי: צעשלאגט 1 איי און נעמט האלב (בערך 2 לעפל). די באקצייט: א טאפלטע אין צוויי פענס — די זעלבע צייט; אין איין גרעסערע פאן — 15–20 מינוט מער. זאלץ און געווירץ — לייגט א ביסל ווייניגער און פרובירט.",
+   "a_en": "Multiply everything by 2 (or divide by 2). Half an egg: beat 1 egg and use half (about 2 tbsp). Baking time: a double in two pans — same time; in one bigger pan — 15–20 minutes more. Salt and spices — add a little less and taste."
+  },
+  {
+   "id": "kiddush_amounts",
+   "kw_yi": [
+    "קידוש",
+    "וויפיל עסן",
+    "געסט",
+    "קידוש פאר",
+    "וויפיל צו מאכן"
+   ],
+   "kw_en": [
+    "kiddush",
+    "how much food",
+    "guests",
+    "feed a crowd",
+    "party amounts"
+   ],
+   "q_yi": "וויפיל עסן דארף איך פאר א קידוש?",
+   "q_en": "How much food for a kiddush?",
+   "a_yi": "פאר 50 מענטשן: טשאלנט — רעכנט 1 כאפ פאר מענטש (בערך 2 גרויסע טעפ), 4 קוגלען 9×13, 3–4 פונט הערינג, 1 פונט קיכלעך/קעיק פאר 8 מענטשן, 2 שיסלען אויגערקעס/סאלאט.",
+   "a_en": "For 50 people: cholent — plan 1 cup per person (about 2 big pots), 4 kugels 9×13, 3–4 lb herring, 1 lb cookies/cake per 8 people, 2 bowls pickles/salad."
+  },
+  {
+   "id": "seudah_amounts",
+   "kw_yi": [
+    "שבת סעודה",
+    "וויפיל פאר געסט",
+    "סעודה פאר",
+    "שבת געסט"
+   ],
+   "kw_en": [
+    "shabbos meal",
+    "seudah",
+    "guests shabbos",
+    "how much for guests"
+   ],
+   "q_yi": "וויפיל עסן פאר א שבת סעודה מיט געסט?",
+   "q_en": "How much food for a Shabbos meal with guests?",
+   "a_yi": "פאר 10 מענטשן: 1 געפילטע פיש לאָוף (10 שטיקלעך), 3 קווארט זופ, 2 הינדלעך אדער 4 פונט פלייש, 2 קוגלען, 2 סאלאטן, 1 קעיק. בעסער א ביסל מער — מ'קען פרייזן.",
+   "a_en": "For 10 people: 1 gefilte fish loaf (10 slices), 3 quarts soup, 2 chickens or 4 lb meat, 2 kugels, 2 salads, 1 cake. Better a little extra — you can freeze it."
+  },
+  {
+   "id": "make_pareve",
+   "kw_yi": [
+    "פארעוו מאכן",
+    "פארעווע",
+    "אן מילך",
+    "פארעווע רעצעפט"
+   ],
+   "kw_en": [
+    "make pareve",
+    "pareve",
+    "dairy free",
+    "non dairy"
+   ],
+   "q_yi": "ווי מאך איך א מילכיגע רעצעפט פארעוו?",
+   "q_en": "How do I make a milchig recipe pareve?",
+   "a_yi": "פוטער → מארדזשארין אדער אויל; מילך → פארעווע קרימער אדער סויע-מילך; שמאנט → פארעווע וויפ; קעז → פארעווע קעז; שאקאלאד → פארעווע. אלעס מיט א פארעווע הכשר, און באקט אין פארעווע כלים.",
+   "a_en": "Butter → margarine or oil; milk → pareve creamer or soy milk; cream → pareve whip; cheese → pareve cheese; chocolate → pareve. Everything with a pareve hechsher, and bake in pareve dishes."
+  },
+  {
+   "id": "same_pot",
+   "kw_yi": [
+    "זעלבע טאפ",
+    "מילכיג פליישיג טאפ",
+    "זעלבע כלים",
+    "פארמישט",
+    "טאפ פארמישט"
+   ],
+   "kw_en": [
+    "same pot",
+    "same pan",
+    "mixed up dishes",
+    "milchig fleishig pot"
+   ],
+   "q_yi": "מעג מען נוצן דעם זעלבן טאפ פאר מילכיג און פליישיג?",
+   "q_en": "Can I use the same pot for milchig and fleishig?",
+   "a_yi": "ניין. האלט באזונדערע טעפ, פענס, לעפלעך און מעסערס פאר מילכיג, פליישיג און פארעוו. אויב עס האט זיך פארמישט — שטעלט אוועק די כלים און פרעגט אייער רב.",
+   "a_en": "No. Keep separate pots, pans, spoons and knives for milchig, fleishig and pareve. If something got mixed up — set the dishes aside and ask your rav."
+  },
+  {
+   "id": "fish_meat",
+   "kw_yi": [
+    "פיש מיט פלייש",
+    "פיש און פלייש",
+    "פיש פליישיג"
+   ],
+   "kw_en": [
+    "fish with meat",
+    "fish and meat"
+   ],
+   "q_yi": "מעג מען קאכן פיש מיט פלייש?",
+   "q_en": "Can I cook fish with meat?",
+   "a_yi": "ניין — פיש און פלייש קאכט מען נישט און עסט מען נישט צוזאמען. ביי א סעודה עסט מען פיש באזונדער, און מ'שווענקט/טוישט צווישן. וועגן די פרטים — פרעגט אייער רב.",
+   "a_en": "No — fish and meat are not cooked or eaten together. At a meal fish is eaten separately, rinsing/changing in between. For the details — ask your rav."
+  },
+  {
+   "id": "wait_meat_milk",
+   "kw_yi": [
+    "ווארטן",
+    "זעקס שעה",
+    "וויפיל צו ווארטן",
+    "נאך פלייש",
+    "מילכיג נאך פליישיג"
+   ],
+   "kw_en": [
+    "wait",
+    "six hours",
+    "how long wait",
+    "meat then milk",
+    "after meat"
+   ],
+   "q_yi": "וויפיל שעה ווארט מען צווישן פלייש און מילך?",
+   "q_en": "How long to wait between meat and milk?",
+   "a_yi": "פילע היימישע משפחות ווארטן 6 שעה נאך פלייש פאר מילכיג. פאלגט אייער משפחה'ס מנהג, און פרעגט אייער רב.",
+   "a_en": "Many heimish families wait 6 hours after meat before milchig. Follow your family's minhag, and ask your rav."
+  },
+  {
+   "id": "eggs_blood",
+   "kw_yi": [
+    "בלוט אין איי",
+    "בלוט פלעק",
+    "אייער טשעקן",
+    "בלוט שפרענקל"
+   ],
+   "kw_en": [
+    "blood spot",
+    "blood in egg",
+    "check eggs"
+   ],
+   "q_yi": "ווי טשעקט מען אייער פאר בלוט?",
+   "q_en": "How do I check eggs for blood spots?",
+   "a_yi": "צעשלאגט יעדע איי באזונדער אין א קליין גלאז, קוקט, און ערשט דערנאך גיסט צו צו די אנדערע. אויב איר זעט א בלוט-פלעק — ווארפט ארויס די איי און שווענקט אפ דאס גלאז. אויב איר זענט נישט זיכער — פרעגט אייער רב.",
+   "a_en": "Crack each egg separately into a small glass, look, and only then add it to the others. If you see a blood spot — throw out the egg and rinse the glass. If unsure — ask your rav."
+  },
+  {
+   "id": "check_bugs",
+   "kw_yi": [
+    "וואָרעם",
+    "ווערעם",
+    "טשעקן",
+    "בדיקה",
+    "ליכט קעסטל",
+    "זיפן",
+    "זיפט"
+   ],
+   "kw_en": [
+    "bugs",
+    "check for bugs",
+    "insects",
+    "light box",
+    "sift"
+   ],
+   "q_yi": "ווי טשעקט מען פאר וואָרעם?",
+   "q_en": "How do I check for bugs?",
+   "a_yi": "מעל: זיפט מיט א פיינעם זיפ פאר יעדן נוצן. רייז, בעבלעך: שיט אויס אויף א ווייסן טעלער און קוקט. גרינס און סאלאט: ווייקן, שווענקען, קוקן אויף א ליכט-קעסטל — אדער נעמט געטשעקטע פראזענע מיט א הכשר. פאלגט אייער רב.",
+   "a_en": "Flour: sift with a fine sieve before each use. Rice, beans: spread on a white plate and look. Greens and lettuce: soak, rinse, check on a light box — or use checked frozen ones with a hechsher. Follow your rav."
+  },
+  {
+   "id": "kashering_meat",
+   "kw_yi": [
+    "כשר'ן",
+    "זאלצן פלייש",
+    "פלייש כשרן",
+    "לעבער",
+    "לעבערס",
+    "ברוילן"
+   ],
+   "kw_en": [
+    "kasher meat",
+    "salting meat",
+    "liver",
+    "broil liver",
+    "kashering"
+   ],
+   "q_yi": "דארף מען זאלצן (כשר'ן) פלייש?",
+   "q_en": "Do I need to salt (kasher) meat?",
+   "a_yi": "היינט קויפט מען פלייש און הינדל שוין געכשרט, מיט א הכשר. לעבער דארף מען ברוילן אויף פייער פאר'ן קאכן — ווי אזוי, פרעגט אייער רב, אדער קויפט שוין געברוילטע מיט א הכשר.",
+   "a_en": "Today meat and chicken are bought already kashered, with a hechsher. Liver must be broiled over fire before cooking — how, ask your rav, or buy it pre-broiled with a hechsher."
+  },
+  {
+   "id": "hafrashas_challah",
+   "kw_yi": [
+    "הפרשת חלה",
+    "חלה נעמען",
+    "וויפיל מעל ברכה",
+    "שיעור חלה",
+    "נעמען חלה"
+   ],
+   "kw_en": [
+    "hafrashas challah",
+    "separate challah",
+    "taking challah",
+    "challah bracha"
+   ],
+   "q_yi": "ווען נעמט מען חלה מיט א ברכה?",
+   "q_en": "When do you take challah with a bracha?",
+   "a_yi": "ווען מ'באקט מיט בערך 5 פונט מעל, נעמט מען חלה מיט א ברכה; פון בערך 2½–3 פונט נעמט מען אן א ברכה. מ'נעמט א קליין שטיקל טייג (ווי א זית), מ'זאגט „הרי זו חלה“ און מ'פארברענט עס אינגאנצן. דעם פונקטליכן שיעור — פרעגט אייער רב.",
+   "a_en": "When baking with about 5 pounds of flour, challah is taken with a bracha; from about 2½–3 pounds it is taken without a bracha. You take a small piece of dough (olive-size), say “harei zu challah” and burn it completely. For the exact amount — ask your rav."
+  },
+  {
+   "id": "pesach_kitchen",
+   "kw_yi": [
+    "פסח קיך",
+    "פסח כלים",
+    "פסח'דיג",
+    "פסח קאכן"
+   ],
+   "kw_en": [
+    "pesach kitchen",
+    "passover kitchen",
+    "pesach dishes",
+    "kosher for passover"
+   ],
+   "q_yi": "וואס דארף מען וויסן פאר'ן פסח קיך?",
+   "q_en": "Pesach kitchen basics?",
+   "a_yi": "מ'נוצט באזונדערע פסח'דיגע כלים, און נאר פראדוקטן כשר לפסח. אסאך היימישע משפחות עסן נישט געבראקטס און נוצן ווייניג פראדוקטן — קארטאפל, אייער, פלייש, פיש, גרינס. ווי אזוי צו כשר'ן דעם קיך — פרעגט אייער רב; פאלגט אייער משפחה'ס מנהג.",
+   "a_en": "Use separate Pesach dishes and only kosher-for-Pesach products. Many heimish families don't eat gebrokts and use few products — potatoes, eggs, meat, fish, vegetables. How to kasher the kitchen — ask your rav; follow your family's minhag."
+  },
+  {
+   "id": "simanim",
+   "kw_yi": [
+    "סימנים",
+    "ראש השנה סימנים",
+    "יהי רצון"
+   ],
+   "kw_en": [
+    "simanim",
+    "rosh hashana symbols",
+    "rosh hashanah foods"
+   ],
+   "q_yi": "וואס זענען די סימנים פון ראש השנה?",
+   "q_en": "What are the Rosh Hashana simanim?",
+   "a_yi": "עפל אין האניג, א קאפ פון א פיש, מעהרן, בוריקעס, פארע (לייק), קירבעס, רוביא (בעבלעך), טייטלען, מילגרוים (רימונים). יעדע מיט איר יהי רצון — לויט אייער משפחה'ס מנהג.",
+   "a_en": "Apple in honey, a fish head, carrots, beets, leeks, squash/gourd, black-eyed peas, dates, pomegranates. Each with its yehi ratzon — follow your family's minhag."
+  },
+  {
+   "id": "before_fast",
+   "kw_yi": [
+    "תענית",
+    "פאר'ן פאסטן",
+    "פאסט",
+    "יום כיפור עסן",
+    "סעודה מפסקת"
+   ],
+   "kw_en": [
+    "fast",
+    "before fast",
+    "yom kippur meal",
+    "pre fast"
+   ],
+   "q_yi": "וואס עסט מען פאר א תענית?",
+   "q_en": "What to eat before a fast?",
+   "a_yi": "א פשוטע סעודה, נישט צו געזאלצן און נישט צו שארף: הינדל זופ מיט קרעפלעך אדער רייז, געקאכטע הינדל, קארטאפל, א ביסל ברויט. טרינקט גענוג וואסער. לאזט אויס שטארק געזאלצענע זאכן (הערינג, אויגערקעס).",
+   "a_en": "A simple meal, not too salty or spicy: chicken soup with kreplach or rice, boiled chicken, potatoes, some bread. Drink enough water. Skip very salty foods (herring, pickles)."
+  },
+  {
+   "id": "sholom_zochor",
+   "kw_yi": [
+    "שלום זכר",
+    "נאהיט",
+    "ארבעס",
+    "ארבעס קאכן"
+   ],
+   "kw_en": [
+    "sholom zochor",
+    "shalom zachar",
+    "chickpeas",
+    "nahit",
+    "arbes"
+   ],
+   "q_yi": "וואס מאכט מען פאר א שלום זכר?",
+   "q_en": "What to make for a sholom zochor?",
+   "a_yi": "דאס היימישע: געקאכטע ארבעס (נאהיט) מיט זאלץ און פעפער, ביר, קיכלעך, פירות, און אפט א לאקשן קוגל. פאר 30 מענטשן — 2 פונט טרוקענע ארבעס, איבער נאכט איינגעווייקט, 1½ שעה געקאכט.",
+   "a_en": "The heimish way: cooked chickpeas (arbes/nahit) with salt and pepper, beer, cookies, fruit, and often a lokshen kugel. For 30 people — 2 lb dry chickpeas, soaked overnight, boiled 1½ hours."
+  },
+  {
+   "id": "bris_food",
+   "kw_yi": [
+    "ברית",
+    "ברית עסן",
+    "ברית סעודה",
+    "קידוש ברית"
+   ],
+   "kw_en": [
+    "bris",
+    "bris food",
+    "bris meal",
+    "brit"
+   ],
+   "q_yi": "וואס מאכט מען פאר א ברית?",
+   "q_en": "What to make for a bris?",
+   "a_yi": "געווענליך א מילכיגע אדער פארעווע סעודה אין דער פרי: בעיגלס, קעז, פיש (הערינג, סאלמען), אייער-סאלאט, קעיקס, קאווע. א פליישיגע סעודה — לויט מנהג. פאר 50 מענטשן: 50 בעיגלס, 3 פונט פיש, 3 קעיקס.",
+   "a_en": "Usually a milchig or pareve morning meal: bagels, cheese, fish (herring, salmon), egg salad, cakes, coffee. A fleishig meal — by minhag. For 50 people: 50 bagels, 3 lb fish, 3 cakes."
+  },
+  {
+   "id": "sheva_brachos",
+   "kw_yi": [
+    "שבע ברכות",
+    "שבע ברכות עסן",
+    "חתונה עסן"
+   ],
+   "kw_en": [
+    "sheva brachos",
+    "sheva berachot"
+   ],
+   "q_yi": "וואס מאכט מען פאר שבע ברכות?",
+   "q_en": "What to make for sheva brachos?",
+   "a_yi": "א פולע סעודה: געפילטע פיש אדער סאלמען, הינדל זופ, הינדל אדער פלייש, 2 צוגאבן (קוגל, רייז אדער קארטאפל), סאלאט, און א דעסערט (פארעווע קעיק, פירות). רעכנט ⅓–½ פונט פלייש פאר מענטש.",
+   "a_en": "A full meal: gefilte fish or salmon, chicken soup, chicken or meat, 2 sides (kugel, rice or potatoes), salad, and a dessert (pareve cake, fruit). Plan ⅓–½ pound meat per person."
+  },
+  {
+   "id": "quick_supper",
+   "kw_yi": [
+    "שנעלע וועטשערע",
+    "וועטשערע",
+    "סאפער",
+    "שנעל עסן",
+    "וואכעדיג"
+   ],
+   "kw_en": [
+    "quick supper",
+    "supper",
+    "dinner",
+    "quick dinner",
+    "weeknight"
+   ],
+   "q_yi": "וואס קען איך שנעל מאכן פאר וועטשערע?",
+   "q_en": "What can I make quickly for supper?",
+   "a_yi": "שניצל מיט רייז (30 מינוט), לאקשן מיט קעז (מילכיג, 15 מינוט), פיש שטיקער אין אויוון (20 מינוט), שאקשוקע מיט אייער (20 מינוט), געהאקט פלייש סאס מיט פאסטא (25 מינוט). קוקט אויך די וואכעדיגע רעצעפטן אין קאכבוך.",
+   "a_en": "Cutlets with rice (30 min), noodles with cheese (milchig, 15 min), baked fish fillets (20 min), shakshuka with eggs (20 min), ground meat sauce with pasta (25 min). Also look at the weekday recipes in the recipe book."
+  },
+  {
+   "id": "kids_ideas",
+   "kw_yi": [
+    "קינדער",
+    "קינדער עסן",
+    "פאר קינדער",
+    "קינדער האבן ליב"
+   ],
+   "kw_en": [
+    "kids",
+    "kid friendly",
+    "children",
+    "for kids"
+   ],
+   "q_yi": "וואס עסן קינדער גערן?",
+   "q_en": "Kid-friendly ideas?",
+   "a_yi": "שניצל-שטיקלעך (נאגעטס) אין אויוון, לאקשן מיט פוטער און קעז, פיצא בעיגלס, פלייש-בעלעך אין טאמאטע-סאס, קארטאפל-פרייס אין אויוון, פאנקעיקס. שניידט גרינס אין שטעקלעך מיט א דיפ.",
+   "a_en": "Oven chicken nuggets, noodles with butter and cheese, pizza bagels, meatballs in tomato sauce, oven fries, pancakes. Cut vegetables into sticks with a dip."
+  },
+  {
+   "id": "challah_dough",
+   "kw_yi": [
+    "חלה טייג",
+    "חלה רעצעפט",
+    "וויפיל הייוון חלה",
+    "טייג קנעטן"
+   ],
+   "kw_en": [
+    "challah dough",
+    "challah recipe",
+    "knead dough"
+   ],
+   "q_yi": "וויפיל הייוון און וואסער פאר 5 פונט מעל?",
+   "q_en": "How much yeast and water for 5 pounds of flour?",
+   "a_yi": "פאר 5 פונט מעל: 3 פעקלעך טרוקענע הייוון (אדער 2 אונס פרישע), 4–4½ כאפ לעבליך ווארעם וואסער, 1–1½ כאפ צוקער, 1 כאפ אויל, 3 אייער, 2 לעפל זאלץ. קנעט 10 מינוט, לאזט הייבן 1½–2 שעה. קוקט אויך די חלה רעצעפט אין קאכבוך.",
+   "a_en": "For 5 pounds flour: 3 packets dry yeast (or 2 oz fresh), 4–4½ cups lukewarm water, 1–1½ cups sugar, 1 cup oil, 3 eggs, 2 tbsp salt. Knead 10 minutes, let rise 1½–2 hours. Also see the challah recipe in the book."
+  },
+  {
+   "id": "cholent_time",
+   "kw_yi": [
+    "טשאלנט",
+    "טשאלנט קאכן",
+    "ווי לאנג טשאלנט",
+    "קראק פאט"
+   ],
+   "kw_en": [
+    "cholent",
+    "cook cholent",
+    "crock pot",
+    "slow cooker"
+   ],
+   "q_yi": "ווי לאנג קאכט מען טשאלנט?",
+   "q_en": "How long to cook cholent?",
+   "a_yi": "לייגט עס אריין פרייטאג ביז מיטאג, קאכט עס אויף HIGH 1–2 שעה, דערנאך LOW ביז שבת צו מיטאג (18–20 שעה). מיט גענוג וואסער ווערט עס ווייך און ברוין. וועגן שבת הלכות — פרעגט אייער רב.",
+   "a_en": "Put it in Friday by midday, cook on HIGH 1–2 hours, then LOW until Shabbos lunch (18–20 hours). With enough water it gets soft and brown. For Shabbos halachos — ask your rav."
+  },
+  {
+   "id": "chicken_soup_time",
+   "kw_yi": [
+    "הינדל זופ",
+    "יויך קאכן",
+    "זופ קאכן",
+    "ווי לאנג זופ"
+   ],
+   "kw_en": [
+    "chicken soup",
+    "how long soup",
+    "cook soup"
+   ],
+   "q_yi": "ווי לאנג קאכט מען הינדל זופ?",
+   "q_en": "How long to cook chicken soup?",
+   "a_yi": "2–3 שעה אויף קליין פייער. פאר א גרויסן טאפ (8 קווארט): 1 הינדל אדער 3 פונט שטיקער, 3 מערן, 2 סעלעריע, 1 ציבעלע, 1 פעטרישקע-ווארצל, א ביסל דיל, זאלץ. דעם דיל לייגט ערשט די לעצטע האלבע שעה.",
+   "a_en": "2–3 hours on low. For a big pot (8 quarts): 1 chicken or 3 lb pieces, 3 carrots, 2 celery, 1 onion, 1 parsley root, some dill, salt. Add the dill only in the last half hour."
+  },
+  {
+   "id": "matzo_balls",
+   "kw_yi": [
+    "קניידלעך",
+    "מצה קניידלעך",
+    "קניידלעך הארט",
+    "קניידלעך ווייך"
+   ],
+   "kw_en": [
+    "matzo balls",
+    "kneidlach",
+    "hard matzo balls",
+    "fluffy matzo balls"
+   ],
+   "q_yi": "ווי מאכט מען ווייכע קניידלעך?",
+   "q_en": "How do I make soft matzo balls?",
+   "a_yi": "4 אייער, ¼ כאפ אויל, ¼ כאפ סאדע-וואסער אדער זופ, 1 כאפ מצה מעל, זאלץ. לאזט שטיין אין פרידזשידער 30 מינוט, מאכט נאסע הענט, קנייטשט נישט שטארק. קאכט 30–40 מינוט, צוגעדעקט, אין קאכנדיג זאלץ-וואסער.",
+   "a_en": "4 eggs, ¼ cup oil, ¼ cup seltzer or soup, 1 cup matzo meal, salt. Chill 30 minutes, use wet hands, don't press hard. Cook 30–40 minutes, covered, in boiling salted water."
+  },
+  {
+   "id": "crispy_kugel",
+   "kw_yi": [
+    "קנוספערדיג",
+    "קריספי",
+    "קוגל קריספי",
+    "באדן"
+   ],
+   "kw_en": [
+    "crispy",
+    "crispy kugel",
+    "crunchy"
+   ],
+   "q_yi": "ווי מאכט מען א קוגל מער קנוספערדיג?",
+   "q_en": "How do I make kugel crispier?",
+   "a_yi": "מאכט הייס דעם אויל אין דער פאן אין אויוון פאר איר גיסט אריין, באקט אויף 400°F (200°C) אפגעדעקט, און לייגט א ביסל אויל אויבן. א מעטאל פאן מאכט מער קנוספערדיג ווי א פאויל פאן.",
+   "a_en": "Heat the oil in the pan in the oven before pouring in, bake at 400°F (200°C) uncovered, and drizzle a little oil on top. A metal pan gets crispier than a foil pan."
+  },
+  {
+   "id": "dry_chicken",
+   "kw_yi": [
+    "הינדל טרוקן",
+    "טרוקענע הינדל",
+    "פלייש טרוקן",
+    "שניצל טרוקן"
+   ],
+   "kw_en": [
+    "dry chicken",
+    "chicken dry",
+    "meat dry",
+    "tough meat"
+   ],
+   "q_yi": "פארוואס ווערט מיין הינדל/פלייש טרוקן?",
+   "q_en": "Why does my chicken or meat get dry?",
+   "a_yi": "געווענליך: צו לאנג געבאקן, אפגעדעקט צו פרי, אדער צו הייס. דעקט צו מיט פאויל, לייגט א ביסל זאפט/סאס, און נעמט ארויס ווען ס'איז 165°F. פלייש וואס איז הארט דארף נאך צייט — קאכט עס לענגער, צוגעדעקט.",
+   "a_en": "Usually: baked too long, uncovered too early, or too hot. Cover with foil, add a little liquid/sauce, and take it out at 165°F. Meat that is tough needs more time — cook it longer, covered."
+  },
+  {
+   "id": "reheat",
+   "kw_yi": [
+    "אויפווארעמען",
+    "ווארעמען",
+    "אויפווארעמען עסן",
+    "מייקראוועיוו"
+   ],
+   "kw_en": [
+    "reheat",
+    "warm up",
+    "microwave"
+   ],
+   "q_yi": "ווי ווארעמט מען אויף עסן אז ס'זאל נישט ווערן טרוקן?",
+   "q_en": "How do I reheat food without drying it?",
+   "a_yi": "צוגעדעקט מיט פאויל, מיט 2–3 לעפל וואסער אדער זופ, אויף 300–325°F (150–160°C) 20–30 מינוט. קוגל אפגעדעקט פאר קנוספערדיג. אין מייקראוועיוו: צוגעדעקט, אין קורצע מאלן. אויף שבת — פרעגט אייער רב.",
+   "a_en": "Covered with foil, with 2–3 tablespoons water or soup, at 300–325°F (150–160°C) 20–30 minutes. Kugel uncovered to keep it crisp. In the microwave: covered, in short bursts. On Shabbos — ask your rav."
+  },
+  {
+   "id": "fish_smell",
+   "kw_yi": [
+    "פיש שמעקט",
+    "פיש גערוך",
+    "שמעקט"
+   ],
+   "kw_en": [
+    "fish smell",
+    "fishy smell",
+    "smell"
+   ],
+   "q_yi": "ווי באקומט מען אוועק דעם פיש גערוך?",
+   "q_en": "How do I get rid of the fish smell?",
+   "a_yi": "נעמט פרישע פיש, שווענקט אפ און טרוקנט. ביים קאכן: לימענע, ציבעלע, און דיל העלפן. אין קיך: קאכט וואסער מיט לימענע-שאלעכץ אדער עסיג 10 מינוט, און עפנט א פענצטער.",
+   "a_en": "Use fresh fish, rinse and pat dry. When cooking: lemon, onion and dill help. In the kitchen: boil water with lemon peel or vinegar 10 minutes, and open a window."
+  },
+  {
+   "id": "pans_sizes",
+   "kw_yi": [
+    "פאן",
+    "9×13",
+    "פאן גרייס",
+    "אנדערע פאן",
+    "ראונד פאן"
+   ],
+   "kw_en": [
+    "pan size",
+    "9x13",
+    "different pan",
+    "round pan",
+    "pan"
+   ],
+   "q_yi": "קען איך נוצן אן אנדערע גרייס פאן?",
+   "q_en": "Can I use a different size pan?",
+   "a_yi": "א 9×13 = בערך צוויי 8- אדער 9-אינטשיגע ראונדע פענס. א קלענערע, טיפערע פאן דארף 10–15 מינוט מער; א גרעסערע, דינערע — 5–10 מינוט ווייניגער. טשעקט מיט א ציינשטעכער.",
+   "a_en": "A 9×13 = about two 8- or 9-inch round pans. A smaller, deeper pan needs 10–15 minutes more; a bigger, shallower one — 5–10 minutes less. Check with a toothpick."
+  },
+  {
+   "id": "onions_fry",
+   "kw_yi": [
+    "ציבעלע פרעגלען",
+    "געפרעגלטע ציבעלעס",
+    "ציבעלע ברוין",
+    "קאראמעליזירן"
+   ],
+   "kw_en": [
+    "fry onions",
+    "fried onions",
+    "caramelize onions",
+    "brown onions"
+   ],
+   "q_yi": "ווי פרעגלט מען ציבעלעס גאלד-ברוין?",
+   "q_en": "How do I fry onions golden brown?",
+   "a_yi": "שניידט דין, לייגט אין א פאן מיט 2–3 לעפל אויל אויף מיטלען פייער, מישט אפט. גאלד: 10–15 מינוט; טיף ברוין (זיס): 30–40 מינוט אויף קליין פייער. א קנייפ זאלץ העלפט.",
+   "a_en": "Slice thin, put in a pan with 2–3 tablespoons oil on medium heat, stir often. Golden: 10–15 minutes; deep brown (sweet): 30–40 minutes on low. A pinch of salt helps."
+  },
+  {
+   "id": "cake_dry",
+   "kw_yi": [
+    "קעיק טרוקן",
+    "טרוקענע קעיק",
+    "קעיק הארט"
+   ],
+   "kw_en": [
+    "dry cake",
+    "cake dry",
+    "hard cake"
+   ],
+   "q_yi": "פארוואס איז מיין קעיק טרוקן?",
+   "q_en": "Why is my cake dry?",
+   "a_yi": "געווענליך: צו לאנג געבאקן, צו פיל מעל (שעפט נישט מיט'ן כאפ — לייגט אריין מיט א לעפל און גלייכט אפ), אדער די אויוון איז צו הייס. נעמט עס ארויס ווען דער ציינשטעכער קומט ארויס מיט א פאר קרומען.",
+   "a_en": "Usually: baked too long, too much flour (don't scoop with the cup — spoon it in and level it), or the oven is too hot. Take it out when the toothpick comes out with a few crumbs."
+  },
+  {
+   "id": "herring",
+   "kw_yi": [
+    "הערינג",
+    "שמאלץ הערינג",
+    "הערינג סאלאט",
+    "מאטיעס"
+   ],
+   "kw_en": [
+    "herring",
+    "pickled herring",
+    "herring salad"
+   ],
+   "q_yi": "ווי טוט מען אויס הערינג פאר א קידוש?",
+   "q_en": "How do I prepare herring for a kiddush?",
+   "a_yi": "פון א דזשאר: לאזט אפרינען, שניידט אין שטיקלעך, לייגט צו געשניטענע ציבעלע, א ביסל צוקער און עסיג אדער מעיאנעז. גרייט עס דאנערשטאג/פרייטאג, האלט אין פרידזשידער. 3–4 פונט פאר 50 מענטשן.",
+   "a_en": "From a jar: drain, cut into pieces, add sliced onion, a little sugar and vinegar or mayonnaise. Prepare Thursday/Friday, keep in the fridge. 3–4 lb for 50 people."
+  },
+  {
+   "id": "recipe_from",
+   "kw_yi": [
+    "וואס קען איך מאכן",
+    "איך האב",
+    "מיט וואס",
+    "פון וואס"
+   ],
+   "kw_en": [
+    "what can i make",
+    "i have",
+    "with what",
+    "use up"
+   ],
+   "q_yi": "וואס קען איך מאכן מיט וואס איך האב?",
+   "q_en": "What can I make with what I have?",
+   "a_yi": "שרייבט וואס איר האט (למשל: הינדל, קארטאפל, ציבעלע), און איך וועל ווייזן רעצעפטן פון קאכבוך מיט די זאכן. אייער + קארטאפל → קוגל; הינדל + ציבעלע → געבאקענע הינדל; לאקשן + קעז → לאקשן קוגל (מילכיג).",
+   "a_en": "Write what you have (e.g. chicken, potatoes, onion), and I'll show recipes from the book with those things. Eggs + potatoes → kugel; chicken + onion → baked chicken; noodles + cheese → lokshen kugel (milchig)."
+  }
+ ],
+ "tref": [
+  {
+   "id": "cheeseburger",
+   "kw_yi": [
+    "טשיזבורגער",
+    "טשיז בורגער",
+    "בורגער מיט קעז",
+    "המבורגער מיט קעז"
+   ],
+   "kw_en": [
+    "cheeseburger",
+    "cheese burger",
+    "burger with cheese"
+   ],
+   "yi": "פלייש מיט מילך עסט מען נישט — א טשיזבורגער איז נישט כשר. א כשר'ע אידעע: א פלייש-בורגער מיט פארעווע „קעז“ מיט א הכשר, אדער א פיש- אדער גרינס-בורגער מיט אמת'דיגע קעז (מילכיג).",
+   "en": "Meat with milk is not eaten — a cheeseburger is not kosher. A kosher idea: a beef burger with pareve “cheese” with a hechsher, or a fish or veggie burger with real cheese (milchig)."
+  },
+  {
+   "id": "meat_cream_sauce",
+   "kw_yi": [
+    "אלפרעדא",
+    "טשיקן אלפרעדא",
+    "הינדל מיט שמאנט",
+    "פלייש מיט פוטער",
+    "פלייש מיט קרים",
+    "סטראגאנאף"
+   ],
+   "kw_en": [
+    "chicken alfredo",
+    "alfredo",
+    "beef stroganoff",
+    "stroganoff",
+    "meat with butter",
+    "chicken in cream sauce",
+    "meat with cream"
+   ],
+   "yi": "פלייש אדער הינדל מיט פוטער, שמאנט אדער קעז איז פלייש מיט מילך — דאס עסט מען נישט. מאכט עס מיט פארעווע קרימער אדער מארדזשארין אנשטאט — דאן איז עס פליישיג און כשר. אדער מאכט דעם סאס מילכיג מיט פיש אדער גרינס.",
+   "en": "Meat or chicken with butter, cream or cheese is meat with milk — that is not eaten. Make it with pareve creamer or margarine instead — then it is fleishig and kosher. Or make the sauce milchig with fish or vegetables."
+  },
+  {
+   "id": "lasagna_meat_cheese",
+   "kw_yi": [
+    "לאזאניע",
+    "לאזאניא",
+    "לאזאניע מיט פלייש",
+    "פיצא מיט פלייש",
+    "פעפעראני"
+   ],
+   "kw_en": [
+    "lasagna",
+    "meat lasagna",
+    "pepperoni pizza",
+    "meat pizza"
+   ],
+   "yi": "לאזאניע מיט פלייש און קעז צוזאמען איז נישט כשר. מאכט איינס פון די צוויי: א מילכיגע לאזאניע מיט קעז און גרינס, אדער א פליישיגע מיט פלייש-סאס און פארעווע „קעז“ מיט א הכשר.",
+   "en": "Lasagna with meat and cheese together is not kosher. Make one of the two: a milchig lasagna with cheese and vegetables, or a fleishig one with meat sauce and pareve “cheese” with a hechsher."
+  },
+  {
+   "id": "pork",
+   "kw_yi": [
+    "חזיר",
+    "חזיר פלייש",
+    "פארק",
+    "שווין"
+   ],
+   "kw_en": [
+    "pork",
+    "pig",
+    "pork chops",
+    "pulled pork",
+    "spare ribs pork"
+   ],
+   "yi": "חזיר איז נישט כשר. א כשר'ע אידעע: פלאנקען אדער ריבס פון רינדפלייש, אדער הינדל פולקעס, מיט דעם זעלבן סאס — אלעס מיט א הכשר.",
+   "en": "Pork is not kosher. A kosher idea: beef flanken or ribs, or chicken drumsticks, with the same sauce — everything with a hechsher."
+  },
+  {
+   "id": "ham",
+   "kw_yi": [
+    "העם",
+    "שינקע",
+    "שינקן"
+   ],
+   "kw_en": [
+    "ham"
+   ],
+   "yi": "העם איז חזיר — נישט כשר. אנשטאט: א געזאלצענע אינדיק-ברוסט (טורקי) אדער פאסטראמי מיט א הכשר.",
+   "en": "Ham is pork — not kosher. Instead: smoked turkey breast or pastrami with a hechsher."
+  },
+  {
+   "id": "bacon",
+   "kw_yi": [
+    "בעיקאן",
+    "בייקאן",
+    "בעקאן"
+   ],
+   "kw_en": [
+    "bacon"
+   ],
+   "yi": "בעיקאן איז חזיר — נישט כשר. א כשר'ע אידעע: „פלייש-בעיקאן“ פון רינדפלייש מיט א הכשר, אדער דין געשניטענע געזאלצענע אינדיק, געפרעגלט ביז קנוספערדיג.",
+   "en": "Bacon is pork — not kosher. A kosher idea: beef “facon” with a hechsher, or thin smoked turkey, fried until crisp."
+  },
+  {
+   "id": "shrimp",
+   "kw_yi": [
+    "שרימפ",
+    "שרימפס",
+    "קרעוועטן",
+    "פראונס"
+   ],
+   "kw_en": [
+    "shrimp",
+    "prawns",
+    "prawn"
+   ],
+   "yi": "שרימפס זענען נישט כשר (קיין פלוספעדערן און שופן). א כשר'ע אידעע: סאלמען אדער טילאפיא שטיקלעך, אדער „סורימי“-שרימפס פון פיש מיט א הכשר.",
+   "en": "Shrimp are not kosher (no fins and scales). A kosher idea: salmon or tilapia bites, or imitation shrimp made from fish with a hechsher."
+  },
+  {
+   "id": "shellfish",
+   "kw_yi": [
+    "לאבסטער",
+    "קראב",
+    "קרעבס",
+    "אויסטערס",
+    "מושלען",
+    "קלעמס",
+    "סקוויד",
+    "אקטאפוס",
+    "קאלאמארי"
+   ],
+   "kw_en": [
+    "lobster",
+    "crab",
+    "oysters",
+    "mussels",
+    "clams",
+    "squid",
+    "octopus",
+    "calamari",
+    "shellfish",
+    "scallops"
+   ],
+   "yi": "לאבסטער, קראב און אלע ים-חיות אן פלוספעדערן און שופן זענען נישט כשר. אנשטאט: א פיש מיט פלוספעדערן און שופן (סאלמען, טונא, טילאפיא), אדער „סורימי“ פון פיש מיט א הכשר.",
+   "en": "Lobster, crab and all sea creatures without fins and scales are not kosher. Instead: a fish with fins and scales (salmon, tuna, tilapia), or imitation seafood made from fish with a hechsher."
+  },
+  {
+   "id": "sushi_crab",
+   "kw_yi": [
+    "סושי קראב",
+    "קאליפארניע ראל",
+    "סושי מיט קראב",
+    "סושי"
+   ],
+   "kw_en": [
+    "sushi crab",
+    "california roll",
+    "crab roll",
+    "sushi"
+   ],
+   "yi": "סושי מיט אמת'דיגע קראב אדער שרימפס איז נישט כשר. מאכט סושי מיט סאלמען, טונא, אוואקאדא און אויגערקע, אדער מיט „סורימי“ פון פיש מיט א הכשר. די רויע פיש — נאר פון א כשר'ן ארט מיט א הכשר.",
+   "en": "Sushi with real crab or shrimp is not kosher. Make sushi with salmon, tuna, avocado and cucumber, or with imitation crab made from fish with a hechsher. Raw fish — only from a kosher source with a hechsher."
+  },
+  {
+   "id": "catfish",
+   "kw_yi": [
+    "קעטפיש",
+    "שווערטפיש",
+    "אייל",
+    "שארק",
+    "סאמע"
+   ],
+   "kw_en": [
+    "catfish",
+    "swordfish",
+    "eel",
+    "shark",
+    "monkfish",
+    "sturgeon"
+   ],
+   "yi": "קעטפיש, אייל, שארק און אנדערע פיש אן שופן זענען נישט כשר. א כשר'ע אידעע: טילאפיא, פלאונדער, האדאק אדער קאד — זיי זענען אויך ווייס און ווייך.",
+   "en": "Catfish, eel, shark and other fish without scales are not kosher. A kosher idea: tilapia, flounder, haddock or cod — they are also white and mild."
+  },
+  {
+   "id": "rabbit",
+   "kw_yi": [
+    "קינעל",
+    "האז",
+    "קראליק",
+    "ראביט"
+   ],
+   "kw_en": [
+    "rabbit",
+    "hare",
+    "bunny"
+   ],
+   "yi": "א קינעל (ראביט) איז נישט כשר. אנשטאט: הינדל אדער אינדיק, וואס מ'קען מאכן מיט דעם זעלבן געווירץ.",
+   "en": "Rabbit is not kosher. Instead: chicken or turkey, which can be made with the same spices."
+  },
+  {
+   "id": "gelatin",
+   "kw_yi": [
+    "זשעלאטין",
+    "דזשעלא",
+    "זשעלע",
+    "דזשעלאטין",
+    "גומי"
+   ],
+   "kw_en": [
+    "gelatin",
+    "jello",
+    "jell-o",
+    "gummies",
+    "gummy bears",
+    "marshmallows"
+   ],
+   "yi": "געווענליכע זשעלאטין קומט פון נישט-כשר'ע חיות. נעמט נאר א זשעלא אדער זשעלאטין מיט א גוטן הכשר (פון פיש אדער פון געוויקסן), אדער אגאר-אגאר.",
+   "en": "Regular gelatin comes from non-kosher animals. Use only jello or gelatin with a reliable hechsher (from fish or plant-based), or agar-agar."
+  },
+  {
+   "id": "non_kosher_wine",
+   "kw_yi": [
+    "וויין אן הכשר",
+    "נישט כשר'ע וויין",
+    "יעדע וויין",
+    "גוי וויין",
+    "ביר וויין"
+   ],
+   "kw_en": [
+    "non kosher wine",
+    "any wine",
+    "regular wine",
+    "wine without hechsher"
+   ],
+   "yi": "וויין און ווייַנטרויבן-זאפט טרינקט מען און קאכט מען נאר מיט א גוטן הכשר. אויך ווען מ'קאכט מיט וויין — נאר כשר'ע. אנשטאט: כשר'ע וויין אדער ווייַנטרויבן-זאפט מיט א הכשר.",
+   "en": "Wine and grape juice are drunk and cooked only with a reliable hechsher. Also when cooking with wine — only kosher. Instead: kosher wine or grape juice with a hechsher."
+  },
+  {
+   "id": "fish_with_meat",
+   "kw_yi": [
+    "פיש מיט פלייש",
+    "סאלמען מיט פלייש",
+    "פיש און פלייש צוזאמען",
+    "סורף אנד טורף"
+   ],
+   "kw_en": [
+    "fish with meat",
+    "surf and turf",
+    "fish and meat together"
+   ],
+   "yi": "פיש מיט פלייש צוזאמען עסט מען נישט און קאכט מען נישט. מאכט דעם פיש באזונדער, אלס ערשטע גאנג, און דערנאך דאס פלייש. וועגן די פרטים — פרעגט אייער רב.",
+   "en": "Fish and meat are not cooked or eaten together. Make the fish separately as a first course, and then the meat. For the details — ask your rav."
+  },
+  {
+   "id": "fish_with_milk",
+   "kw_yi": [
+    "פיש מיט מילך",
+    "פיש מיט פוטער",
+    "פיש מיט קעז",
+    "טונא מעלט",
+    "פיש מיט שמאנט"
+   ],
+   "kw_en": [
+    "fish with milk",
+    "fish with butter",
+    "fish with cheese",
+    "tuna melt",
+    "fish in cream"
+   ],
+   "yi": "היימישע משפחות עסן געווענליך נישט פיש מיט מילך אדער פוטער צוזאמען — דאס איז א מנהג. מאכט דעם פיש מיט אויל, לימענע און גרינס. פאלגט אייער משפחה'ס מנהג, און פרעגט אייער רב.",
+   "en": "Heimish families usually do not eat fish together with milk or butter — this is a minhag. Make the fish with oil, lemon and herbs. Follow your family's minhag, and ask your rav."
+  },
+  {
+   "id": "milk_cholent",
+   "kw_yi": [
+    "מילך אין טשאלנט",
+    "טשאלנט מיט מילך",
+    "טשאלנט מיט פוטער",
+    "טשאלנט מיט קעז"
+   ],
+   "kw_en": [
+    "milk in cholent",
+    "cholent with milk",
+    "cholent with butter",
+    "cholent with cheese"
+   ],
+   "yi": "מילך, פוטער אדער קעז אין א פלייש-טשאלנט איז פלייש מיט מילך — דאס טאר מען נישט. פאר א ווייכן, דיקן טשאלנט נעמט פארעווע קרימער, מער גערשטן אדער קארטאפל. א מילכיגער טשאלנט — נאר אן פלייש, אין מילכיגע כלים.",
+   "en": "Milk, butter or cheese in a meat cholent is meat with milk — that is forbidden. For a soft, thick cholent use pareve creamer, more barley or potatoes. A milchig cholent — only without meat, in milchig dishes."
+  },
+  {
+   "id": "chicken_parm",
+   "kw_yi": [
+    "טשיקן פארמעזאן",
+    "הינדל מיט קעז",
+    "שניצל מיט קעז",
+    "טשיקן פארם"
+   ],
+   "kw_en": [
+    "chicken parmesan",
+    "chicken parm",
+    "schnitzel with cheese",
+    "chicken with cheese"
+   ],
+   "yi": "הינדל מיט קעז איז פלייש מיט מילך — נישט כשר. מאכט שניצל מיט טאמאטע-סאס און פארעווע „קעז“ מיט א הכשר, אדער מאכט עס מילכיג מיט פיש- אדער אייערגרין (עגפלאנט) שניצל און אמת'דיגע קעז.",
+   "en": "Chicken with cheese is meat with milk — not kosher. Make cutlets with tomato sauce and pareve “cheese” with a hechsher, or make it milchig with fish or eggplant cutlets and real cheese."
+  },
+  {
+   "id": "lard",
+   "kw_yi": [
+    "שמאלץ חזיר",
+    "לארד",
+    "טאלאו"
+   ],
+   "kw_en": [
+    "lard",
+    "tallow"
+   ],
+   "yi": "לארד איז חזיר-פעטס — נישט כשר. נעמט אויל, מארדזשארין, שארטנינג מיט א הכשר, אדער הינדל-שמאלץ (פליישיג).",
+   "en": "Lard is pork fat — not kosher. Use oil, margarine, shortening with a hechsher, or chicken schmaltz (fleishig)."
+  },
+  {
+   "id": "blood",
+   "kw_yi": [
+    "בלוט ווורשט",
+    "בלאד",
+    "בלוט סאסיסשן",
+    "ראו פלייש",
+    "טארטאר"
+   ],
+   "kw_en": [
+    "blood sausage",
+    "black pudding",
+    "rare meat",
+    "steak tartare",
+    "blood"
+   ],
+   "yi": "בלוט עסט מען נישט; דערפאר קויפט מען פלייש שוין געכשרט, און בלוט-ווורשט איז נישט כשר. א כשר'ע ווורשט אדער סאסידזש — נאר מיט א גוטן הכשר.",
+   "en": "Blood is not eaten; that is why meat is bought already kashered, and blood sausage is not kosher. A kosher sausage — only with a reliable hechsher."
+  }
+ ]
+}

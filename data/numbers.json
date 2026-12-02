@@ -1,0 +1,567 @@
+{
+ "updated": "2026-11-01",
+ "verified": "every number was read on its source page (src) on 2026-11-01",
+ "cats": [
+  {
+   "k": "emergency",
+   "yi": "עמערדזשענסי",
+   "en": "Emergency",
+   "ic": "🚨"
+  },
+  {
+   "k": "medical",
+   "yi": "הצלה און מעדיקאל",
+   "en": "Hatzolah & medical",
+   "ic": "🚑"
+  },
+  {
+   "k": "shomrim",
+   "yi": "שומרים",
+   "en": "Shomrim",
+   "ic": "🛡️"
+  },
+  {
+   "k": "chaverim",
+   "yi": "חברים (קאר הילף)",
+   "en": "Chaverim (roadside)",
+   "ic": "🚗"
+  },
+  {
+   "k": "chesed",
+   "yi": "חסד און ביקור חולים",
+   "en": "Chesed & Bikur Cholim",
+   "ic": "🤝"
+  },
+  {
+   "k": "community",
+   "yi": "קהילה אפיסעס",
+   "en": "Community offices",
+   "ic": "🏛️"
+  },
+  {
+   "k": "police",
+   "yi": "פאליס (נישט עמערדזשענסי)",
+   "en": "Police (non-emergency)",
+   "ic": "👮"
+  },
+  {
+   "k": "lines",
+   "yi": "נייעס ליינס",
+   "en": "News lines",
+   "ic": "📞"
+  },
+  {
+   "k": "eruv",
+   "yi": "עירוב",
+   "en": "Eruv",
+   "ic": "🧵"
+  }
+ ],
+ "places": [
+  {
+   "k": "wburg",
+   "yi": "וויליאמסבורג",
+   "en": "Williamsburg"
+  },
+  {
+   "k": "bp",
+   "yi": "בארא פארק",
+   "en": "Boro Park"
+  },
+  {
+   "k": "monsey",
+   "yi": "מאנסי",
+   "en": "Monsey"
+  },
+  {
+   "k": "kj",
+   "yi": "קרית יואל",
+   "en": "Kiryas Joel"
+  },
+  {
+   "k": "nyc",
+   "yi": "אלגעמיין / ניו יארק",
+   "en": "General / NYC"
+  },
+  {
+   "k": "flatbush",
+   "yi": "פלעטבוש",
+   "en": "Flatbush"
+  }
+ ],
+ "items": [
+  {
+   "cat": "emergency",
+   "place": "nyc",
+   "name_yi": "עמערדזשענסי (פאליס, פייער, אמבולאנס)",
+   "name_en": "Emergency (police, fire, ambulance)",
+   "phone": "911",
+   "note": "",
+   "addr": "",
+   "src": "https://on.nyc.gov/NYC311",
+   "em": 1,
+   "tel": "911"
+  },
+  {
+   "cat": "medical",
+   "place": "wburg",
+   "name_yi": "הצלה וויליאמסבורג",
+   "name_en": "Hatzolah of Williamsburg",
+   "phone": "718-387-1750",
+   "note": "עמערדזשענסי 24/7 · אפיס 718-534-5050",
+   "addr": "518 Park Ave, Brooklyn, NY 11205",
+   "src": "https://www.hatzolahw.org/contact/",
+   "em": 1,
+   "tel": "+17183871750"
+  },
+  {
+   "cat": "medical",
+   "place": "bp",
+   "name_yi": "הצלה בארא פארק",
+   "name_en": "Hatzolah of Boro Park",
+   "phone": "718-387-1750",
+   "note": "עמערדזשענסי · אפיס 718-871-6644 (זעלבע דיספעטש נומער ווי וויליאמסבורג)",
+   "addr": "5215 16th Ave, Brooklyn, NY 11204",
+   "src": "https://bphatzolah.org/contact",
+   "em": 1,
+   "tel": "+17183871750"
+  },
+  {
+   "cat": "medical",
+   "place": "nyc",
+   "name_yi": "חברה הצלה (בארא פארק, פלעטבוש, ניו יארק)",
+   "name_en": "Chevra Hatzalah (Boro Park, Flatbush, NYC)",
+   "phone": "718-230-1000",
+   "note": "עמערדזשענסי 24/7 · אפיס 718-998-9000",
+   "addr": "1070 McDonald Ave, Brooklyn, NY 11230",
+   "src": "https://hatzalah.org/contact/",
+   "em": 1,
+   "tel": "+17182301000"
+  },
+  {
+   "cat": "medical",
+   "place": "monsey",
+   "name_yi": "הצלה ראקלענד (מאנסי)",
+   "name_en": "Hatzoloh EMS of Rockland (Monsey)",
+   "phone": "845-425-1600",
+   "note": "עמערדזשענסי 24/7 · אפיס 845-425-8979",
+   "addr": "19 Grove St, Monsey, NY 10952",
+   "src": "https://rocklandhatzoloh.org/contact/",
+   "em": 1,
+   "tel": "+18454251600"
+  },
+  {
+   "cat": "medical",
+   "place": "kj",
+   "name_yi": "הצלה קרית יואל",
+   "name_en": "Kiryas Joel Hatzoloh",
+   "phone": "845-783-1212",
+   "note": "עמערדזשענסי 24/7",
+   "addr": "",
+   "src": "https://hatzolahkj.com/",
+   "em": 1,
+   "tel": "+18457831212"
+  },
+  {
+   "cat": "medical",
+   "place": "nyc",
+   "name_yi": "הצלה עיר (עיר-אמבולאנס)",
+   "name_en": "Hatzolah Air",
+   "phone": "321-428-9247",
+   "note": "לופט-אמבולאנס / מעדיקאל פליגהטס",
+   "addr": "120-10 Queens Blvd, Kew Gardens, NY 11415",
+   "src": "https://hatzolair.org/contact",
+   "tel": "+13214289247"
+  },
+  {
+   "cat": "medical",
+   "place": "nyc",
+   "name_yi": "פאָיזאן קאנטראל (סם)",
+   "name_en": "Poison Control",
+   "phone": "1-800-222-1222",
+   "note": "24/7, אומזיסט · ניו יארק סיטי: 212-764-7667",
+   "addr": "",
+   "src": "https://www.health.ny.gov/professionals/poison_control/centers.htm",
+   "em": 1,
+   "tel": "+18002221222"
+  },
+  {
+   "cat": "shomrim",
+   "place": "wburg",
+   "name_yi": "שומרים וויליאמסבורג",
+   "name_en": "Williamsburg Shomrim",
+   "phone": "718-237-0202",
+   "note": "24 שעה האטליין",
+   "addr": "92 Heyward St, Brooklyn, NY 11206",
+   "src": "https://wspushomrim.org/",
+   "em": 1,
+   "tel": "+17182370202"
+  },
+  {
+   "cat": "shomrim",
+   "place": "bp",
+   "name_yi": "שומרים בארא פארק",
+   "name_en": "Boro Park Shomrim",
+   "phone": "718-871-6666",
+   "note": "24/7 האטליין · אפיס 718-851-3927",
+   "addr": "3618 14th Ave, Brooklyn, NY",
+   "src": "https://bpshomrim.org/contact/",
+   "em": 1,
+   "tel": "+17188716666"
+  },
+  {
+   "cat": "shomrim",
+   "place": "flatbush",
+   "name_yi": "שומרים פלעטבוש",
+   "name_en": "Flatbush Shomrim",
+   "phone": "718-338-9797",
+   "note": "לויט די ליסטע אויף בארא פארק שומרים' וועבסייט",
+   "addr": "",
+   "src": "https://bpshomrim.org/contact/",
+   "tel": "+17183389797"
+  },
+  {
+   "cat": "chaverim",
+   "place": "bp",
+   "name_yi": "חברים (בארא פארק, פלעטבוש, וויליאמסבורג)",
+   "name_en": "Chaveirim (Boro Park, Flatbush, Williamsburg)",
+   "phone": "718-431-8181",
+   "note": "24 שעה · קאר, טייער, לאקאוט, באטעריע",
+   "addr": "1431 59th St, Brooklyn, NY 11219",
+   "src": "https://chaveirim.org/contact/",
+   "tel": "+17184318181",
+   "em": 1
+  },
+  {
+   "cat": "chaverim",
+   "place": "wburg",
+   "name_yi": "חביבים ברוקלין (וויליאמסבורג, בארא פארק)",
+   "name_en": "Chavivim Brooklyn (Williamsburg, Boro Park)",
+   "phone": "718-400-2200",
+   "note": "רוד-סייד הילף",
+   "addr": "",
+   "src": "https://chavivim.org/",
+   "tel": "+17184002200",
+   "em": 1
+  },
+  {
+   "cat": "chaverim",
+   "place": "monsey",
+   "name_yi": "חברים ראקלענד (מאנסי)",
+   "name_en": "Chaverim of Rockland",
+   "phone": "845-371-6333",
+   "note": "24 שעה · אפיס 845-371-6334",
+   "addr": "",
+   "src": "https://chvrm.org/contact/",
+   "tel": "+18453716333"
+  },
+  {
+   "cat": "chaverim",
+   "place": "monsey",
+   "name_yi": "חביבים ראקלענד",
+   "name_en": "Chavivim Rockland",
+   "phone": "845-444-2200",
+   "note": "מאנסי, ספרינג וואלי, סקווער",
+   "addr": "",
+   "src": "https://chavivim.org/",
+   "tel": "+18454442200"
+  },
+  {
+   "cat": "chaverim",
+   "place": "kj",
+   "name_yi": "חברים קרית יואל",
+   "name_en": "Chaveirim of Kiryas Joel",
+   "phone": "845-782-3111",
+   "note": "עמערדזשענסי נומער",
+   "addr": "",
+   "src": "https://chaveirimkj.com/",
+   "tel": "+18457823111"
+  },
+  {
+   "cat": "chaverim",
+   "place": "kj",
+   "name_yi": "חביבים אראנדזש קאונטי (מאנרא)",
+   "name_en": "Chavivim Orange County (Monroe)",
+   "phone": "845-920-2200",
+   "note": "קרית יואל, מאנרא, וואודבורי",
+   "addr": "",
+   "src": "https://chavivim.org/",
+   "tel": "+18459202200"
+  },
+  {
+   "cat": "chesed",
+   "place": "nyc",
+   "name_yi": "מסעסקים",
+   "name_en": "Misaskim",
+   "phone": "718-854-4548",
+   "note": "24 שעה · לוויות, שבעה, אבלים",
+   "addr": "5805 16th Ave, Brooklyn, NY 11204",
+   "src": "https://www.misaskim.org/contactmis",
+   "tel": "+17188544548"
+  },
+  {
+   "cat": "chesed",
+   "place": "wburg",
+   "name_yi": "ביקור חולים דסאטמאר (דאמען)",
+   "name_en": "Ladies Bikur Cholim D'Satmar",
+   "phone": "718-387-7749",
+   "note": "עסן פאר חולים אין שפיטאל",
+   "addr": "545 Bedford Ave, Brooklyn, NY 11211",
+   "src": "https://www.satmarlbc.org/contact",
+   "tel": "+17183877749"
+  },
+  {
+   "cat": "chesed",
+   "place": "wburg",
+   "name_yi": "סאטמאר ביקור חולים (הויפט אפיס)",
+   "name_en": "Satmar Bikur Cholim (headquarters)",
+   "phone": "718-570-3041",
+   "note": "",
+   "addr": "56 Franklin Ave, Brooklyn, NY 11205",
+   "src": "https://satmarbc.org/contact/",
+   "tel": "+17185703041"
+  },
+  {
+   "cat": "chesed",
+   "place": "kj",
+   "name_yi": "סאטמאר ביקור חולים (מאנרא / קרית יואל)",
+   "name_en": "Satmar Bikur Cholim (Monroe)",
+   "phone": "845-783-4500",
+   "note": "",
+   "addr": "51 Forest Rd, Monroe, NY 10950",
+   "src": "https://satmarbikurcholim.org/contact-us",
+   "tel": "+18457834500"
+  },
+  {
+   "cat": "chesed",
+   "place": "bp",
+   "name_yi": "ביקור חולים בארא פארק",
+   "name_en": "Bikur Cholim of Boro Park",
+   "phone": "718-438-2020",
+   "note": "",
+   "addr": "",
+   "src": "https://bicco.org/contact-us/",
+   "tel": "+17184382020"
+  },
+  {
+   "cat": "chesed",
+   "place": "monsey",
+   "name_yi": "ביקור חולים ראקלענד",
+   "name_en": "Bikur Cholim of Rockland County",
+   "phone": "845-425-7877",
+   "note": "",
+   "addr": "Robert Pitt Dr, Monsey, NY 10952",
+   "src": "https://www.bikurcholim.org/",
+   "tel": "+18454257877"
+  },
+  {
+   "cat": "chesed",
+   "place": "monsey",
+   "name_yi": "חסד 24/7",
+   "name_en": "Chesed 24/7",
+   "phone": "845-354-3233",
+   "note": "24/7 · שפיטאל עסן, שבת-אין-א-באקס, טראנספארטאציע",
+   "addr": "",
+   "src": "https://www.chesed247.org/",
+   "tel": "+18453543233"
+  },
+  {
+   "cat": "chesed",
+   "place": "nyc",
+   "name_yi": "חי לייפליין",
+   "name_en": "Chai Lifeline",
+   "phone": "212-465-1300",
+   "note": "קראנקע קינדער און זייערע פאמיליעס",
+   "addr": "151 W 30th St, New York, NY 10001",
+   "src": "https://www.chailifeline.org/contact",
+   "tel": "+12124651300"
+  },
+  {
+   "cat": "chesed",
+   "place": "nyc",
+   "name_yi": "אהל קרייסיס האטליין",
+   "name_en": "Ohel Crisis Support Hotline",
+   "phone": "718-686-3311",
+   "note": "24/7",
+   "addr": "",
+   "src": "https://www.ohelfamily.org/mental-health-services/24-7-crisis-support-hotline/",
+   "tel": "+17186863311"
+  },
+  {
+   "cat": "chesed",
+   "place": "nyc",
+   "name_yi": "988 קרייסיס ליין",
+   "name_en": "988 Suicide & Crisis Lifeline",
+   "phone": "988",
+   "note": "24/7 · רופט אדער טעקסט",
+   "addr": "",
+   "src": "https://988lifeline.org/",
+   "tel": "988"
+  },
+  {
+   "cat": "community",
+   "place": "wburg",
+   "name_yi": "סאטמאר הויפט אפיס (קהל יטב לב)",
+   "name_en": "Congregation Yetev Lev D'Satmar main office",
+   "phone": "718-302-6720",
+   "note": "",
+   "addr": "58 Lee Ave, Brooklyn, NY 11211",
+   "src": "https://cyl.satmer.org/",
+   "tel": "+17183026720"
+  },
+  {
+   "cat": "community",
+   "place": "wburg",
+   "name_yi": "התאחדות הרבנים",
+   "name_en": "Central Rabbinical Congress (CRC)",
+   "phone": "718-384-6765",
+   "note": "הכשר",
+   "addr": "85 Division Ave, Brooklyn, NY 11249",
+   "src": "https://crckashrus.org/contact",
+   "tel": "+17183846765"
+  },
+  {
+   "cat": "community",
+   "place": "wburg",
+   "name_yi": "יונייטעד דזשואיש ארגענייזעשאנס (יו-דזשעי-או)",
+   "name_en": "UJO of Williamsburg",
+   "phone": "718-643-9700",
+   "note": "",
+   "addr": "32 Penn St, Brooklyn, NY 11249",
+   "src": "https://www.unitedjewish.org/contact.php",
+   "tel": "+17186439700"
+  },
+  {
+   "cat": "community",
+   "place": "bp",
+   "name_yi": "בארא פארק דזשואיש קאמיוניטי קאונסיל",
+   "name_en": "Boro Park Jewish Community Council",
+   "phone": "718-972-6600",
+   "note": "",
+   "addr": "1310 46th St, Brooklyn, NY 11219",
+   "src": "https://bpjcc.org/pages/contact",
+   "tel": "+17189726600"
+  },
+  {
+   "cat": "community",
+   "place": "kj",
+   "name_yi": "קרית יואל ווילעדזש אפיס",
+   "name_en": "Village of Kiryas Joel",
+   "phone": "845-783-8300",
+   "note": "",
+   "addr": "",
+   "src": "https://kiryasjoel.org/",
+   "tel": "+18457838300"
+  },
+  {
+   "cat": "community",
+   "place": "nyc",
+   "name_yi": "311 (סיטי סערוויסעס)",
+   "name_en": "NYC 311",
+   "phone": "311",
+   "note": "פון אינדרויסן: 212-639-9675",
+   "addr": "",
+   "src": "https://on.nyc.gov/NYC311",
+   "tel": "311"
+  },
+  {
+   "cat": "police",
+   "place": "wburg",
+   "name_yi": "פאליס 90סטע פריסינקט (וויליאמסבורג)",
+   "name_en": "NYPD 90th Precinct",
+   "phone": "718-963-5311",
+   "note": "נישט קיין עמערדזשענסי",
+   "addr": "211 Union Ave, Brooklyn, NY 11211",
+   "src": "https://www.nyc.gov/site/nypd/bureaus/patrol/precincts/90th-precinct.page",
+   "tel": "+17189635311"
+  },
+  {
+   "cat": "police",
+   "place": "bp",
+   "name_yi": "פאליס 66סטע פריסינקט (בארא פארק)",
+   "name_en": "NYPD 66th Precinct",
+   "phone": "718-851-5611",
+   "note": "נישט קיין עמערדזשענסי",
+   "addr": "5822 16th Ave, Brooklyn, NY 11204",
+   "src": "https://www.nyc.gov/site/nypd/bureaus/patrol/precincts/66th-precinct.page",
+   "tel": "+17188515611"
+  },
+  {
+   "cat": "police",
+   "place": "monsey",
+   "name_yi": "ראמאפא פאליס (מאנסי)",
+   "name_en": "Ramapo Police",
+   "phone": "845-357-2400",
+   "note": "נישט קיין עמערדזשענסי",
+   "addr": "",
+   "src": "https://www.ramapo.gov/page/police-31.html",
+   "tel": "+18453572400"
+  },
+  {
+   "cat": "lines",
+   "place": "nyc",
+   "name_yi": "קול מבשר",
+   "name_en": "Kol Mevaser",
+   "phone": "212-444-1100",
+   "note": "נייעס, וועטער, הודעות",
+   "addr": "",
+   "src": "https://www.onedgenews.com/",
+   "tel": "+12124441100"
+  },
+  {
+   "cat": "lines",
+   "place": "nyc",
+   "name_yi": "קול סאטמאר",
+   "name_en": "Kol Satmar",
+   "phone": "605-615-7777",
+   "note": "הויפט נומער",
+   "addr": "",
+   "src": "https://kolsatmar.org/",
+   "tel": "+16056157777"
+  },
+  {
+   "cat": "lines",
+   "place": "wburg",
+   "name_yi": "קול סאטמאר – ברוקלין",
+   "name_en": "Kol Satmar – Brooklyn local",
+   "phone": "718-689-1010",
+   "note": "אויך 718-887-9288",
+   "addr": "",
+   "src": "https://kolsatmar.org/",
+   "tel": "+17186891010"
+  },
+  {
+   "cat": "lines",
+   "place": "kj",
+   "name_yi": "קול סאטמאר – קרית יואל",
+   "name_en": "Kol Satmar – Kiryas Joel local",
+   "phone": "845-537-4000",
+   "note": "אפסטעיט: 845-951-1110",
+   "addr": "",
+   "src": "https://kolsatmar.org/",
+   "tel": "+18455374000"
+  },
+  {
+   "cat": "eruv",
+   "place": "wburg",
+   "name_yi": "עירוב וויליאמסבורג (ועד תיקון עירובין)",
+   "name_en": "Williamsburg Eruv (Vaad Tikun Eiruvin)",
+   "phone": "718-387-4498",
+   "note": "לויט דער עירוב דירעקטארי",
+   "addr": "",
+   "src": "https://www.eruv.org/eruv-directory/135/vaad-tikin-eirevin-of-williamsburg/",
+   "tel": "+17183874498"
+  },
+  {
+   "cat": "eruv",
+   "place": "monsey",
+   "name_yi": "עירוב מאנסי",
+   "name_en": "Eiruv of Monsey",
+   "phone": "845-584-5655",
+   "note": "",
+   "addr": "",
+   "src": "https://eiruvofmonsey.org/contact-us/",
+   "tel": "+18455845655"
+  }
+ ]
+}

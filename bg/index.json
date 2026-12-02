@@ -1,0 +1,191 @@
+[
+ {
+  "key": "mountain_lake",
+  "name_yi": "בערג און אזערע",
+  "name_en": "Mountain lake",
+  "dark": false,
+  "credit": "Michal Klajban, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Lake_Mystery,_Canterbury,_New_Zealand_05.jpg"
+ },
+ {
+  "key": "plateau",
+  "name_yi": "פעלזן",
+  "name_en": "Cliffs",
+  "dark": false,
+  "credit": "Максат79, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B8%D0%BD%D0%BA%D0%B8_%D0%BF%D0%BB%D0%B0%D1%82%D0%BE_%D0%A3%D1%81%D1%82%D1%8E%D1%80%D1%82._%D0%A3%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B5_%D0%91%D0%BE%D0%B7%D0%B6%D1%8B%D1%80%D0%B0.jpg"
+ },
+ {
+  "key": "forest_mist",
+  "name_yi": "וואלד אינדערפרי",
+  "name_en": "Misty trees",
+  "dark": true,
+  "credit": "Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland_--_2014_--_7056.jpg"
+ },
+ {
+  "key": "forest_road",
+  "name_yi": "וואלד וועג",
+  "name_en": "Forest path",
+  "dark": false,
+  "credit": "George Chernilevsky, Public domain, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Forest_road_Slavne_2017_G8.jpg"
+ },
+ {
+  "key": "winter_forest",
+  "name_yi": "ווינטער וואלד",
+  "name_en": "Winter forest",
+  "dark": false,
+  "credit": "Milan Bališin, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sninsk%C3%BD_kame%C5%88_(v_zime)_001.jpg"
+ },
+ {
+  "key": "pine_forest",
+  "name_yi": "גרינער וואלד",
+  "name_en": "Green forest",
+  "dark": true,
+  "credit": "Ruta Badina, CC BY-SA 3.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Meenikunno_maastikukaiteala.jpg"
+ },
+ {
+  "key": "godafoss",
+  "name_yi": "וואסערפאל",
+  "name_en": "Waterfall",
+  "dark": false,
+  "credit": "Martin Falbisoner, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_July_2014.JPG"
+ },
+ {
+  "key": "dynjandi",
+  "name_yi": "גרויסער וואסערפאל",
+  "name_en": "Big waterfall",
+  "dark": false,
+  "credit": "Diego Delso, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Cascada_Dynjandi,_Vestfir%C3%B0ir,_Islandia,_2014-08-14,_DD_136-138_HDR.JPG"
+ },
+ {
+  "key": "lukmanier",
+  "name_yi": "בערג",
+  "name_en": "Mountains",
+  "dark": false,
+  "credit": "Agnes Monkelbaan, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Lukmanierpass,_Passo_del_Lucomagno._20-09-2022._(actm.)_04.jpg"
+ },
+ {
+  "key": "kotel",
+  "name_yi": "כותל המערבי",
+  "name_en": "Western Wall (Kosel)",
+  "dark": false,
+  "credit": "Rhododendrites, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Western_Wall_at_night_(20081).jpg (cropped)"
+ },
+ {
+  "key": "judean_desert",
+  "name_yi": "מדבר יהודה",
+  "name_en": "Judean desert",
+  "dark": false,
+  "credit": "The Turtle Ninja, CC BY-SA 3.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Judean_Desert_Landscape.JPG"
+ },
+ {
+  "key": "sea_sunset",
+  "name_yi": "ים",
+  "name_en": "Sea at sunset",
+  "dark": false,
+  "credit": "Unknown author, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sunset_sky_water.jpg"
+ },
+ {
+  "key": "kinneret2",
+  "name_yi": "כנרת",
+  "name_en": "Kinneret sunrise",
+  "dark": false,
+  "credit": "James Emery from Douglasville, United States, CC BY 2.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sunrise_over_Sea_of_Galilee_0812_(508202012).jpg"
+ },
+ {
+  "key": "deadsea",
+  "name_yi": "ים המלח",
+  "name_en": "Dead Sea salt",
+  "dark": false,
+  "credit": "Godot13, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Dead_Sea_salt_formation_(Aerial_view,_2007)_03.jpg"
+ },
+ {
+  "key": "hermon",
+  "name_yi": "חרמון אין שניי",
+  "name_en": "Snowy Hermon",
+  "dark": false,
+  "credit": "Nunusandio, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Mount_Hermon_Qalaat_al-Jandal_snow_landscape.jpg"
+ },
+ {
+  "key": "stars",
+  "name_yi": "שטערן",
+  "name_en": "Starry night",
+  "dark": true,
+  "credit": "CUIZIANG, CC BY 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Milky_Way_Over_Lac_de_Gaube.jpg"
+ },
+ {
+  "key": "wheat",
+  "name_yi": "ווייץ פעלד",
+  "name_en": "Wheat field",
+  "dark": false,
+  "credit": "Dreamy Pixel, CC BY 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sunset-over-the-wheat-field-featured.jpg"
+ },
+ {
+  "key": "clouds",
+  "name_yi": "וואלקנס",
+  "name_en": "Clouds",
+  "dark": true,
+  "credit": "Basile Morin, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Water_reflection_of_stringy_gray_and_white_clouds_in_a_pond_on_a_sand_beach_of_Don_Khon_at_sunrise_in_Laos.jpg"
+ },
+ {
+  "key": "wood_pine",
+  "name_yi": "האלץ",
+  "name_en": "Wood",
+  "dark": false,
+  "credit": "Kurt Kaiser, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Pressed_pine_wood_grain_and_texture_close_up.jpg"
+ },
+ {
+  "key": "wood_weathered",
+  "name_yi": "אלט האלץ",
+  "name_en": "Old wood",
+  "dark": false,
+  "credit": "Kelsey Todd, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Weathered_wood_texture.jpg"
+ },
+ {
+  "key": "marble_white",
+  "name_yi": "מארמאר",
+  "name_en": "Marble",
+  "dark": false,
+  "credit": "Jebulon, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Marble_Kymi_Euboea_Greece.jpg"
+ },
+ {
+  "key": "marble_cream",
+  "name_yi": "קרעם מארמאר",
+  "name_en": "Cream marble",
+  "dark": false,
+  "credit": "Sisters.seamless, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Cream_spotted_speckled_clean_marble_seamless_texture.jpg"
+ },
+ {
+  "key": "parchment",
+  "name_yi": "פארמעט",
+  "name_en": "Parchment",
+  "dark": false,
+  "credit": "Drawn for Shtetl (original, no license needed)"
+ },
+ {
+  "key": "abstract_night",
+  "name_yi": "נאכט בלוי",
+  "name_en": "Night blue",
+  "dark": true,
+  "credit": "Drawn for Shtetl (original, no license needed)"
+ },
+ {
+  "key": "abstract_teal",
+  "name_yi": "ים גרין",
+  "name_en": "Sea green",
+  "dark": false,
+  "credit": "Drawn for Shtetl (original, no license needed)"
+ },
+ {
+  "key": "abstract_gold",
+  "name_yi": "גאלד",
+  "name_en": "Gold",
+  "dark": false,
+  "credit": "Drawn for Shtetl (original, no license needed)"
+ },
+ {
+  "key": "abstract_rose",
+  "name_yi": "לילא",
+  "name_en": "Lilac",
+  "dark": false,
+  "credit": "Drawn for Shtetl (original, no license needed)"
+ }
+]
