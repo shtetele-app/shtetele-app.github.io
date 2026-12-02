@@ -211,7 +211,7 @@ async function getApi(ac, force) {
   loading[ac] = (async () => {
     try { const r = await fetch('/api/c/' + ac + (force ? '?t=' + Date.now() : '')); const j = await r.json(); if (j.items) { j.items = noTraffic(j.items).filter((x) => !(x && krisk((x.t || '') + ' ' + (x.T || '') + ' ' + (x.x || '')))); if (ac === 'listen') j.items = j.items.filter((x) => !(x && (x.show || /_58_/.test(String(x.a || '')) || (/news\/310/.test(x.u || '') && +x.len > 360)))); // v198 (Eli 2:02 PM): no 'קריסקעלער' anywhere; the bulletin line = Kol Mevaser's short bulletins only
  if (bulPaper && ac === 'listen') setTimeout(() => bulDropTraffic(bulPaper)); data[ac] = { items: j.items, at: Date.now(), failed: j.failed || [] }; if (ac === 'news' || ac === 'listen') { try { store.set('api_' + ac, { items: j.items.slice(0, 80), at: Date.now() }); } catch (x) {} } } } catch (e) {}
-    loading[ac] = null; return data[ac] ? data[ac].items : null;
+    if (!data[ac]) data[ac] = { items: [], at: Date.now(), failed: [] }; loading[ac] = null; return data[ac] ? data[ac].items : null;
   })();
   return loading[ac];
 }
