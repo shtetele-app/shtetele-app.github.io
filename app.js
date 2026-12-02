@@ -592,7 +592,7 @@ function renderHome() { // v5: four big boxes; everything else lives inside them
   view.innerHTML = frInst + `<button class="todayline" id="todayline" data-tgo="today">${todayLineText()}</button><div id="ofrepslot">${ofHomeCard()}</div><div class="hgrid">${boxes.join('')}</div><p class="ver">שטעטעלע v${APPV}</p>`; setTimeout(() => window.ShtetlTodayWx && window.ShtetlTodayWx(), 30); // v137 (Eli 11:54 PM): the roundup box moved inside the נייעס page
 }
 view.addEventListener('click', (e) => { if (e.target.closest('[data-fbopen]')) { go('msg'); } });
-view.addEventListener('click', (e) => { const h = e.target.closest('[data-hub]'); if (h && h.dataset.hub === 'map') { openMap(); return; } if (h) go(['lev', 'bus', 'zw'].includes(h.dataset.hub) ? h.dataset.hub : h.dataset.hub === 'mus' ? 'm' : h.dataset.hub === 'more' ? 't' : h.dataset.hub === 'nums' ? 'nums' : h.dataset.hub === 'sef' ? 'sef' : h.dataset.hub === 'tor' ? 'torah' : h.dataset.hub === 'sim' ? 'simchas' : h.dataset.hub === 'sid' ? 'siddur' : h.dataset.hub === 'rec' ? 'rec' : h.dataset.hub === 'know' ? 'know' : h.dataset.hub === 'arb' ? 'arb' /*v254arb*/ : (HUB_API[h.dataset.hub] ? 'b/' : 'h/') + h.dataset.hub); });
+view.addEventListener('click', (e) => { const h = e.target.closest('[data-hub]'); if (h && h.dataset.hub === 'map') { openMap(); return; } if (h && h.dataset.hub === 'st') { location.href = '/statuses/'; return; } if (h) go(['lev', 'bus', 'zw'].includes(h.dataset.hub) ? h.dataset.hub : h.dataset.hub === 'mus' ? 'm' : h.dataset.hub === 'more' ? 't' : h.dataset.hub === 'nums' ? 'nums' : h.dataset.hub === 'sef' ? 'sef' : h.dataset.hub === 'tor' ? 'torah' : h.dataset.hub === 'sim' ? 'simchas' : h.dataset.hub === 'sid' ? 'siddur' : h.dataset.hub === 'rec' ? 'rec' : h.dataset.hub === 'know' ? 'know' : h.dataset.hub === 'arb' ? 'arb' /*v254arb*/ : (HUB_API[h.dataset.hub] ? 'b/' : 'h/') + h.dataset.hub); });
 view.addEventListener('click', (e) => {
   const b = e.target.closest('[data-box]'); if (b) { openBox(b.dataset.box); return; }
   if (e.target.closest('#kmplay') || e.target.closest('#kmplay2')) { playKM(); return; }
@@ -789,7 +789,7 @@ view.addEventListener('click', async (e) => {
 setInterval(() => { if (document.visibilityState === 'visible' && document.getElementById('rubox')) ruLoad(true).then(() => ruRender()); }, 5 * 60 * 1000);
 
 // ---------- v5: home = 4 big boxes; each opens a page of small tiles (our own names everywhere) ----------
-const HUBSUB = {"news": "בולעטין · לייענען · הערן", "map": "כשר׳ע ערטער · שולן · וועגן", "sim": "שידוכים · חתונות · בר מצוה", "int": "היסטאריע · ווידעאס · שמועסן", "vid": "נייעס · מוזיק · שמחות · שיעורים", "tor": "שיעורים · מעשיות", "sid": "סידור · תהלים", "sef": "ספרים צום לערנען", "mus": "ראדיא · זינגער · לידער", "nums": "וויכטיגע נומערן", "zw": "היינט · שבת", "lev": "לוויות · ניחום אבלים", "rec": "קאכן · באקן · שבת · יום טוב", "arb": "ענגליש · שפאניש · פראפעשנס · זוכן ארבעט · רעזומע", /*v254arb*/ "know": "היסטאריע · ווי אזוי עס ארבעט · סייענס", "bus": "צייטן · ראוטס", "map": "שולן · מקוואות · געשעפטן", "more": "כלים · לוח · סעטינגס"}; // v121: a small line under each box name
+const HUBSUB = {"st": "היימישע סטאטוסן · קריעיטארס", "news": "בולעטין · לייענען · הערן", "map": "כשר׳ע ערטער · שולן · וועגן", "sim": "שידוכים · חתונות · בר מצוה", "int": "היסטאריע · ווידעאס · שמועסן", "vid": "נייעס · מוזיק · שמחות · שיעורים", "tor": "שיעורים · מעשיות", "sid": "סידור · תהלים", "sef": "ספרים צום לערנען", "mus": "ראדיא · זינגער · לידער", "nums": "וויכטיגע נומערן", "zw": "היינט · שבת", "lev": "לוויות · ניחום אבלים", "rec": "קאכן · באקן · שבת · יום טוב", "arb": "ענגליש · שפאניש · פראפעשנס · זוכן ארבעט · רעזומע", /*v254arb*/ "know": "היסטאריע · ווי אזוי עס ארבעט · סייענס", "bus": "צייטן · ראוטס", "map": "שולן · מקוואות · געשעפטן", "more": "כלים · לוח · סעטינגס"}; // v121: a small line under each box name
 const HUBS = [
   ['news', 'נייעס', 'News', '📰', '#e3ecfb'],
   ['map', 'אידישע מעפ', 'Jewish Map', '🗺️', '#e3f6ef'], // v171: short title (was cut off) · v168 (Eli asked 3 times): opens /map/
@@ -807,6 +807,7 @@ const HUBS = [
   ['zw', 'זמנים און וועטער', 'Zmanim & weather', '☀️', '#fdf1d0'],
   ['lev', 'ניחום אבלים', 'Nichum aveilim', '🕯️', '#ece9f3'],
   ['bus', 'טראנספארטאציע · Transportation', 'Transportation · טראנספארטאציע', '🚌', '#e3ecfb'],
+  ['st', 'סטאטוסן', 'Statuses', '📱', '#e3f6ef'],
   ['more', 'מער', 'More', '🧰', '#e2f5e9'],
 ];
 // each singer's own picture (his channel's official avatar; checked: men only)
