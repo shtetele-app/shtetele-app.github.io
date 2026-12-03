@@ -510,7 +510,8 @@
   }
 
   // ---------- styles (the Gemara page's look, copied — not shared — so the Gemara page's own work stays separate) ----------
-  var CSS = "@font-face{font-family:'TZP-g';src:url(/fonts/tz-frank-m.woff2) format('woff2');font-weight:100 649;font-display:swap;size-adjust:104%}" +
+  var CSS = "@font-face{font-family:'YT';src:url(/fonts/frank-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'YT';src:url(/fonts/frank-700.woff2) format('woff2');font-weight:700;font-display:swap}" +
+    "@font-face{font-family:'TZP-g';src:url(/fonts/tz-frank-m.woff2) format('woff2');font-weight:100 649;font-display:swap;size-adjust:104%}" +
     "@font-face{font-family:'TZP-g';src:url(/fonts/tz-frank-b.woff2) format('woff2');font-weight:650 900;font-display:swap;size-adjust:104%}" +
     "@font-face{font-family:'TZP-r';src:url(/fonts/rashi-400.woff2) format('woff2');font-weight:300 900;font-display:swap}" +
     ".tzp{direction:rtl;max-width:100%;overflow:hidden}" +
@@ -592,7 +593,7 @@
     ".yt-st{text-align:center;font-size:13px;color:#555;margin:-2px 0 8px}.yt-st .yt-nt{font-size:12px;color:#7a6a45}" +
     ".yt-u{margin:-2px 0 10px;padding:0 4px 2px;border-right:3px solid #c9d6e6;font-family:system-ui,sans-serif;font-size:14.5px}" +
     ".yt-u .yt-yi{margin-top:6px;line-height:1.6;color:#123d6b;font-size:.97em}.yt-u .yt-yi .w b{color:#1a1208;font-weight:700}" +
-    ".yt-u .yt-pt{margin-top:5px;font-size:.92em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:5px 8px}";
+    ".yt-u .yt-pt{font-family:'YT',serif;margin-top:5px;font-size:.92em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:5px 8px}";
   var cssOn = false;
   function css() { if (cssOn) return; cssOn = true; var s = document.createElement('style'); s.id = 'tzp-css'; s.textContent = CSS; document.head.appendChild(s); }
   function fontsReady() {
@@ -749,11 +750,12 @@
   function taytsh(box, sp, opt) {
     opt = opt || {}; if (!box) return; if (!sp || !SA[sp.c]) { box.innerHTML = '<div style="padding:14px;color:#888;text-align:center">דער טעקסט איז יעצט נישט דא.</div>'; return; } css();
     if (!tyCss) { tyCss = true; var st = document.createElement('style'); st.id = 'tzy-css'; st.textContent =
+      "@font-face{font-family:'YT';src:url(/fonts/frank-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'YT';src:url(/fonts/frank-700.woff2) format('woff2');font-weight:700;font-display:swap}" +
       ".tzy{direction:rtl;max-width:100%;overflow-wrap:anywhere}.tzy-t{font-family:'TZP-g',serif;font-weight:800;font-size:1.12em;margin:4px 0 10px;color:#1a1208}" +
       ".tzy .yt-p{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e3d6b6}.tzy .yt-lk{font-family:'TZP-g',serif;font-weight:560;font-size:1.06em;line-height:1.6;color:#1a1208}" +
       ".tzy .yt-lk .rm{font-family:'TZP-r',serif;font-weight:460;font-size:.9em}.tzy .yt-lk .hg{font-family:'TZP-g',serif;font-weight:900}.tzy .yt-lk .pp{font-weight:800}" +
-      ".tzy .yt-n{display:inline-block;min-width:22px;color:#a08c5c;font-size:.8em;font-weight:700}.tzy .yt-yi{margin-top:7px;line-height:1.65;color:#123d6b;font-size:.97em}.tzy .yt-yi .w b{color:#1a1208;font-weight:700}" +
-      ".tzy .yt-pt{margin-top:6px;font-size:.93em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:6px 9px}" +
+      ".tzy .yt-n{display:inline-block;min-width:22px;color:#a08c5c;font-size:.8em;font-weight:700}.tzy .yt-yi{font-family:'YT',serif;margin-top:7px;line-height:1.65;color:#123d6b;font-size:.97em}.tzy .yt-yi .w b{color:#1a1208;font-weight:700}" +
+      ".tzy .yt-pt{font-family:'YT',serif;margin-top:6px;font-size:.93em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:6px 9px}" +
       ".tzy .yt-note{font-size:13px;color:#7a5a20;background:#fff3d6;border:1px solid #ecd9a6;border-radius:9px;padding:6px 9px;margin:4px 0 12px;line-height:1.45}" +
       ".tzy .yt-wait,.tzy .tzy-w{font-size:14px;color:#666;padding:8px 2px 0;line-height:1.5}" +
       "html.dark .tzy .yt-lk,html.dark .tzy-t{color:#eee}html.dark .tzy .yt-yi{color:#9cc3ef}html.dark .tzy .yt-pt{background:#1d2630;color:#ddd}";

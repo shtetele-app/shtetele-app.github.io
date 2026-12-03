@@ -23,12 +23,13 @@
     return { c: /^[A-Z][A-Za-z]{2,24}$/.test(pre) ? pre : 'Y' + hash(pre), n: n };
   }
   var NO = /Breslov|Moharan|Nachman|Yoel Roth|Kook/i; // the user: no Breslov / R' Yoel Roth Torah
-  var CSS = ".yta-b{display:inline-block;margin:0 6px;height:24px;font-size:12.5px;padding:0 9px;border-radius:13px;border:1px solid #9fb4cc;background:#f3f7fb;color:#123d6b;font-weight:700;cursor:pointer;vertical-align:.15em;font-family:system-ui,sans-serif;line-height:22px}" +
+  var CSS = "@font-face{font-family:'YT';src:url(/fonts/frank-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'YT';src:url(/fonts/frank-700.woff2) format('woff2');font-weight:700;font-display:swap}" +
+    ".yta-b{display:inline-block;margin:0 6px;height:24px;font-size:12.5px;padding:0 9px;border-radius:13px;border:1px solid #9fb4cc;background:#f3f7fb;color:#123d6b;font-weight:700;cursor:pointer;vertical-align:.15em;font-family:system-ui,sans-serif;line-height:22px}" +
     ".yta-b.on{background:#123d6b;color:#fff;border-color:#123d6b}.sf-rashi>.yta-b{display:block;margin:4px auto 2px}" +
     ".sf-text .yt-st{text-align:center;font-size:13px;color:#555;margin:-2px 0 8px;font-family:system-ui,sans-serif}.sf-text .yt-st .yt-nt{font-size:12px;color:#7a6a45}" +
     ".sf-text .yt-u{margin:-2px 0 10px;padding:0 6px 2px;border-right:3px solid #c9d6e6;font-family:system-ui,sans-serif;font-size:14.5px;line-height:1.55}" +
     ".sf-text .yt-u .yt-yi{margin-top:6px;line-height:1.7;color:#123d6b;font-size:.97em}.sf-text .yt-u .yt-yi .w b{color:#1a1208;font-weight:700}" +
-    ".sf-text .yt-u .yt-pt{margin-top:5px;font-size:.95em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:5px 8px}" +
+    ".sf-text .yt-u .yt-pt{font-family:'YT',serif;margin-top:5px;font-size:.95em;line-height:1.55;color:#3b3b3b;background:#f3f7fb;border-radius:8px;padding:5px 8px}" +
     ".yt-u.yt-en{direction:ltr;text-align:left;border-right:0;border-left:3px solid #c9d6e6}.yt-u.yt-en .yt-pt{font-family:Georgia,serif}" +
     ".yta-lb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;direction:ltr}.yta-l{height:32px;padding:0 12px;border-radius:16px;border:1px solid #9fb4cc;background:#f3f7fb;color:#123d6b;font-weight:700;font-size:14px;cursor:pointer}.yta-ln{font-size:12.5px;color:#555}" +
     "html[lang=en] .tzp-yb,html[lang=en] .tzp-yy{font-size:0!important}html[lang=en] .tzp-yb::after,html[lang=en] .tzp-yy::after{content:'English';font-size:13px;font-family:system-ui,sans-serif}";
