@@ -591,7 +591,7 @@ function renderHome() { // v5: four big boxes; everything else lives inside them
   const ord = ['news', ...hubOrder.filter((k) => k !== 'sef' && k !== 'sid' && k !== 'news')]; // v-siddur (the user Nov 8): no extra תפילה box — it is inside 📖 תורה
   const frInst = window.SHTETL_FRIEND && !(matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? `<button class="frinst" id="frinst">📲 ${L('דאונלאודן די אפ', 'Install the app')}</button>` : ''; // v135 (the user 11:24 PM): friends can install like him
   // v180 (the user Nov 2 10:09 + 10:14 PM "put in big, by the boxes … simple, friendly, much shorter"): one big banner among the boxes that opens the message box
-  const fb = ''; /* v350: hidden until the ideas box has a working destination (was /api/office) */
+  const fb = `<button class="fbban" data-fbopen="1"><span class="fb-ic" aria-hidden="true">💡${ofUnread().length ? '<i class="ofdot" aria-hidden="true"></i>' : ''}</span><b>${L('האט איר א געדאנק? שרייבט אונז! 😊', 'Have an idea? Write to us! 😊')}</b><span class="fb-btn">✍️ ${L('שרייבט אונז', 'Write to us')}</span></button>`; // v353: wired to the shtetele-ask worker
   const boxes = ord.filter((k) => !HUB_OFF.includes(k)).map((k) => HUBS.find((h) => h[0] === k)).filter(Boolean).map((h) => big(h)).filter(Boolean); boxes.unshift(fb); // v181 (the user Nov 2 11:01 PM "make it on top"): the ideas banner is the first thing on home
   view.innerHTML = frInst + `<button class="todayline" id="todayline" data-tgo="today">${todayLineText()}</button><div id="ofrepslot">${ofHomeCard()}</div><div class="hgrid">${boxes.join('')}</div><p class="ver">שטעטעלע v${APPV}</p>`; setTimeout(() => window.ShtetlTodayWx && window.ShtetlTodayWx(), 30); // v137 (the user 11:54 PM): the roundup box moved inside the נייעס page
 }
@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 352;
+const APPV = 353;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3970,7 +3970,7 @@ document.addEventListener('click', async (e) => {
   const msg = (document.getElementById('ofmsg') || {}).value || ''; const name = (document.getElementById('ofname') || {}).value || ''; const st = document.getElementById('ofst');
   if (msg.trim().length < 2) { if (st) st.textContent = L('שרייבט א מעסעדזש', 'Please write a message'); return; }
   sb.disabled = true; if (st) st.textContent = L('שיקט…', 'Sending…');
-  try { const r = await fetch('/api/office', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.trim(), phone: ofPhone(), msg: msg.trim().slice(0, 1000), dev: officeDev(), sd: ofStDev() }) });
+  try { const r = await fetch('https://shtetele-ask.sechel-ai.workers.dev/office', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.trim(), phone: ofPhone(), msg: msg.trim().slice(0, 1000), dev: officeDev(), sd: ofStDev() }) });
     if (r.ok) { document.getElementById('ofmsg').value = ''; document.getElementById('ofcnt').textContent = '0 / 1000'; if (st) st.textContent = '✅ ' + L('געשיקט! א גרויסן דאנק — מיר לייענען יעדע מעסעדזש.', 'Sent! Thank you — we read every message.'); }
     else if (r.status === 429) { if (st) st.textContent = L('צופיל מעסעדזשעס — פרובירט נאכאמאל אין א שעה', 'Too many messages — try again in an hour'); }
     else { if (st) st.textContent = L("ס'איז נישט געגאנגען — פרובירט נאכאמאל", "Didn't go through — try again"); }
@@ -3988,13 +3988,13 @@ function ofCard(r, home) { return `<div class="ofrep${home ? ' ofrep-home' : ''}
   <small class="ofrep-k">${L('דער ענטפער:', 'The answer:')}</small><div class="ofrep-a" dir="auto">${esc(r.reply || '')}</div>${home ? `<div class="ofrep-row"><button class="ofrep-ok" data-ofrepok="1">👍 ${L('געלייענט', 'Got it')}</button></div>` : ''}</div>`; }
 function ofHomeCard() { const u = ofUnread(); return u.length ? ofCard(u[0], true) + (u.length > 1 ? `<button class="ofrep-more" data-ofrepgo="1">📩 ${L('נאך ' + (u.length - 1) + ' תשובות', (u.length - 1) + ' more replies')}</button>` : '') : ''; }
 function ofAllCards() { const R = ofReps().slice(0, 10); return R.length ? `<div class="ofreps"><b class="ofreps-h">📩 ${L('תשובות אויף אייערע מעסעדזשעס', 'Replies to your messages')}</b>${R.map((r) => ofCard(r, false)).join('')}</div>` : ''; }
-function ofMarkRead() { const u = ofUnread(); if (!u.length) return; store.set('ofrseen', Math.max(...ofReps().map((r) => r.reply_at || 0))); const dev = store.get('ofdev', ''); try { fetch('/api/office/seen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dev, ids: u.map((r) => r.id) }), keepalive: true }).catch(() => {}); } catch (e) {} }
+function ofMarkRead() { const u = ofUnread(); if (!u.length) return; store.set('ofrseen', Math.max(...ofReps().map((r) => r.reply_at || 0))); }
 function ofPaint() { const s = document.getElementById('ofrepslot'); if (s) s.innerHTML = ofHomeCard(); const n = ofUnread().length;
   document.querySelectorAll('.fbban .fb-ic, .officebtn').forEach((el) => { const d = el.querySelector('.ofdot'); if (n && !d) el.insertAdjacentHTML('beforeend', '<i class="ofdot" aria-hidden="true"></i>'); else if (!n && d) d.remove(); });
   const all = document.getElementById('ofrepall'); if (all) all.innerHTML = ofAllCards(); }
 let ofLastFetch = 0;
 async function ofFetchReplies(force) { const dev = store.get('ofdev', ''); if (!dev || !navigator.onLine) return; if (!force && Date.now() - ofLastFetch < 120e3) return; ofLastFetch = Date.now();
-  try { const r = await fetch('/api/office/mine?dev=' + encodeURIComponent(dev), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (!j || !j.ok || !Array.isArray(j.replies)) return;
+  try { const r = await fetch('https://shtetele-ask.sechel-ai.workers.dev/mine?dev=' + encodeURIComponent(dev), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (!j || !j.ok || !Array.isArray(j.replies)) return;
     const R = j.replies.map((x) => ({ id: x.id, at: x.at, msg: x.msg, reply: x.reply, reply_at: x.reply_at })); const before = JSON.stringify(ofReps()); if (JSON.stringify(R) === before) return;
     store.set('ofrep', R); if (route[0] === 'msg') ofMarkRead(); ofPaint(); } catch (e) {} }
 view.addEventListener('click', (e) => { if (e.target.closest('[data-ofrepok]')) { e.stopPropagation(); ofMarkRead(); ofPaint(); return; } if (e.target.closest('[data-ofrepgo]')) { go('msg'); } });
@@ -4023,7 +4023,7 @@ function renderSettings() {
   const shiurSrc = [['gemara', L('גמרא', 'Gemara')], ...TORAH_SRC.map((s) => [s[0], L(s[1], s[2])])].filter((s) => srcLive(s[0]));
   const nPerm = 'Notification' in window ? Notification.permission : 'no';
   // v146 (the user 8:0x): "צו קאנטאקטן דעם אפיס" — hidden until OFFICE_URL is set (tel:… / https://wa.me/…; root will send the number)
-  const officeBtn = ''; /* v350: hidden until the ideas box has a working destination */
+  const officeBtn = `<button class="permbtn officebtn" data-office="1">💡 ${L('געדאנקען און הערות', 'Ideas & comments')}${ofUnread().length ? '<i class="ofdot" aria-hidden="true"></i>' : ''}</button>` + officeForm().replace('<div class="officebox" id="officebox">', `<div class="officebox" id="officebox" hidden>${ofAllCards()}`); // v353: wired to the shtetele-ask worker
   view.innerHTML = `<div class="permcard srow" id="permcard">${officeBtn}<b>⚙️ ${L('פערמישנס פאר די אפ', 'App permissions')}</b><small class="hint">${L('דריקט אויף יעדעס איינס צו געבן פערמישן — דער טעלעפאן וועט פרעגן.', 'Tap each one to allow — the phone will ask.')}</small>
     <button class="permbtn" data-perm="notifications">🔔 ${L('נאטיפיקעישנס (נייע בולעטינס, שיעורים)', 'Notifications')} <span class="permst" data-permst="notifications">…</span></button>
     <button class="permbtn" data-perm="geolocation">📍 ${L('לאקעישן — פאר זמנים, די נאענטסטע שול, מעפ', 'Location — zmanim, nearest shul, maps')} <span class="permst" data-permst="geolocation">…</span></button>
@@ -4701,10 +4701,10 @@ view.addEventListener('click', (e) => {
   css.textContent = '#tabask{position:fixed;right:10px;bottom:78px;z-index:10000;width:58px;height:58px;opacity:.92;border-radius:50%;border:1.5px solid #e2b860;background:rgba(30,20,72,.58);color:#ffd77a;box-shadow:0 6px 18px rgba(10,5,40,.4),0 0 12px -4px rgba(255,210,120,.5);display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#tabask[hidden]{display:none}html.dark #tabask{background:rgba(30,34,48,.94);color:#cfd8ff;border-color:rgba(255,255,255,.15)}' +
     'body.hasask #view{padding-bottom:112px}body.hasask #view>*:last-child{margin-bottom:24px}#tabask svg{width:34px;height:34px;stroke-width:1.4}#tabasks{position:fixed;inset:0;z-index:10001;background:rgba(10,14,30,.42);display:flex;align-items:flex-end}#tabasks[hidden]{display:none}#tabasks .sh{width:100%;background:#fff;color:#141a2e;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.18)}#tabasks .ctx{font-size:12.5px;color:#5b6275;margin:2px 0 10px}#tabasks textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border:1px solid #d6d9e2;border-radius:12px;resize:vertical;box-sizing:border-box}#tabasks .bb{display:flex;gap:8px;margin-top:10px}#tabasks .bb button{flex:1;padding:12px;border-radius:12px;font:inherit;font-weight:700;border:1px solid #d6d9e2;background:#fff;color:#141a2e}#tabasks .bb .snd{background:#1f3a8a;color:#fff;border-color:#1f3a8a}html.dark #tabasks .sh{background:#1c2030;color:#eef}html.dark #tabasks textarea{background:#11141f;color:#eef;border-color:#333a50}';
   document.head.appendChild(css);
-  const css2 = document.createElement('style'); css2.textContent = '#tabask{flex-direction:column;gap:0}#tabask svg{width:28px!important;height:28px!important}#tabask .tabask-l{font:700 11px/1 system-ui,sans-serif;margin-top:1px;color:#ffd77a}#tabasks .tabask-n{margin:4px 0 8px;font-size:13px;color:#5a6075}'; document.head.appendChild(css2);
+  const css2 = document.createElement('style'); css2.textContent = '#tabask{flex-direction:column;gap:0}#tabask svg{width:28px!important;height:28px!important}#tabask .tabask-l{font:700 11px/1 system-ui,sans-serif;margin-top:1px;color:#ffd77a}#tabasks .tabask-n{margin:4px 0 8px;font-size:13px;color:#5a6075}#tabasks .log{max-height:36vh;overflow-y:auto;margin:6px 0;display:flex;flex-direction:column;gap:6px}#tabasks .log:empty{display:none}#tabasks .qa{padding:8px 10px;border-radius:12px;font-size:15px;line-height:1.45;white-space:pre-wrap}#tabasks .qa.q{background:#1f3a8a;color:#fff;align-self:flex-start;max-width:88%}#tabasks .qa.a{background:#f0e9d8;color:#1c1c1c;align-self:flex-end;max-width:94%}#tabasks .qa.wait{opacity:.55;font-style:italic}html.dark #tabasks .qa.a{background:#2a3040;color:#eef}body.hasask #view{padding-right:56px}'; document.head.appendChild(css2);
   const b = document.createElement('button'); b.id = 'tabask'; b.hidden = true; b.setAttribute('aria-label', L('דיין — פרעגט א שאלה', 'Dayan — ask a question')); b.innerHTML = ICON + '<span class="tabask-l">' + L('דיין', 'Dayan') + '</span>'; document.body.appendChild(b);
   const sh = document.createElement('div'); sh.id = 'tabasks'; sh.hidden = true;
-  sh.innerHTML = '<div class="sh" role="dialog"><b>⚖️ ' + L('דיין — פרעגט א שאלה', 'Dayan — ask a question') + '</b><p class="tabask-n">' + L('איר באקומט א תשובה מיט מקורות. פאר א פסק הלכה למעשה — פרעגט א רב.', 'You get an answer with sources. For a real psak — ask a rav.') + '</p><div class="ctx" id="tabaskctx"></div><textarea id="tabaskq" dir="auto" placeholder="' + L('פרעגט א שאלה…', 'Ask a question…') + '"></textarea><div class="bb"><button class="snd" id="tabaskgo">' + L('שיקן', 'Send') + '</button><button id="tabaskx">' + L('צומאכן', 'Cancel') + '</button></div></div>';
+  sh.innerHTML = '<div class="sh" role="dialog"><b>⚖️ ' + L('דיין — פרעגט א שאלה', 'Dayan — ask a question') + '</b><p class="tabask-n">' + L('איר באקומט א תשובה מיט מקורות. פאר א פסק הלכה למעשה — פרעגט א רב.', 'You get an answer with sources. For a real psak — ask a rav.') + '</p><div class="ctx" id="tabaskctx"></div><div class="log" id="tabasklog"></div><textarea id="tabaskq" dir="auto" placeholder="' + L('פרעגט א שאלה…', 'Ask a question…') + '"></textarea><div class="bb"><button class="snd" id="tabaskgo">' + L('שיקן', 'Send') + '</button><button id="tabaskx">' + L('צומאכן', 'Cancel') + '</button></div></div>';
   document.body.appendChild(sh);
   function where() {
     const gt = document.querySelector('.gdv .gdv-t'); if (gt) { const sm = gt.querySelector('small'); const mname = (gt.firstChild && gt.firstChild.nodeType === 3 ? gt.firstChild.textContent : '').replace(/\s*\S+[.:]\s*$/, '').trim(); return ('גמרא ' + mname + ' ' + (sm ? sm.textContent : '')).replace(/\s+/g, ' ').trim(); }
@@ -4725,10 +4725,20 @@ view.addEventListener('click', (e) => {
   const close = () => { sh.hidden = true; upd(); };
   document.getElementById('tabaskx').addEventListener('click', close);
   sh.addEventListener('click', (e) => { if (e.target === sh) close(); });
-  document.getElementById('tabaskgo').addEventListener('click', () => {
-    const q = document.getElementById('tabaskq').value.trim(); if (!q) { document.getElementById('tabaskq').focus(); return; }
-    const t = '[שטעטעלע · ' + document.getElementById('tabaskctx').textContent + '] ' + q;
-    window.open('https://wa.me/12512765320?text=' + encodeURIComponent(t), '_blank'); document.getElementById('tabaskq').value = ''; close();
+  const ASK_URL = 'https://shtetele-ask.sechel-ai.workers.dev/ask'; // v353: the dayan answers inside the sheet (free worker), no more WhatsApp link
+  document.getElementById('tabaskgo').addEventListener('click', async () => {
+    const qEl = document.getElementById('tabaskq'); const q = qEl.value.trim(); if (!q) { qEl.focus(); return; }
+    const log = document.getElementById('tabasklog'); const btn = document.getElementById('tabaskgo');
+    log.insertAdjacentHTML('beforeend', '<div class="qa q" dir="auto">' + esc(q) + '</div>');
+    const w = document.createElement('div'); w.className = 'qa a wait'; w.textContent = L('א מעמענט…', 'One moment…'); log.appendChild(w); log.scrollTop = log.scrollHeight;
+    qEl.value = ''; btn.disabled = true;
+    try {
+      const r = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, ctx: document.getElementById('tabaskctx').textContent }) });
+      const j = await r.json().catch(() => null);
+      w.classList.remove('wait');
+      w.textContent = (j && j.a) ? j.a : (j && j.error) ? j.error : L("ס'איז נישט געגאנגען — פרובירט נאכאמאל", "Didn't go through — try again");
+    } catch (x) { w.classList.remove('wait'); w.textContent = L('קיין אינטערנעט — פרובירט נאכאמאל', 'No connection — try again'); }
+    btn.disabled = false; log.scrollTop = log.scrollHeight;
   });
   const open = () => { document.getElementById('tabaskctx').textContent = where(); sh.hidden = false; b.hidden = true; setTimeout(() => document.getElementById('tabaskq').focus(), 50); };
   window.ShtetlAsk = { close, upd, open };
