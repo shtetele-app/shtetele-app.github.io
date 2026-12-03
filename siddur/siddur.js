@@ -319,6 +319,7 @@
     const j = await kData();
     if (!j || !j.days) { view.innerHTML = `<div class="empty">📶 ס'איז נישט דא קיין קאנעקשן — עפנט עס איינמאל מיט אינטערנעט, דערנאך גייט עס אויך אן אינטערנעט</div>`; return; }
     const p = kPick(j); const sel = (want && j.days[want]) ? want : (p.today || p.next || p.all[0]);
+    if (!sel || !j.days[sel]) { view.innerHTML = `<div class="empty">📶 קריאת התורה איז נישט דערהיינטיקט נאך — פרובירט א ביסל שפעטער</div>`; return; } // v366: stale krias.json no longer crashes the page
     const chips = p.all.slice(0, 8).map((d) => `<button class="nchip${d === sel ? ' on' : ''}" data-krd="${d}">${d === p.t ? (p.t !== iso(new Date()) ? 'מארגן' : 'היינט') : esc(kLabel(d).split(',')[0])}<br><small>${esc(kLabel(d).split(', ')[1] || '')}</small></button>`).join('');
     const head = p.today ? (p.t !== iso(new Date()) ? 'מארגן אינדערפרי: ' : 'היינט: ') + kName(j.days[p.today]) : (p.next ? kLabel(p.next) + ': ' + kName(j.days[p.next]) : '');
     view.innerHTML = `<div class="sdtop krtop"><div class="sdday">📅 ${esc(kLabel(sel))}</div><div class="sdline">${esc(head)}</div><div class="krchips">${chips}</div></div>
