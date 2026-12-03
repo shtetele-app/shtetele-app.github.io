@@ -503,7 +503,7 @@
       say(j && j.st === 'sleep' ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.');
       setTimeout(poll, j && j.st === 'sleep' ? 30000 : (Date.now() - t0 < 300000 ? 4000 : 20000));
     }
-    function fail() { if (!alive()) return; say('דער טייטש איז יעצט נישט צו באקומען. מען פרובירט ווייטער…'); setTimeout(poll, 30000); }
+    function fail() { if (!alive()) return; if (window.__ytGone) { say(''); return; } window.__ytGone = 1; say('<div class="tzy-w">דער אידישער טייטש איז יעצט נישט פארהאן.</div>'); var nt = box.querySelector('.yt-note'); if (nt) nt.textContent = 'דער אידישער טייטש איז יעצט נישט פארהאן — דער טעקסט איז דא צו לייענען.'; }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
     function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); poll();
@@ -747,7 +747,7 @@
   // Made only for the se'ifim that come on the screen (one by one as one scrolls), kept on the server. The text is Sefaria's only.
   var tyCss = false;
   function taytsh(box, sp, opt) {
-    opt = opt || {}; if (!box || !sp || !SA[sp.c]) return; css();
+    opt = opt || {}; if (!box) return; if (!sp || !SA[sp.c]) { box.innerHTML = '<div style="padding:14px;color:#888;text-align:center">דער טעקסט איז יעצט נישט דא.</div>'; return; } css();
     if (!tyCss) { tyCss = true; var st = document.createElement('style'); st.id = 'tzy-css'; st.textContent =
       ".tzy{direction:rtl;max-width:100%;overflow-wrap:anywhere}.tzy-t{font-family:'TZP-g',serif;font-weight:800;font-size:1.12em;margin:4px 0 10px;color:#1a1208}" +
       ".tzy .yt-p{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e3d6b6}.tzy .yt-lk{font-family:'TZP-g',serif;font-weight:560;font-size:1.06em;line-height:1.6;color:#1a1208}" +
@@ -791,7 +791,7 @@
           say('<div class="tzy-w">' + (sl ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.') + '</div>');
           setTimeout(poll, sl ? 30000 : (Date.now() - t0 < 300000 ? 4000 : 20000));
         }
-        function fail() { if (!alive()) return; say('<div class="tzy-w">דער טייטש איז יעצט נישט צו באקומען. מען פרובירט ווייטער…</div>'); setTimeout(poll, 30000); }
+        function fail() { if (!alive()) return; say('<div class="tzy-w">דער אידישער טייטש איז יעצט נישט פארהאן.</div>'); }
         function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
         function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
         if (!src[0]) { say(''); return; } say('<div class="tzy-w">⏳ …</div>'); poll();

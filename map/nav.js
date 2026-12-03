@@ -17,6 +17,7 @@
       else if (k === 'travel') { if (J.plain) J.plain(false); hideStart(); setTimeout(function () { if (window.RZ) RZ.open(); else if (window.TRV) TRV.openHub(); }, 120); } /*v310rz2 the start-screen רייזע box = the list too*/
       else if (k === 'set') { if (J.plain) J.plain(true); hideStart(); setTimeout(function () { if (window.MORE) MORE.settings(); }, 150); }
       else if (k === 'dir') { if (J.plain) J.plain(true); hideStart(); setTimeout(function () { openDir(); }, 150); }
+      else if (k === 'dirab') { if (J.plain) J.plain(true); hideStart(); setTimeout(function () { openDir(); setTarget('from'); drawRow(); }, 150); } /* ab1: the start-screen A-to-B box opens directions asking "from where" first */
     });
   }
   /* the ‹ in the search bar goes back to the two boxes first (then the ‹ there goes to the app's home) */

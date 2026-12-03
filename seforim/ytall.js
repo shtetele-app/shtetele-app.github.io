@@ -35,9 +35,9 @@
   (function () { var s = document.createElement('style'); s.id = 'yta-css'; s.textContent = CSS; document.head.appendChild(s); })();
 
   var W = { yi: { wait: '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.', sleep: '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.',
-      err: 'דער טייטש פאר דעם איז נישט געראטן.', fail: 'דער טייטש איז יעצט נישט צו באקומען. מען פרובירט ווייטער…', none: 'נישטא קיין טעקסט.', note: '🤖 געטייטשט מיט קאמפיוטער — נישט קיין הסכמה.' },
+      err: 'דער טייטש פאר דעם איז נישט געראטן.', fail: 'דער אידישער טייטש איז יעצט נישט פארהאן.', none: 'נישטא קיין טעקסט.', note: '🤖 געטייטשט מיט קאמפיוטער — נישט קיין הסכמה.' },
     en: { wait: '⏳ Translating into English… (about a minute, only the first time)', sleep: '😴 The translation cannot be made right now (the translating computer is resting). It keeps trying by itself.',
-      err: 'The translation of this did not work.', fail: 'The translation is not available right now. Trying again…', none: 'No text.', note: '🤖 Machine translation — not reviewed.' } };
+      err: 'The translation of this did not work.', fail: 'The Yiddish translation is not available right now.', none: 'No text.', note: '🤖 Machine translation — not reviewed.' } };
 
   // one tap: els = the pieces shown (each gets its taytsh right under it); key = the server key; sef = optional promise of Sefaria's English per piece (English mode)
   function run(btn, els, key, opt) {
@@ -64,7 +64,7 @@
       say(esc(j && j.st === 'sleep' ? w.sleep : w.wait));
       setTimeout(poll, j && j.st === 'sleep' ? 30000 : (Date.now() - t0 < 300000 ? 4000 : 20000));
     }
-    function fail() { if (!alive()) return; say(esc(w.fail)); setTimeout(poll, 30000); }
+    function fail() { if (!alive()) return; say(esc(w.fail)); }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
     function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     function machine() { if (!src.length) { say(esc(w.none)); return; } say('⏳ …'); poll(); }
