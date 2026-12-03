@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 360;
+const APPV = 361;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3559,7 +3559,7 @@ async function renderSiddurGroup(gid) {
   // ---- the old long page (everything one after the other) ----
   if (route[2] === 'all' || !d.parts.length) {
     const jump = d.parts.length > 1 ? `<select id="sidjump" aria-label="${L('גייט צו', 'Go to')}">${d.parts.map((p, n) => `<option value="${n}">${esc(p.t)}</option>`).join('')}</select>` : '';
-    view.innerHTML = `<button class="sdcrumb" data-sidp="${esc(gid)}">☰ ${L('צוריק צו דער ליסט', 'Back to the list')}</button>` + sizeBar(jump) + `<div class="heb">${d.parts.map((p, n) => `<h2 id="sp${n}">${esc(p.t)}</h2>${p.p.map(hebPara).join('')}`).join('')}</div>` + src;
+    view.innerHTML = `<button class="sdcrumb" data-sidp="${esc(gid)}">☰ ${L('צוריק צו דער ליסט', 'Back to the list')}</button><button class="sdytt" data-sidyt="${esc(gid)}">🤖 ${L('אידיש טייטש', 'Yiddish')}</button>` + sizeBar(jump) + `<div class="heb">${d.parts.map((p, n) => `<h2 id="sp${n}">${esc(p.t)}</h2>${p.p.map((x, j) => sidEl(x, j)).join('')}`).join('')}</div>` + src; /*v360yt*/
     if (SM) { try { SM.apply(view, gid); } catch (e) { console.warn('siddur marks', e); } } try { const sjp = document.getElementById('sidjump'); if (sjp) [...sjp.options].forEach((op) => { const h = document.getElementById('sp' + op.value); if (h && h.classList.contains('sd-off')) op.remove(); }); } catch (e) {}
     krt(); if (route[3] !== undefined) { const h = document.getElementById('sp' + (+route[3])); if (h) setTimeout(() => h.scrollIntoView({ block: 'start' }), 60); }
     keepAwake(); return;
@@ -3585,7 +3585,7 @@ async function renderSiddurGroup(gid) {
   const nx = ui >= 0 ? units.find((u, j) => j > ui && (k !== null || u[0] !== n)) : units.find((u) => u[0] > n); const pv = ui > 0 ? units[ui - 1] : (ui < 0 ? [...units].reverse().find((u) => u[0] < n) : null);
   const pcT = k !== null ? sidT(pc[k][1], pc[k][2]) : '';
   const nav = `<div class="sdnav">${nx ? `<button class="sdnext" data-sidp="${esc(uHref(nx))}"><small>${L('ווייטער', 'Next')}</small><b>${esc(sidT(nx[2], nx[3]))}</b><i>${L('⬅', '➡')}</i></button>` : ''}${pv ? `<button class="sdprev" data-sidp="${esc(uHref(pv))}"><i>${L('➡', '⬅')}</i><small>${L('פריער', 'Back')}</small><b>${esc(sidT(pv[2], pv[3]))}</b></button>` : ''}${nx ? '' : `<div class="sdend">🏁 ${L('דאס איז דער סוף', 'This is the end')} · ${esc(L(g.yi, g.en))}</div>`}<button class="sdlist" data-sidp="${esc(gid)}">☰ ${L('די גאנצע ליסט', 'The whole list')} · ${esc(L(g.yi, g.en))}</button></div>`;
-  view.innerHTML = `<button class="sdcrumb" data-sidp="${esc(gid)}">☰ ${esc(L(g.yi, g.en))} › ${esc(p.t)}</button>` + (pcT ? `<h3 class="sdpt">${esc(pcT)}${pc ? `<small>${k + 1} ${L('פון', 'of')} ${pc.length}</small>` : ''}</h3>` : '') +
+  view.innerHTML = `<button class="sdcrumb" data-sidp="${esc(gid)}">☰ ${esc(L(g.yi, g.en))} › ${esc(p.t)}</button><button class="sdytt" data-sidyt="${esc(gid)}" data-sidpt="${n}">🤖 ${L('אידיש טייטש', 'Yiddish')}</button>` /*v360yt*/ + (pcT ? `<h3 class="sdpt">${esc(pcT)}${pc ? `<small>${k + 1} ${L('פון', 'of')} ${pc.length}</small>` : ''}</h3>` : '') +
     (k === null && pc ? `<div class="sdpcs sdpcs-in">${pc.map((x, j) => `<button class="sdpc" data-sidp="${esc(gid)}/${n}/${j}"><b>${esc(sidT(x[1], x[2]))}</b></button>`).join('')}</div>` : '') +
     `<div class="heb"><h2 id="sp0"${k !== null ? ' class="sdh2"' : ''}>${esc(p.t)}</h2>${p.p.slice(a, e).map((x, j) => sidEl(x, a + j)).join('')}</div>` + nav + src;
   if (SM) { try { SM.apply(view, gid); } catch (er) { console.warn('siddur marks', er); } }
@@ -3594,6 +3594,41 @@ async function renderSiddurGroup(gid) {
   if (k === null && /שיר של יום/.test(p.t) === false) krt();
   keepAwake();
 }
+// v360yt: 🤖 taytsh on the siddur (the user Dec 3 9 AM: a taytsh option for the siddur and all tefillos) — the static /yt files the Action fills first, then the worker translates what is missing once and keeps it
+async function sidYtRun(heb, gid, partOne) {
+  let part = partOne; const jobs = [];
+  [...heb.children].forEach((el) => {
+    if (el.tagName === 'H2') { if (partOne == null) { const m = /^sp(\d+)$/.exec(el.id); if (m) part = +m[1]; } return; } // v360fix: on the one-part page the h2 is always sp0
+    if (el.dataset.k === undefined || part == null || part < 0 || el.classList.contains('sd-off')) return;
+    const t = (el.textContent || '').replace(/[\u0591-\u05C7]/g, '').replace(/\s+/g, ' ').trim();
+    if (t.length < 3 || !/[\u0590-\u05FF]/.test(t)) return;
+    jobs.push({ el, key: 'sid.' + gid + '.' + part + '.' + el.dataset.k, t });
+  });
+  if (!jobs.length) return;
+  jobs.forEach((j) => { const d = document.createElement('div'); d.className = 'sidyt'; d.textContent = '⏳ …'; j.el.after(d); j.d = d; });
+  const nt = document.createElement('div'); nt.className = 'sidyt sidyt-note'; nt.textContent = L('🤖 געטייטשט מיט קאמפיוטער — נישט קיין הסכמה.', '🤖 Machine translation — not reviewed.');
+  const miss = [];
+  await Promise.all(jobs.map((j) => fetch('/yt/' + encodeURIComponent(j.key) + '.json').then((r) => (r.ok ? r.json() : null)).then((a) => {
+    if (a && a.st === 'done' && a.segs && a.segs[0] && a.segs[0].p) j.d.textContent = a.segs[0].p; else miss.push(j);
+  }).catch(() => miss.push(j))));
+  for (let i = 0; i < miss.length; i += 24) { // the worker takes up to 24 at a time
+    const chunk = miss.slice(i, i + 24);
+    try {
+      const r = await fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'sid.' + gid + '.' + (partOne != null ? partOne : 'all') + '.' + i, src: chunk.map((j) => j.t) }) });
+      const a = await r.json();
+      if (a && a.st === 'done' && a.segs) { a.segs.forEach((sg) => { if (sg && chunk[sg.it]) chunk[sg.it].d.textContent = sg.p; }); chunk.forEach((j, k2) => { if (!a.segs.some((sg) => sg && sg.it === k2)) j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד.', 'The translation is still being made — it is coming soon.'); }); }
+      else chunk.forEach((j) => { j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.', 'The translation is still being made — it is coming soon. Try again in a minute.'); });
+    } catch (e) { chunk.forEach((j) => { j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.', 'The translation is still being made — it is coming soon. Try again in a minute.'); }); }
+  }
+  heb.appendChild(nt);
+}
+document.addEventListener('click', (e) => { // v360yt
+  const b = e.target.closest('[data-sidyt]'); if (!b) return;
+  const heb = (b.closest('#view') || document).querySelector('.heb'); if (!heb) return;
+  if (heb._sidyt) { heb._sidyt = 0; b.classList.remove('on'); heb.querySelectorAll('.sidyt').forEach((x) => x.remove()); return; }
+  heb._sidyt = 1; b.classList.add('on');
+  sidYtRun(heb, b.dataset.sidyt, b.dataset.sidpt !== undefined ? +b.dataset.sidpt : null).catch(() => {});
+});
 view.addEventListener('click', (e) => { const b = e.target.closest('.sdshow'); if (b) { const h = b.closest('.heb'); if (h) h.classList.add('sdall'); b.parentNode.remove(); } });
 document.addEventListener('change', (e) => { if (e.target.id === 'sidjump') { const el = document.getElementById('sp' + e.target.value); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && route[0] === 'siddur' && route[1]) keepAwake(); });
