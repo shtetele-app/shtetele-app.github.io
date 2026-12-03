@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 355;
+const APPV = 356;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -4844,6 +4844,14 @@ view.addEventListener('click', (e) => { if (route[0] !== 'sef') return; const t 
 .sfc-g>summary::-webkit-details-marker{display:none}.sfc-g>summary small{background:#fff;border-radius:10px;padding:1px 8px;font-size:12px;color:#666}
 .sfc-g>summary::after{content:'⌄';color:#999;font-size:18px;margin-inline-start:8px}.sfc-g[open]>summary::after{content:'⌃'}
 .sfc-res{margin:4px 0 10px}.sfc-none{padding:10px 4px;color:#777;font-size:14px}
+@media (max-width:560px){
+.sfc-grid{grid-template-columns:1fr;gap:7px}
+.sfc-t{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:0;height:56px;padding:6px 16px 6px 14px;border-radius:10px}
+.sfc-t::after{display:none}
+.sfc-i{position:static;font-size:20px;flex:none}
+.sfc-t b{font-size:16.5px;line-height:1.2}
+.sfc-t small{margin-inline-start:auto;font-size:12.5px;flex:none}
+}
 .sfc-page .foot{margin-top:16px}
 .sfc-title{font-size:20px;font-weight:800;margin:2px 2px 8px}.sfc-title small{font-size:13px;color:#777;font-weight:400}
 .sdend{width:100%;text-align:center;padding:10px;margin:4px 0;border-radius:12px;background:rgba(0,128,0,.07);color:#2d5a2d;font-weight:700}
@@ -4857,17 +4865,18 @@ const TSB_M = [['y', '🗣', 'אידיש', 'Yiddish'], ['t', '📄', 'רעגול
 function tsbModes() { let m = {}; try { m = JSON.parse(localStorage.getItem('kh_sefpv3') || '{}') || {}; } catch (e) {} return m; }
 function tsbMode(k) { const m = tsbModes()[k]; if (/^[ytp]$/.test(m || '')) return m; let o = 't'; try { o = JSON.parse(localStorage.getItem('kh_sefpv2') || '"t"') === 'p' ? 'p' : 't'; } catch (e) {} return o; }
 function tsBoxes() {
-  return `<div class="tsb-wrap">${TSB.map((b) => { const md = tsbMode(b[0]); return `<div class="tsb" data-tsb="${b[0]}" style="--c:${b[6]}">
-    <div class="tsb-h"><span class="tsb-i">${b[1]}</span><span class="tsb-n"><b>${esc(L(b[2], b[3]))}</b><small>${esc(L(b[4], b[5]))}</small></span></div>
-    <div class="tsb-l">${L('ווי צו לערנען:', 'How to learn:')}</div>
-    <div class="tsb-m">${TSB_M.map((m) => `<button class="tsb-mb${md === m[0] ? ' on' : ''}" data-tsm="${b[0]}:${m[0]}"><span class="ic">${m[1]}</span>${esc(L(m[2], m[3]))}</button>`).join('')}</div>
-    <div class="tsb-l">${L('קלייבט א חלק:', 'Pick a chelek:')}</div>
-    <div class="tsb-c">${b[7].map((c) => `<button class="tsb-cb" data-tsopen="${esc(c[0])}" data-tsk="${b[0]}">${esc(L(c[1], c[2]))}</button>`).join('')}</div></div>`; }).join('')}</div>`;
+  const md = tsbMode('sa'); // v356 (the user Dec 3 8:29 AM "This is not organized. I want everything to be very good organized"): ONE shared אידיש/רעגולער/צורת הדף toggle for both books — no more two big repeated boxes
+  return `<div class="tsb2">
+    <div class="tsb2-mrow"><span class="tsb2-l">${L('ווי צו לערנען:', 'How to learn:')}</span><div class="tsb2-m">${TSB_M.map((m) => `<button class="tsb2-mb${md === m[0] ? ' on' : ''}" data-tsm="both:${m[0]}">${m[1]} ${esc(L(m[2], m[3]))}</button>`).join('')}</div></div>
+    ${TSB.map((b) => `<div class="tsb2-b" style="--c:${b[6]}">
+      <div class="tsb2-bh"><span class="tsb2-i">${b[1]}</span><span class="tsb2-n"><b>${esc(L(b[2], b[3]))}</b><small>${esc(L(b[4], b[5]))}</small></span></div>
+      <div class="tsb2-c">${b[7].map((c) => `<button class="tsb2-cb" data-tsopen="${esc(c[0])}" data-tsk="${b[0]}">${esc(L(c[1], c[2]))}</button>`).join('')}</div></div>`).join('')}
+  </div>`;
 }
 window.TsBoxes = tsBoxes;
 document.addEventListener('click', (e) => {
   const m = e.target.closest('[data-tsm]');
-  if (m) { e.preventDefault(); const [k, v] = m.dataset.tsm.split(':'); const all = tsbModes(); all[k] = v; try { localStorage.setItem('kh_sefpv3', JSON.stringify(all)); } catch (er) {}
+  if (m) { e.preventDefault(); const [k, v] = m.dataset.tsm.split(':'); const all = tsbModes(); if (k === 'both') { all.tur = v; all.sa = v; } else all[k] = v; try { localStorage.setItem('kh_sefpv3', JSON.stringify(all)); } catch (er) {}
     document.querySelectorAll(`[data-tsm^="${k}:"]`).forEach((x) => x.classList.toggle('on', x.dataset.tsm === m.dataset.tsm)); return; }
   const c = e.target.closest('[data-tsopen]'); if (c) { e.preventDefault(); e.stopPropagation(); go('sf/' + encodeURIComponent(c.dataset.tsopen)); }
 }, true);
@@ -4888,6 +4897,24 @@ document.addEventListener('click', (e) => {
 .sf-pv.tsx-pv .sf-pvb .ic{display:block!important;font-size:22px;line-height:1;margin:0!important}
 .tsx-xl{margin:2px 2px 8px}.tsx-xb{border:0;background:none;color:#8a5a1a;font:inherit;font-size:15px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html.dark .tsb{background:#1f1f1f;border-color:#3a3a3a}html.dark .tsb-n b,html.dark .tsx-hd{color:#eee}html.dark .tsb-mb,html.dark .tsb-cb{background:#2a2a2a;color:#eee;border-color:#444}html.dark .tsb-mb.on{background:var(--c);color:#fff}
+.tsb2{margin:10px 0 14px;border-radius:16px;padding:12px 10px;background:linear-gradient(170deg,#f6efe1,#fdfbf6);border:1.5px solid #e2d5b6}
+.tsb2-mrow{display:flex;align-items:center;gap:8px;margin:0 2px 4px;flex-wrap:wrap}
+.tsb2-l{font-size:14px;font-weight:700;color:#555;flex:none}
+.tsb2-m{display:flex;gap:6px;flex:1;min-width:200px}
+.tsb2-mb{flex:1;min-height:38px;border-radius:10px;border:1.5px solid #d3c9b2;background:#fff;color:#1d2433;font-weight:700;font-size:14px;padding:2px 4px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tsb2-mb.on{background:#6b4a2f;border-color:#6b4a2f;color:#f8ecc6}
+.tsb2-b{padding:10px 0 2px;border-top:1px solid rgba(90,70,40,.14)}
+.tsb2-b:first-of-type{border-top:0;padding-top:2px}
+.tsb2-bh{display:flex;align-items:center;gap:8px;margin:2px 2px 7px}
+.tsb2-i{font-size:22px;line-height:1;flex:none}
+.tsb2-n{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.tsb2-n b{font-size:18px;color:#1d2433}
+.tsb2-n small{font-size:12px;color:#6a6250;line-height:1.3}
+.tsb2-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tsb2-cb{min-height:44px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:#fff;color:#1d2433;font-weight:800;font-size:14px;padding:4px 2px;min-width:0;cursor:pointer;font-family:inherit}
+.tsb2-cb:active,.tsb2-mb:active{transform:scale(.97)}
+@media (max-width:380px){.tsb2-c{grid-template-columns:repeat(2,1fr)}}
+html.dark .tsb2{background:#1f1f1f;border-color:#3a3a3a}html.dark .tsb2-n b{color:#eee}html.dark .tsb2-n small{color:#aaa}html.dark .tsb2-mb,html.dark .tsb2-cb{background:#2a2a2a;color:#eee;border-color:#444}html.dark .tsb2-mb.on{background:#8a5a2e;border-color:#8a5a2e;color:#f8ecc6}html.dark .tsb2-b{border-color:#333}
 `; document.head.appendChild(st); })(); /*tursa3*/
 window.SHTETL_NP = {
   state() {

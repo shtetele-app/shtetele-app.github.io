@@ -500,7 +500,7 @@ body:has(.player:not([hidden]):not(.mini)) #tabbar, body:has(.np:not([hidden])) 
 body.sheet #sheetx { display: inline-flex; align-items: center; justify-content: center; }
 body.sheet #back { display: none !important; }
 body.sheet #tabbar { display: none; }
-body.sheet.hastab .view { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+body.sheet.hastab .view { padding-bottom: calc(80px + env(safe-area-inset-bottom)); } /* v356: the 56px tab bar (+ safe area) covered sheet-page content — 24px was never enough */
 body.sheet.hastab.hasaudio .view { padding-bottom: 210px; }
 body.sheet.hastab .audio { bottom: max(8px, env(safe-area-inset-bottom)); }
 body.sheet.hastab .player.mini { inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px; }
