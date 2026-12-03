@@ -150,17 +150,15 @@
       var pgbar = document.createElement('div'); pgbar.className = 'yta-lb yta-pg';
       var pgb = document.createElement('button'); pgb.className = 'yta-l'; pgb.setAttribute('data-pg', '1');
       pgb.textContent = isEn() ? '\u{1F916} English for the whole page' : '\u{1F916} אידיש טייטש פון דער גאנצער בלאט';
+      pgb.onclick = function (e) { // v362fix: its own click — the bar sits next to the body, not inside it, so the body's delegated tap never reaches it
+        e.preventDefault(); e.stopPropagation();
+        var els = [].slice.call(body.querySelectorAll('p.sf-seg[data-i]')).filter(function (x) { return x.offsetParent !== null; });
+        if (!els.length) return;
+        run(pgb, els, 'mf.' + (isEn() ? 'zen' : '') + 'pg.' + K.c + '.' + K.n, { en: isEn(), host: sfT, stAfter: function () { return pgbar; }, after: function (i) { var x = els[i], s = x.nextElementSibling; while (s && s.classList.contains('sf-en')) { x = s; s = s.nextElementSibling; } return x; } });
+      };
       pgbar.appendChild(pgb); sfT.insertBefore(pgbar, sfT.firstChild);
     }
     if (body._yta) return; body._yta = 1;
-    body.addEventListener('click', function (e) { // v361yt: the whole-page toggle
-      var pb = e.target.closest('[data-pg]'); if (!pb) return;
-      e.preventDefault(); e.stopPropagation();
-      var els = [].slice.call(body.querySelectorAll('p.sf-seg[data-i]')).filter(function (x) { return x.offsetParent !== null; });
-      if (!els.length) return;
-      var host = body.closest('.sf-text') || body;
-      run(pb, els, 'mf.' + (isEn() ? 'zen' : '') + 'pg.' + K.c + '.' + K.n, { en: isEn(), host: host, stAfter: function () { return pb.closest('.yta-lb') || pb; }, after: function (i) { var x = els[i], s = x.nextElementSibling; while (s && (s.classList.contains('sf-en') || s.classList.contains('yt-u'))) { if (s.classList.contains('yt-u')) break; x = s; s = s.nextElementSibling; } return x; } });
-    }, true);
     body.addEventListener('click', function (e) {
       var b = e.target.closest('.yta-b'); if (!b || !body.contains(b)) return; e.preventDefault(); e.stopPropagation();
       var els = b._els ? b._els() : []; var isR = b.parentNode.classList.contains('sf-rashi');
