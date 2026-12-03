@@ -599,8 +599,8 @@
       say(j && j.st === 'sleep' ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.');
       var dt = Date.now() - t0; setTimeout(poll, j && j.st === 'sleep' ? 30000 : (dt < 300000 ? 4000 : 20000));
     }
-    function fail() { if (!alive()) return; say('דער אידישער טייטש איז יעצט נישט פארהאן.'); }
-    function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
+    function fail() { if (!alive()) return; say('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.'); }
+    function ask() { asked++; if (asked > 4) { fail(); return; } fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
     function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); ask();
   }
@@ -887,7 +887,7 @@
         setTimeout(function () { poll(lk); }, sleeping ? 30000 : (dt < 240000 ? 5000 : 20000));
       }, function () {
         if (!alive()) return; tries++;
-        bodyEl.innerHTML = '<div class="yt-wait">דער אידישער טייטש איז יעצט נישט פארהאן. די גמרא איז אונטן.</div>' + draw(lk, null);
+        bodyEl.innerHTML = '<div class="yt-wait">דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט. די גמרא איז אונטן.</div>' + draw(lk, null);
       });
     }
     lkP.then(function (lk) {

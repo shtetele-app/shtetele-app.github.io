@@ -575,7 +575,7 @@
         if (v.rashi) loadRashi(); else draw(null);
       };
     });
-    if (tsK) { var tzyGo = function (box) { loadTzp().then(function (T) { if (box.isConnected && T.taytsh) T.taytsh(box, tzP); else if (box.isConnected) box.innerHTML = '<div class="sf-empty">דער אידישער טייטש איז יעצט נישט פארהאן.</div>'; }, function () { box.innerHTML = '<div class="sf-empty">' + esc(self.t('err')) + '</div>'; }); }; /*tursa3*/
+    if (tsK) { var tzyGo = function (box) { loadTzp().then(function (T) { if (box.isConnected && T.taytsh) T.taytsh(box, tzP); else if (box.isConnected) box.innerHTML = '<div class="sf-empty">דער טייטש ווערט נאך געטייטשט — עס קומט באלד.</div>'; }, function () { box.innerHTML = '<div class="sf-empty">' + esc(self.t('err')) + '</div>'; }); }; /*tursa3*/
       if (yv) tzyGo(this.root.querySelector('.sf-yt'));
       this.root.querySelectorAll('[data-pv]').forEach(function (b) {
         b.onclick = function () { var k = b.getAttribute('data-pv'); if (!/^[ytp]$/.test(k)) k = 't'; var M = ls('kh_sefpv3', {}) || {}; M[tsK] = k; lss('kh_sefpv3', M);
