@@ -66,8 +66,17 @@
       setTimeout(poll, j && j.st === 'sleep' ? 30000 : (Date.now() - t0 < 300000 ? 4000 : 20000));
     }
     function fail() { if (!alive()) return; say(esc(w.fail)); }
-    function ask() { asked++; if (asked > 4) { fail(); return; } fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
+    function ask() { asked++; if (asked > 4) { fail(); return; } /*v361yt: one request per 24 pieces — the worker's own cap — so a whole page translates, not just its first 24*/
+      var offs = []; for (var o = 0; o < src.length; o += 24) offs.push(o);
+      var got2 = {}, left = offs.length, bad = 0;
+      offs.forEach(function (off) {
+        fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key + '.' + off, src: src.slice(off, off + 24) }) }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.st === 'done' && j.segs) j.segs.forEach(function (sg) { if (sg) got2[sg.it + off] = sg; }); else bad++;
+          if (--left) return; var segs = []; Object.keys(got2).forEach(function (k) { var sg = got2[k]; sg.it = +k; segs.push(sg); });
+          if (segs.length) draw({ st: 'done', segs: segs }); if (bad || !segs.length) { if (!segs.length) fail(); }
+        }, function () { if (--left) return; bad++; if (!Object.keys(got2).length) fail(); });
+      }); }
+    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { st: 'need' }; }).then(got, fail); } /*v361yt*/
     function machine() { if (!src.length) { say(esc(w.none)); return; } say('⏳ …'); poll(); }
     if (en && opt.sef) {
       say('⏳ …');
@@ -135,7 +144,23 @@
       r.appendChild(b);
     });
     listenBar(body);
+    // v361yt: one toggle for the WHOLE page (the user Dec 3: whole paragraphs, show/hide on all texts) — the per-piece buttons stay too
+    var sfT = body.closest('.sf-text') || body.parentNode;
+    if (sfT && !sfT.querySelector(':scope > .yta-lb.yta-pg') && body.querySelector('p.sf-seg[data-i]')) {
+      var pgbar = document.createElement('div'); pgbar.className = 'yta-lb yta-pg';
+      var pgb = document.createElement('button'); pgb.className = 'yta-l'; pgb.setAttribute('data-pg', '1');
+      pgb.textContent = isEn() ? '\u{1F916} English for the whole page' : '\u{1F916} אידיש טייטש פון דער גאנצער בלאט';
+      pgbar.appendChild(pgb); sfT.insertBefore(pgbar, sfT.firstChild);
+    }
     if (body._yta) return; body._yta = 1;
+    body.addEventListener('click', function (e) { // v361yt: the whole-page toggle
+      var pb = e.target.closest('[data-pg]'); if (!pb) return;
+      e.preventDefault(); e.stopPropagation();
+      var els = [].slice.call(body.querySelectorAll('p.sf-seg[data-i]')).filter(function (x) { return x.offsetParent !== null; });
+      if (!els.length) return;
+      var host = body.closest('.sf-text') || body;
+      run(pb, els, 'mf.' + (isEn() ? 'zen' : '') + 'pg.' + K.c + '.' + K.n, { en: isEn(), host: host, stAfter: function () { return pb.closest('.yta-lb') || pb; }, after: function (i) { var x = els[i], s = x.nextElementSibling; while (s && (s.classList.contains('sf-en') || s.classList.contains('yt-u'))) { if (s.classList.contains('yt-u')) break; x = s; s = s.nextElementSibling; } return x; } });
+    }, true);
     body.addEventListener('click', function (e) {
       var b = e.target.closest('.yta-b'); if (!b || !body.contains(b)) return; e.preventDefault(); e.stopPropagation();
       var els = b._els ? b._els() : []; var isR = b.parentNode.classList.contains('sf-rashi');
