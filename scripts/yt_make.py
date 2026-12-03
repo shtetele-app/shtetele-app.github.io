@@ -31,6 +31,11 @@ SYSTEM_GM = ("איר זײַט אַ גרויסער מפ״ט וואס גיט טײ�
   "גיב ארויס בלײַביק א JSON פאַרגלײַך (array) פון שטריקלען, אײן שטריקל פאר יעדן אײנגעגעבענעם שטיקל, "
   "אין דער זעלביקער סדר. קײן הערות, קײן ענגליש, קײן markdown — נאר דער JSON.")
 
+SYSTEM_SID = ("איר זײַט אַ גרויסער תרגומן פון תפילות און סידור טעקסטן אויף אײנשטייגעריש, נאַטירלעכן כלל־אידיש, "
+  "ווי מען דאווענט און רעדט בײַ פרומע אידן הײַנט. איבערזעצט גענוי, מין פּסוק צו פּסוק — נישט קיין צוזאַמענפאַסן. "
+  "גיב ארויס בלײַביק א JSON פאַרגלײַך (array) פון שטריקלען, אײן שטריקל פאר יעדן אײנגעגעבענעם פּאַראַגראַף, "
+  "אין דער זעלביקער סדר. קײן הערות, קײן ענגליש, קײן markdown — נאר דער JSON.")
+
 def http_json(url, timeout=30):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -186,6 +191,38 @@ def todays_daf():
                 break
     return out
 
+SIDDUR_ORDER = ['shachris', 'mincha', 'maariv', 'brachos', 'bentshen', 'shema', 'krias', 'rc', 'taanis',
+    'shabbosshachris', 'erevshabbos', 'shabbosmincha', 'yomtov', 'levana', 'chanuka', 'pesach', 'sukkos',
+    'simchos', 'segulos', 'tosfos']
+
+def gen_siddur_part(gid, part_idx):
+    p = os.path.join(ROOT, 'siddur', gid + '.json')
+    if not os.path.exists(p):
+        return 0, True
+    d = json.load(open(p))
+    parts = d.get('parts') or []
+    if part_idx >= len(parts):
+        return 0, True
+    items, keys = [], []
+    for i, raw in enumerate(parts[part_idx].get('p') or []):
+        h = clean_src(str(raw))
+        if len(h) < 3 or not re.search(r'[\u0590-\u05FF]', h):
+            continue
+        items.append(h)
+        keys.append('sid.%s.%d.%d' % (gid, part_idx, i))
+    if not items:
+        return 0, True
+    if all(have_key(k) for k in keys):
+        return 0, True
+    tr, model = llm(SYSTEM_SID, items)
+    if not tr:
+        print('  FAILED siddur', gid, part_idx); return 0, False
+    n = 0
+    for k, t in zip(keys, tr):
+        if write_key(k, [t]): n += 1
+    print('  siddur %s part %d: %d paras (%s)' % (gid, part_idx, n, (model or '?').split('/')[0]))
+    return 1, True
+
 def main():
     if not KEY:
         print('OPENROUTER_API_KEY missing'); sys.exit(1)
@@ -211,8 +248,22 @@ def main():
         r = gen_siman('Tur, Orach Chayim', 'TUR_OC', tur_next)
         tur_next += 1
         if r: used += 1; time.sleep(2)
-    json.dump({'sa_oc': sa_next, 'tur_oc': tur_next}, open(STATE, 'w'))
-    print('done. requests used:', used, 'next SA_OC:', sa_next, 'TUR_OC:', tur_next)
+    # 4) siddur tefillos, most-read first (v360: the user Dec 3 9:03 AM)
+    sid = state.get('sid', {'g': 0, 'p': 0})
+    while used < max_req and sid['g'] < len(SIDDUR_ORDER):
+        gid = SIDDUR_ORDER[sid['g']]
+        r, ok = gen_siddur_part(gid, sid['p'])
+        if not ok:
+            break
+        sid['p'] += 1
+        if r:
+            used += 1; time.sleep(2)
+        pth = os.path.join(ROOT, 'siddur', gid + '.json')
+        nparts = len((json.load(open(pth)).get('parts') or [])) if os.path.exists(pth) else 0
+        if sid['p'] >= nparts:
+            sid = {'g': sid['g'] + 1, 'p': 0}
+    json.dump({'sa_oc': sa_next, 'tur_oc': tur_next, 'sid': sid}, open(STATE, 'w'))
+    print('done. requests used:', used, 'next SA_OC:', sa_next, 'TUR_OC:', tur_next, 'sid:', sid)
 
 if __name__ == '__main__':
     main()
