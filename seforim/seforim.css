@@ -105,3 +105,8 @@ html.smx-floating .sf-as { bottom: calc(150px + env(safe-area-inset-bottom)); }
 body:not(.r-sf) .sf-as { display: none !important; }
 
 /*v252n*/ .sf-navbot .sf-next{flex:1 1 62%;min-height:58px;font-size:20px;font-weight:700;background:#1f6f43;color:#fff;border-color:#1f6f43}
+
+/* v359torahgrid: centered even tile grid at phone width (the user Dec 3 8:58 AM) */
+.sf-tiles { width: 100%; justify-items: stretch; }
+.sf-tile { width: 100%; box-sizing: border-box; }
+.sf-ti { font-size: 26px; }

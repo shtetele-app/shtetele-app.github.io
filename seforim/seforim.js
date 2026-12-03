@@ -121,8 +121,8 @@
     'Responsa': 'שאלות ותשובות', 'Torah': 'חומש', 'Prophets': 'נביאים', 'Writings': 'כתובים', 'Shulchan Arukh': 'שולחן ערוך', 'Mishneh Torah': 'רמב״ם', 'Zohar': 'זוהר',
     'Commentary': 'מפרשים', 'Rishonim on Tanakh': 'ראשונים אויף תנ״ך', 'Acharonim on Tanakh': 'אחרונים אויף תנ״ך', 'Haggadah': 'הגדה של פסח', 'High Holidays': 'ימים נוראים' };
   var YI_BOOK = { 'Psalms': 'תהלים', 'Mishnah Berurah': 'משנה ברורה' };
-  var ICON = { 'Tanakh': '📜', 'Mishnah': '📘', 'Talmud': '📚', 'Midrash': '📖', 'Halakhah': '⚖️', 'Kabbalah': '✨', 'Liturgy': '🕍', 'Jewish Thought': '💡',
-    'Tosefta': '📗', 'Chasidut': '🔥', 'Musar': '🧭', 'Responsa': '✉️', 'Reference': '🔎' };
+  var ICON = { 'Tanakh': '📜', 'Mishnah': '📘', 'Talmud': '📖', 'Midrash': '📕', 'Halakhah': '⚖️', 'Kabbalah': '✨', 'Liturgy': '🙏', 'Jewish Thought': '💡',
+    'Tosefta': '📗', 'Chasidut': '🔥', 'Musar': '🕯️', 'Responsa': '❓', 'Reference': '🔎' };
   var QUICK = [
     { yi: 'תהלים', en: 'Tehillim', book: 'Psalms' },
     { yi: 'חומש', en: 'Chumash', cat: ['Tanakh', 'Torah'] },
@@ -270,7 +270,9 @@
       wrap.innerHTML = self.skel('tiles');
       return getToc().then(function (toc) {
         if (!alive()) return;
-        wrap.innerHTML = '<div class="sf-tiles">' + toc.map(function (n) {
+        var CAT_ORDER = ['Tanakh', 'Mishnah', 'Talmud', 'Halakhah', 'Liturgy', 'Midrash', 'Chasidut', 'Kabbalah', 'Musar', 'Jewish Thought', 'Responsa', 'Tosefta']; /*v359torahgrid (the user Dec 3 8:58 AM: organize the Torah tab tiles by type)*/
+        var sorted = toc.slice().sort(function (a, b) { var ia = CAT_ORDER.indexOf(a.c), ib = CAT_ORDER.indexOf(b.c); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+        wrap.innerHTML = '<div class="sf-tiles">' + sorted.map(function (n) {
           return '<button class="sf-tile" data-go="cat" data-v="' + esc(JSON.stringify([n.c])) + '"><span class="sf-ti">' + (ICON[n.c] || '📖') + '</span><b>' + esc(self.catName(n)) + '</b>' + (self.yi() ? '' : '<small class="sf-heb">' + esc(n.h) + '</small>') + '</button>';
         }).join('') + '</div>';
       }, function (e) { if (alive()) self.errBox(wrap, e, load); });
