@@ -1,7 +1,7 @@
 // שטעטל · סידור module: נוסח chooser (ספרד · אשכנז · סאטמאר) + the luach logic that marks what is said today.
 (function () {
-  const NUS = [['satmar', 'סאטמאר']]; // Eli 7:18 PM Nov 1: Satmar only
-  // v282ch (Eli Nov 9 1:06 PM "collections by chassidus … all three"): a נוסח per chassidus/kehilla. Default stays סאטמאר. Each one maps to a FREE base text:
+  const NUS = [['satmar', 'סאטמאר']]; // the user 7:18 PM Nov 1: Satmar only
+  // v282ch (the user Nov 9 1:06 PM "collections by chassidus … all three"): a נוסח per chassidus/kehilla. Default stays סאטמאר. Each one maps to a FREE base text:
   // satmar = the Satmar siddur (c4c2da04's text, unchanged) · sf = נוסח ספרד, סידור מצודה (Sefaria, CC-BY) as printed · ash = נוסח אשכנז, סידור מצודה. No tefillah text is typed in. /*v282ch*/
   const NCH = [['satmar', 'סאטמאר', 'satmar'], ['belz', 'בעלזא', 'sf'], ['bobov', 'באבוב', 'sf'], ['vizhnitz', 'וויזניץ', 'sf'], ['ger', 'גור', 'sf'], ['skver', 'סקווירא', 'sf'], ['klausenburg', 'צאנז-קלויזנבורג', 'sf'], ['pupa', 'פאפא', 'sf'], ['toldos', 'תולדות אהרן', 'sf'], ['chabad', 'חב״ד', 'sf'], ['sefard', 'נוסח ספרד (רעגולער)', 'sf'], ['ashkenaz', 'נוסח אשכנז · ליטוויש', 'ash']]; /*v282ch*/
   const nchGet = () => { try { const v = localStorage.getItem('kh_nchas'); if (NCH.some((x) => x[0] === v)) return v; } catch (e) {} return 'satmar'; }; /*v282ch*/
@@ -213,7 +213,7 @@
       const t = plain(el); if (t.length > 70 || !/:\s*$|אומרים|אומר$/.test(t) || /^ברוך אתה/.test(t)) return; /*sd5d: a ברכה ending (e.g. ברוך אתה ה' האל הקדוש:) is text, not an instruction line — it was hidden before בעשי"ת lines*/
       const nx = kids[i + 1]; if (nx && (nx.classList.contains('sd-on') || nx.classList.contains('sd-off'))) { el.classList.add(nx.classList.contains('sd-on') ? 'sd-on' : 'sd-off', 'sd-ins'); el.dataset.sdc = nx.dataset.sdc; }
     });
-    // v147 (Eli 8:2x "removed completely, not grey and not small"): inline "(בעשי"ת …)" alternatives inside a line, and the long halacha notes in small print, also go
+    // v147 (the user 8:2x "removed completely, not grey and not small"): inline "(בעשי"ת …)" alternatives inside a line, and the long halacha notes in small print, also go
     const ayt = val('ayt', F);
     heb.querySelectorAll('p, div').forEach((el) => {
       if (el.classList.contains('sd-off')) return;
@@ -277,7 +277,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
   setInterval(recheck, 60000); recheck();
 
-  // ---------- 📜 קריאת התורה (Eli 7:18 PM Nov 1): today's leining by date, diaspora, text with nekudos + taamim ----------
+  // ---------- 📜 קריאת התורה (the user 7:18 PM Nov 1): today's leining by date, diaspora, text with nekudos + taamim ----------
   const YDOW = ['זונטאג', 'מאנטאג', 'דינסטאג', 'מיטוואך', 'דאנערשטאג', 'פרייטאג', 'שבת קודש'];
   const KTYPE = { weekday: 'מאנטאג/דאנערשטאג', shabbat: 'שבת', holiday: '' };
   const iso = (dt) => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
@@ -328,7 +328,7 @@
   }
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-krd]'); if (!c) return; const v = c.closest('#view') || document.getElementById('view'); if (v) { krias(v, c.dataset.krd); window.scrollTo(0, 0); } });
 
-  // v152 (Eli 8:25 AM Nov 2): קריאת התורה INSIDE the tefillah, at its place, only on days it is read (Mon/Thu, Shabbos, Rosh Chodesh, fast days, Yom Tov, Chanuka, Purim, Chol Hamoed); other days the whole Torah-reading part is gone
+  // v152 (the user 8:25 AM Nov 2): קריאת התורה INSIDE the tefillah, at its place, only on days it is read (Mon/Thu, Shabbos, Rosh Chodesh, fast days, Yom Tov, Chanuka, Purim, Chol Hamoed); other days the whole Torah-reading part is gone
   const KRPART = { shachris: /^קריאת התורה$/, shabbosshachris: /^(סדר קריאת התורה בשבת|ברכת התורה)$/, rc: /^קריאת התורה לראש חדש$/ };
   async function kriasInSiddur(view, gid) {
     const rx = KRPART[gid]; if (!rx) return; const heb = view.querySelector('.heb'); if (!heb) return;

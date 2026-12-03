@@ -1,9 +1,9 @@
-/* v233 tlist.js — ✈️ flights and 🏨 hotels as a LIST (Eli Nov 7 2026 7:48 PM: "like googleflights.com or Expedia ... a list style, not like a map"; 7:49 PM: "in Yiddish").
-   Flights (v234, Eli Nov 7 2026 8:19 PM "should also be book it for me"): flights from the Travelpayouts / Aviasales Data API through this site's own /api/fl, with NO outside link.
+/* v233 tlist.js — ✈️ flights and 🏨 hotels as a LIST (the user Nov 7 2026 7:48 PM: "like googleflights.com or Expedia ... a list style, not like a map"; 7:49 PM: "in Yiddish").
+   Flights (v234, the user Nov 7 2026 8:19 PM "should also be book it for me"): flights from the Travelpayouts / Aviasales Data API through this site's own /api/fl, with NO outside link.
    Their terms tie the prices to their own "Book" link (FAQ: "have a 'Book' button next to each flight variant"), so v234 shows NO price: airline, flight number, times, stops, and when it was seen.
    Each card has "🛎️ בוקט עס פאר מיר" (WhatsApp to Tab), like the hotels.
    No price is ever made up: no price from the source = no price on the card. No Google.
-   Hotels: OpenStreetMap (name, kind, stars, area, kosher tag). No free source has hotel prices, so no prices; "book it for me" asks Tab (Eli Nov 4: hotels stay inside the app).
+   Hotels: OpenStreetMap (name, kind, stars, area, kosher tag). No free source has hotel prices, so no prices; "book it for me" asks Tab (the user Nov 4: hotels stay inside the app).
    No pictures (tznius): icons only. */
 (function () {
   var J = window.JM; if (!J) return;
@@ -109,7 +109,7 @@
     h += '<div class="qpr"><small>💲 ' + T('קיין פרייז', 'No price') + (x.rdep ? ' · ' + T('הין און צוריק', 'round trip') : '') + (x.seen ? ' · ' + seenTxt(x.seen) : '') + '</small></div>';
     h += '<button type="button" class="qbk" data-tlfb="' + grp + i + '">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + '</button>';
     return h + '</div>'; }
-  /* v234: "book it for me" = a WhatsApp to Tab with the flight's details (no outside booking link, Eli Nov 7 2026 8:19 PM) */
+  /* v234: "book it for me" = a WhatsApp to Tab with the flight's details (no outside booking link, the user Nov 7 2026 8:19 PM) */
   function stopsWord(n) { return !n ? 'דירעקט' : n === 1 ? '1 סטאפ' : n + ' סטאפס'; }
   function flMsg(x) { var f = S.form || {}, m = 'שלום טאב! ביטע בוקט פאר מיר ' + (x ? 'דעם פלי' : 'א פלי') + ':\n' +
       'פון: ' + placeName(f.o) + ' (' + (x && x.oa || f.o) + ') · וואוהין: ' + placeName(f.d) + ' (' + (x && x.da || f.d) + ')\n' +

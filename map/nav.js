@@ -1,4 +1,4 @@
-/* v205 nav.js — Eli's Nov 3 voice notes: Maps opens with two big boxes (🧳 Travel / 🗺️ Map); directions like Google (from = my location, to = search);
+/* v205 nav.js — the user's Nov 3 voice notes: Maps opens with two big boxes (🧳 Travel / 🗺️ Map); directions like Google (from = my location, to = search);
    a route card with time, miles and arrival, start driving, and Google/Waze links with a date/time already filled in. Our own design, no Google/Waze data copied. */
 (function () {
   var J = window.JM; if (!J) return;
@@ -123,7 +123,7 @@
   $('sbody').addEventListener('change', function (e) { if (e.target.id === 'dwhen') { D.when = e.target.value || ''; card(); } });
   // closing the card in directions mode keeps the route; ✕ in the top row ends directions
 
-  /* ---------- v206 (Eli 10:21 PM): ANY address, as you type (Photon, OpenStreetMap data) + saved places 🏠 💼 ⭐ + recent ---------- */
+  /* ---------- v206 (the user 10:21 PM): ANY address, as you type (Photon, OpenStreetMap data) + saved places 🏠 💼 ⭐ + recent ---------- */
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function saved() { var s = lsGet('jm_saved', null) || {}; s.list = s.list || []; return s; }

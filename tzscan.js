@@ -1,4 +1,4 @@
-/* tzscan.js — שטעטל v275s: 📷 דער געדרוקטער בלאט (Eli 9:17 AM Nov 9: "when I zoom out … I should see the whole blatt … the same lines like Oz Vehadar, the Rashi in the same place").
+/* tzscan.js — שטעטל v275s: 📷 דער געדרוקטער בלאט (the user 9:17 AM Nov 9: "when I zoom out … I should see the whole blatt … the same lines like Oz Vehadar, the Rashi in the same place").
  * The real Vilna Romm page (1880–86, public domain; scan: National Library of Israel via Sefaria) of the current amud:
  *   the romm entry of https://www.sefaria.org/api/manuscripts/<Name>.<daf><amud> (= https://manuscripts.sefaria.org/vilna-romm/<Sefaria_Name>_<daf><a|b>.jpg, spaces -> "_");
  *   no answer from Sefaria (offline) -> that usual file name straight (the service worker may have it).

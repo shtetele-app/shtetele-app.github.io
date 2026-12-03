@@ -1,4 +1,4 @@
-/* v214 hist.js — Eli Nov 4 9:29 AM: "when I'm putting in an address it's coming up that I was there already, like a picture".
+/* v214 hist.js — the user Nov 4 9:29 AM: "when I'm putting in an address it's coming up that I was there already, like a picture".
    Every place he drives to is kept ON HIS PHONE only (localStorage jm_hist: name, address, spot, first/last visit). Typing an address shows those first,
    "📍 You were here — Nov 4" with a small picture: a photo only where the place itself has one on OpenStreetMap / Wikimedia Commons (credited),
    else a small aerial map of the spot (USGS, public domain, US only). No Google, nothing sent anywhere about where he went. */

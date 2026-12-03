@@ -1,11 +1,11 @@
-const V = 'shtetl-v349';
+const V = 'shtetl-v350';
 const SHELL = ['/', '/styles.css?v=228', '/app.js?v=' + V.slice(8), '/vs.js?v=349', '/ytfast.js?v=1', '/tzdaf_typed.js?v=349', '/fonts/tz-frank-m.woff2', '/fonts/tz-frank-b.woff2', '/fonts/rashi-400.woff2', '/gemara_daf.js?v=349', '/siddur/index.json', '/tzscan.js?s=1', '/tzline.js?l=5', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 const LAZY = ['/know/know.js', '/know/know.css', '/seforim/seforim.js', '/seforim/seforim.css', '/seforim/tzpage.js', '/seforim/shelves.js', '/seforim/ytall.js', '/siddur/siddur.js', '/siddur/siddur.css', '/recipes/recipes.js', '/recipes/recipes.css', '/music/music.js', '/music/music.css', '/places/places.js', '/places/places.css', '/tools/tools.js', '/tools/tools.css', '/tools/tzyz.js', '/tools/tzyz.css', '/browse/browse.js', '/browse/browse.css', '/arbet/arbet.js', '/arbet/arbet.css'].map((p) => p + '?v=' + V.slice(8)); /*v275fx*/ // section code loaded on first use, kept for offline (best effort: one missing file never stops the install)
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).then(() => Promise.allSettled(LAZY.map((u) => c.add(u))))).then(() => self.skipWaiting())); }); /*v275fx*/
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== 'kh-api' && k !== 'kh-tiles' && k !== 'kh-scan' /*v275s*/ && k !== 'kh-notif' && k !== 'kh-know' /*v275fx*/).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  // v219 (map offline, Eli Nov 4): every map tile/font/sprite from the map's tile server is kept in "kh-tiles" (cache first) so a downloaded region and the route corridor work with no service; the cache keeps up to ~6000 tiles
+  // v219 (map offline, the user Nov 4): every map tile/font/sprite from the map's tile server is kept in "kh-tiles" (cache first) so a downloaded region and the route corridor work with no service; the cache keeps up to ~6000 tiles
   if (e.request.method === 'GET' && u.hostname === 'tiles.openfreemap.org') {
     e.respondWith(caches.open('kh-tiles').then((ca) => ca.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (r.ok || r.type === 'opaque') { ca.put(e.request, r.clone()); if (Math.random() < 0.01) ca.keys().then((ks) => { if (ks.length > 6000) ks.slice(0, ks.length - 6000).forEach((k) => ca.delete(k)); }); } return r; }))));
     return;
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   const keyed = (r) => { const c = r.clone(); return c; };
   // v176 (audit): only the app's own pages are cached as navigations (home and /map/); any other page under '/' goes straight to the network, uncached
   if (e.request.mode === 'navigate' && !(u.pathname === '/' || u.pathname === '/index.html' || u.pathname === '/map' || u.pathname.startsWith('/map/'))) return;
-  if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/tx/') || e.request.mode === 'navigate' || u.pathname === '/config.js' || u.pathname === '/manifest.webmanifest' || u.pathname === '/data/roundup.json' || u.pathname === '/data/km_text.json' || u.pathname === '/data/roundup_audio.json' || u.pathname.startsWith('/data/')) { // v144: per-person videos network-first · v166 (Eli 12:58 PM "I don't see that"): EVERY /data/ file (video index, search files, news) network-first, one cached copy per file
+  if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/tx/') || e.request.mode === 'navigate' || u.pathname === '/config.js' || u.pathname === '/manifest.webmanifest' || u.pathname === '/data/roundup.json' || u.pathname === '/data/km_text.json' || u.pathname === '/data/roundup_audio.json' || u.pathname.startsWith('/data/')) { // v144: per-person videos network-first · v166 (the user 12:58 PM "I don't see that"): EVERY /data/ file (video index, search files, news) network-first, one cached copy per file
     // network first (always the newest), last good copy when offline
     const navKey = (p) => p.startsWith('/map') ? '/map/' : (p === '/' || p === '/index.html') ? '/' : p; // v168: each page keeps its own cached copy (opening /map/ no longer overwrites home)
     const key = e.request.mode === 'navigate' ? navKey(u.pathname) : u.pathname.startsWith('/data/') ? u.origin + u.pathname : u.origin + u.pathname + u.search.replace(/[?&]t=\d+/, '');

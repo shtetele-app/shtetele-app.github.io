@@ -95,7 +95,7 @@
   try { var _yl = Q[Q.length - 1]; if (_yl && _yl.yc) setTimeout(function () { loadYTC(_yl.yc).catch(function () {}); }, 1200); } catch (e) {} /*v256y: a saved Shabbos/Yom Tov queue knows its next album after a reload*/
   var errRun = 0, userPaused = false, bgTries = 0, bgStopped = false, loaded = false, playing = false, aud = null, yt = null, ytReady = null, ytPending = null, tick = null, note = '';
   function cur() { return Q[qi] || null; }
-  /*v335ao*/ var aoOn = ls('smx_ao', 1) !== 0; // 🎧 sound only (Eli Nov 10 8:35 PM "only sound, not video, everything"): default on, remembered
+  /*v335ao*/ var aoOn = ls('smx_ao', 1) !== 0; // 🎧 sound only (the user Nov 10 8:35 PM "only sound, not video, everything"): default on, remembered
   function aoSet(v) { /*v335ao*/ aoOn = !!v; lss('smx_ao', aoOn ? 1 : 0); if (npOn) renderNP(); lastMiniKey = ''; paint(); flash(aoOn ? L('🎧 נאר הערן — קיין ווידעא', '🎧 Sound only — no video') : L('📺 מיט ווידעא', '📺 With video')); }
   function aoBar() { /*v335ao*/ return '<div class="smx-ao" role="group"><button data-act="ao1" aria-pressed="' + aoOn + '">🎧 ' + L('נאר הערן', 'Sound only') + '</button><button data-act="ao0" aria-pressed="' + !aoOn + '">📺 ' + L('ווידעא', 'Video') + '</button></div>'; }
   /*v336sp*/ var spM = null, spP = null; // YouTube id -> Spotify track id (data/music_spotify.json, matched by title + singer on Spotify's own pages)
@@ -232,7 +232,7 @@
     else { var a = getAud(); userPaused = !!playing; if (playing) a.pause(); else { try { ctx.stopMain(); } catch (e) {} if (c.kind === 'live') { a.src = c.a; } a.play().catch(function () {}); } }
   }
   function onEnded() { if (rep === 'one') { seek(0); var c = cur(); if (spNow && c.kind === 'yt') { try { spC.resume(); } catch (x) {} return; } /*v337spe*/ if (c.kind === 'yt') yt && yt.playVideo(); else getAud().play().catch(function () {}); return; } next(true); }
-  function moreQ() { // v252 (Eli: "always go to the next … not only five times"): the list is done — carry on with more music instead of stopping
+  function moreQ() { // v252 (the user: "always go to the next … not only five times"): the list is done — carry on with more music instead of stopping
     var c = cur(); if (!c || c.kind === 'live') return false;
     if (c.yc) return ytMore(); /*v256y: a Shabbos / Yom Tov collection goes on with its own next album*/
     var have = {}; Q.forEach(function (t) { if (t) have[t.v || t.a] = 1; }); var pool = [];
@@ -429,7 +429,7 @@
       return h;
     });
   }
-  /* ---------------- v282ch: 🏛️ music by chassidus (Eli Nov 9 1:06 PM) — data/music_chas.json (dev_chassidus/music_chas_make.py) + newest albums matched by the chassidus name in the title ---------------- */
+  /* ---------------- v282ch: 🏛️ music by chassidus (the user Nov 9 1:06 PM) — data/music_chas.json (dev_chassidus/music_chas_make.py) + newest albums matched by the chassidus name in the title ---------------- */
   var chs = null, chsAt = 0; /*v282ch*/
   function loadChs() { if (chs && Date.now() - chsAt < 600000) return Promise.resolve(chs); return getJSON('/data/music_chas.json', true).then(function (d) { chs = d || { shelves: [] }; chsAt = Date.now(); return chs; }).catch(function () { return chs || { shelves: [] }; }); } /*v282ch*/
   function chsRx(x) { if (!x.kw) return null; if (x._rx !== undefined) return x._rx; try { x._rx = new RegExp('(?<![A-Za-z\\u05d0-\\u05ea])(?:' + x.kw.replace(/\\w/g, '[\\w\\u05d0-\\u05ea]') + ')(?![a-z\\u05d0-\\u05ea])', 'i'); } catch (e) { x._rx = null; } return x._rx; } /*v282ch*/
@@ -521,7 +521,7 @@
       if (lists.hvi.length) h += sec('🎬 ' + L('נייע ווידעאס', 'New music videos'), '', hrow(lists.hvi.slice(0, 12 /*v283f*/).map(function (t, i) { return itemTile(t, 'hvi', i, '🎬'); }).join(''))); /*v252n*/
       h += sec('🎶 ' + L('קאלעקשנס', 'Collections'), '#/m/coll', hrow((meta.collections || []).map(collTile).join('')));
       h += sec('🎤 ' + L('זינגער', 'Singers'), '#/m/singers', hrow(singers().map(singerTile).join('')));
-      // v87 (Eli 6:21 "put by Yiddish and by English both"): English-language Jewish singers in the same box (male singers only, no women on the album)
+      // v87 (the user 6:21 "put by Yiddish and by English both"): English-language Jewish singers in the same box (male singers only, no women on the album)
       var enS = singers().filter(function (x) { return x.lg === 'en' || x.k === 'mus_shwekey_t'; });
       if (enS.length) {
         var enA = albs.filter(function (x) { return x.k === 'mus_shwekey_t' /*a2*/ || enS.some(function (s) { return s.k === x.k; }); });
@@ -722,8 +722,8 @@
     }
   }
   var hidePos = 'display:none;';
-  // v100 (Eli 7:25/7:31): a visible video he can make full screen; Android Chrome turns a playing full-screen video into its own small floating window when he presses Home
-  function ytFull() { // v108 (Eli 8:05 "not clicking to go to the full page"): our ⛶ = full page right away (iframe fullscreen); YouTube's own ⛶ inside the video is tappable too (for the small window on Home)
+  // v100 (the user 7:25/7:31): a visible video he can make full screen; Android Chrome turns a playing full-screen video into its own small floating window when he presses Home
+  function ytFull() { // v108 (the user 8:05 "not clicking to go to the full page"): our ⛶ = full page right away (iframe fullscreen); YouTube's own ⛶ inside the video is tappable too (for the small window on Home)
     var h = $('#smx-yt'); var fr = h && h.querySelector('iframe'); if (!h || !fr) return;
     try { var al = fr.getAttribute('allow') || ''; if (!/fullscreen/.test(al)) fr.setAttribute('allow', (al ? al + '; ' : '') + 'fullscreen; picture-in-picture; autoplay'); fr.setAttribute('allowfullscreen', ''); } catch (e) {}
     h.classList.add('fs'); h.style.cssText = 'left:0;top:0;width:100vw;height:100vh;';

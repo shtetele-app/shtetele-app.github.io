@@ -1,4 +1,4 @@
-/* v207 more.js — Eli Nov 3 10:28–11:31 PM: 📷 NYC traffic cameras, 🚩 traffic reports from everyone using the app, ⚙️ settings (voice, units, auto-zoom, car, map, travel mode, text size). No Google/Waze data. */
+/* v207 more.js — the user Nov 3 10:28–11:31 PM: 📷 NYC traffic cameras, 🚩 traffic reports from everyone using the app, ⚙️ settings (voice, units, auto-zoom, car, map, travel mode, text size). No Google/Waze data. */
 (function () {
   var J = window.JM; if (!J) return;
   var $ = function (id) { return document.getElementById(id); };
@@ -49,12 +49,12 @@
   setInterval(function () { var d = window.TRV && TRV._dr && TRV._dr(); if (!d || !d.last || !RE.on) return; var p = d.last;
     repLoad({ s: p.lat - 0.03, n: p.lat + 0.03, w: p.lon - 0.04, e: p.lon + 0.04 }).then(function (L) { if (J.eng && J.eng.setMarks) J.eng.setMarks('rep', L.map(function (x) { return { lat: x.lat, lon: x.lon, i: (RK[x.k] || ['🚩'])[0], cls: 'repm', r: x }; }), repOpen);
       L.forEach(function (x) { if (RE.said[x.id] || !RK[x.k]) return; var dk = km(p.lat, p.lon, x.lat, x.lon); if (dk > 0.4) return; if (d.hd != null) { var r = Math.PI / 180, y = Math.sin((x.lon - p.lon) * r) * Math.cos(x.lat * r), xx = Math.cos(p.lat * r) * Math.sin(x.lat * r) - Math.sin(p.lat * r) * Math.cos(x.lat * r) * Math.cos((x.lon - p.lon) * r), bb = (Math.atan2(y, xx) / r + 360) % 360; if (Math.abs(((bb - d.hd) + 540) % 360 - 180) > 55) return; }
-        RE.said[x.id] = 1; /* v220 (Eli Nov 5: speak only turns, ETA, limit changes, cameras) — drivers' reports stay as icons, not spoken */ if (0) TRV.say({ jam: 'Traffic reported ahead', acc: 'Accident reported ahead', pol: 'Police reported ahead', cls: 'Road closed ahead, reported by a driver', con: 'Construction reported ahead', haz: 'Hazard reported ahead' }[x.k]); }); }); }, 20000);
+        RE.said[x.id] = 1; /* v220 (the user Nov 5: speak only turns, ETA, limit changes, cameras) — drivers' reports stay as icons, not spoken */ if (0) TRV.say({ jam: 'Traffic reported ahead', acc: 'Accident reported ahead', pol: 'Police reported ahead', cls: 'Road closed ahead, reported by a driver', con: 'Construction reported ahead', haz: 'Hazard reported ahead' }[x.k]); }); }); }, 20000);
   (function addDriveBtn() { var obs = new MutationObserver(function () { var t = document.querySelector('#drive .dtools'); if (t && !$('drep')) { var b = document.createElement('button'); b.type = 'button'; b.id = 'drep'; b.className = 'dbtn'; b.setAttribute('aria-label', 'ריפארטן'); b.textContent = '🚩'; t.insertBefore(b, t.firstChild); } }); obs.observe(document.body, { childList: true, subtree: true }); })();
   (function hook() { if (!J.eng) { setTimeout(hook, 400); return; } var t = 0; J.eng.onMove(function () { clearTimeout(t); t = setTimeout(function () { camDraw(); if (!(window.TRV && TRV.driving())) repDraw(); }, 700); }); setTimeout(function () { camDraw(); repDraw(); }, 1800); })();
 
 
-  /* ---------- 🚦 v208 (Eli Nov 3 11:47 PM "use GPS to find traffic"): while someone drives with 🚗 פארן, the phone sends short pieces of its path + speed (a random device code, no name, no number; not the first/last ~300 m of a trip). Everyone sees roads where our drivers went slow. ---------- */
+  /* ---------- 🚦 v208 (the user Nov 3 11:47 PM "use GPS to find traffic"): while someone drives with 🚗 פארן, the phone sends short pieces of its path + speed (a random device code, no name, no number; not the first/last ~300 m of a trip). Everyone sees roads where our drivers went slow. ---------- */
   var GT = { on: localStorage.getItem('jm_gtv') !== '0', pts: [], start: null, at: 0, bb: '', segs: [], sent: 0 };
   function gpsSend() { return localStorage.getItem('jm_gps') !== '0'; }
   setInterval(function () { var d = window.TRV && TRV._dr && TRV._dr(); if (!d || !d.last || !TRV.driving()) { GT.pts = []; GT.start = null; return; }
@@ -88,7 +88,7 @@
   /* ---------- ⚙️ settings ---------- */
   function seg(key, cur, opts, cls) { return '<div class="sseg' + (cls ? ' ' + cls : '') + '" data-key="' + key + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (String(cur) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
   function lg(k, d) { var v = localStorage.getItem(k); return v == null ? d : v; }
-  /* v213 (Eli Nov 4 7:13 AM): settings with a lot more options — sound (3 ways), route (fastest / shortest / avoid traffic, tolls, highways, ferries),
+  /* v213 (the user Nov 4 7:13 AM): settings with a lot more options — sound (3 ways), route (fastest / shortest / avoid traffic, tolls, highways, ferries),
      vehicle (car, motorcycle, bus, truck, commercial, bike, walking; height/weight/length for the big ones), how my car looks, screen and map. Opened from ⚙️ on the
      map start page and right on the driving screen. Everything stays on his phone. */
   function us() { var u = lg('jm_units', 'auto'); return u === 'km' ? false : true; }

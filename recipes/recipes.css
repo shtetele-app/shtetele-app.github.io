@@ -93,16 +93,16 @@ html.light .ck-a,html.light .ck-recs button,body.light .ck-a{background:rgba(0,0
 /* v241b AI cook */
 .ck-think p{opacity:.75;animation:ckp 1.2s ease-in-out infinite}@keyframes ckp{50%{opacity:.35}}
 .ck-ai{border-inline-start:3px solid #c9a227}
-/* v-servings: typable number (Eli Nov 8 2026) */
+/* v-servings: typable number (the user Nov 8 2026) */
 .rc-pplrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 4px;font-size:15px;font-weight:700}.rc-pplrow label{flex:1 1 auto;min-width:0}
 .rc-ppl input#rcppl{width:62px;height:40px;box-sizing:border-box;border-radius:10px;border:2px solid #e2b860;background:rgba(226,184,96,.12);color:inherit;font-size:20px;font-weight:800;text-align:center;padding:0 4px;-moz-appearance:textfield}
 .rc-ppl input#rcppl:focus{outline:none;background:#fff;color:#1a1033;border-color:#c99a3a}
 .rc-pplhint{margin:0 0 8px;font-size:12.5px;opacity:.75}
-/* v-servings2: only the typed box (Eli Nov 8 2026 9:49 PM) */
+/* v-servings2: only the typed box (the user Nov 8 2026 9:49 PM) */
 .rc-pplrow{flex-wrap:nowrap;font-size:16px;margin:2px 0 6px}.rc-pplrow label{line-height:1.3}
 .rc-ppl.rc-pplone{flex:0 0 auto}
 .rc-ppl.rc-pplone input#rcppl{width:88px;height:54px;font-size:28px;border-width:3px;border-radius:12px;background:rgba(226,184,96,.16)}
 .rc-pplhint{font-size:13.5px;opacity:.8}
-/* v-servings3: unlimited, box holds 7 digits (Eli Nov 8 2026 9:58 PM) */
+/* v-servings3: unlimited, box holds 7 digits (the user Nov 8 2026 9:58 PM) */
 .rc-ppl.rc-pplone input#rcppl{width:calc(7ch + 22px);max-width:46vw;font-size:26px;font-variant-numeric:tabular-nums;direction:ltr}
 .rc-one .rc-ing li b{overflow-wrap:anywhere}

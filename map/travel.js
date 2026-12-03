@@ -128,7 +128,7 @@
     }).catch(function () { var b = $('wbody'); if (b) b.textContent = 'נישט געקענט לאדן דאס וועטער. פרובירט נאכאמאל.'; });
   }
 
-  /* ---------- live traffic (real open data only; v221 Eli Nov 6 1:06 AM: worldwide where a free feed exists) ----------
+  /* ---------- live traffic (real open data only; v221 the user Nov 6 1:06 AM: worldwide where a free feed exists) ----------
      ניו יארק: NYC DOT real-time speeds (lines) · פינלאנד: Fintraffic Digitraffic sensors, live (dots, CC BY 4.0) + its traffic messages
      דייטשלאנד: Autobahn GmbH — accidents/jams/closures/roadworks on the autobahns (box-built every 15 min). Anywhere else: said plainly, nothing drawn. */
   var trOn = false, trTimer = 0, trInfo = '', trArea = '';
@@ -177,7 +177,7 @@
           if (pts.length > 1) feats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts }, properties: { c: trColor(+r.speed), s: Math.round(+r.speed) } }); });
         return feats; }).catch(function () { nyNote.sp = 0; return []; });
   }
-  /* v223 (Eli Nov 6 8:04 AM "I need also from New York"): read LIVE by the phone from 511NY's public map feed (NYSDOT, data from TRANSCOM; no key, open CORS):
+  /* v223 (the user Nov 6 8:04 AM "I need also from New York"): read LIVE by the phone from 511NY's public map feed (NYSDOT, data from TRANSCOM; no key, open CORS):
      accidents/incidents and full road closures in force now, and the bridge & tunnel crossing times. Nothing older than 20 min is shown as live. */
   var C511 = 'https://api-511x-nysdot.carsprogram.org/events/map-features?eventClassifications=', ny511c = { at: 0, f: [] };
   function in511(c) { var b = AREAS.ny.box; return c && c[0] > b[0] && c[0] < b[2] && c[1] > b[1] && c[1] < b[3]; }
@@ -201,7 +201,7 @@
       nyNote.x = feats.length ? 1 : 0; return feats; }).catch(function () { nyNote.x = 0; return []; });
   }
   function nyMiss() { var m = []; if (nyNote.x === 0) m.push('די בריקן־ און טונעלן־צייטן'); if (nyNote.sp === 0) m.push('די NYC גאסן־ספיד'); if (nyNote.ev === 0) m.push('די עקסידענטן און פארמאכטע וועגן'); return m.length ? '<div class="src">⚪ יעצט נישט פריש, דערפאר ווייזט מען עס נישט: ' + m.join(', ') + '.</div>' : ''; }
-  /* v224 (Eli's list Nov 6: data.gov.hk): Hong Kong Transport Department detectors, LIVE from the phone (30-second readings, CORS *).
+  /* v224 (the user's list Nov 6: data.gov.hk): Hong Kong Transport Department detectors, LIVE from the phone (30-second readings, CORS *).
      Only readings from the last 20 min are drawn; colour by the measured speed in km/h. Detector locations come from the box (hk_loc.json). */
   var hkLoc = null;
   function hkSpeeds() {
@@ -262,7 +262,7 @@
       window.open('https://www.google.com/travel/flights?q=' + encodeURIComponent(q), '_blank', 'noopener');
     });
   }
-  /* v215 (Eli Nov 4 12:46 PM: hotels must NOT send him out to other sites): the list and each hotel's page are inside the app, in Yiddish; 'book it for me' asks Tab (boxes.js) */
+  /* v215 (the user Nov 4 12:46 PM: hotels must NOT send him out to other sites): the list and each hotel's page are inside the app, in Yiddish; 'book it for me' asks Tab (boxes.js) */
   function openHotels(lat, lon, where) { if (window.TLIST) return TLIST.hotels(lat, lon, where || ''); /* v233 list page */ if (window.BOXES) { BOXES.hotels(lat, lon, where || ''); if (!where && J.revName) J.revName(lat, lon).then(function (r) { var w = r.city || r.n || ''; var h2 = document.querySelector('#sbody h2'); if (w && h2 && !h2.dataset.w) { h2.dataset.w = 1; } window.BOXES._where = w; }).catch(function () {}); } }
 
   /* where am I: phone location if allowed, else the map centre (zoomed in), else Williamsburg */
@@ -272,7 +272,7 @@
     if (J.getPos) J.getPos().then(function (p) { cb(p.lat, p.lon, ''); }, fb); else fb();
   }
   /* ---------- hub ---------- */
-  /* v237t (Eli Nov 8 12:22 AM: "update this look more like Expedia"): a travel-app look — header "וואו פארט איר?", one search card with tabs
+  /* v237t (the user Nov 8 12:22 AM: "update this look more like Expedia"): a travel-app look — header "וואו פארט איר?", one search card with tabs
      (✈️ פליגער · 🏨 האטעלן · 🚗 פארן) that opens the SAME screens as before (tlist.js flights/hotels list, NAV.dir, startDrive), recent searches,
      colorful category cards (same data-hub keys), the "ask Tab" plan card (same data-itin), and the near-here row. Old v234 hub is in dev_travel237/orig. */
   var XNM = {"NYC":["ניו יארק","New York"],"EWR":["ניו דזשערזי","Newark"],"TLV":["ארץ ישראל","Tel Aviv Yafo"],"LON":["לאנדאן","London"],"BRU":["בריסל","Brussels"],"MAN":["מאנטשעסטער","Manchester"],"YMQ":["מאנטרעאל","Montreal"],"YTO":["טאראנטא","Toronto"],"CHI":["שיקאגא","Chicago"],"MIA":["מיאמי","Miami"],"LAX":["לאס אנדזשעלעס","Los Angeles"],"BWI":["באלטימאר","Baltimore"],"WAS":["וואשינגטאן","Washington"],"PAR":["פאריז","Paris"],"ZRH":["ציריך","Zurich"],"VIE":["וויען","Vienna"],"BUD":["בודאפעשט","Budapest"],"PRG":["פראג","Prague"],"KRK":["קראקא","Krakow"],"WAW":["ווארשע","Warsaw"],"IEV":["קיעוו","Kyiv"],"MOW":["מאסקווע","Moscow"],"AMS":["אמסטערדאם","Amsterdam"],"FRA":["פראנקפורט","Frankfurt"],"MUC":["מינכען","Munich"],"BER":["בערלין","Berlin"],"ROM":["ראם","Rome"],"MIL":["מילאן","Milan"],"ORL":["אורלאנדא","Orlando"],"LAS":["לאס וועגאס","Las Vegas"],"BOS":["באסטאן","Boston"],"PHL":["פילאדעלפיע","Philadelphia"],"CLE":["קליוולאנד","Cleveland"],"DTT":["דעטראיט","Detroit"],"BUE":["ארגענטינע","Buenos Aires"],"MEX":["מעקסיקא","Mexico City"],"PTY":["פאנאמא","Panama City"],"SKG":["סאלאניקי","Thessaloniki"],"IST":["איסטאנבול","Istanbul"],"ATH":["אטונא","Athens"],"CAS":["קאזאבלאנקא","Casablanca"],"JNB":["דזשאהאנעסבורג","Johannesburg"]};
@@ -369,8 +369,8 @@
   });
 
   /* ---------- driving mode ---------- */
-  /* spoken directions: English only, male voice only (Eli's rule); silent when the phone has no male English voice */
-  /* v213 (Eli Nov 4 7:13 AM "the sound should have three options"): 'all' = every turn with a countdown like Google (2 miles, 1 mile, half a mile, 200 feet, now),
+  /* spoken directions: English only, male voice only (the user's rule); silent when the phone has no male English voice */
+  /* v213 (the user Nov 4 7:13 AM "the sound should have three options"): 'all' = every turn with a countdown like Google (2 miles, 1 mile, half a mile, 200 feet, now),
      'alerts' = short: one line right before each turn + warnings, 'mute' = quiet. English, male voice only (as before). */
   function voxMode() { var m = localStorage.getItem('jm_voxm'); if (m === 'all' || m === 'alerts' || m === 'mute') return m; return localStorage.getItem('jm_vox') === '0' ? 'mute' : 'all'; }
   var VOX = { mode: voxMode(), on: true, v: null, said: {} }; VOX.on = VOX.mode !== 'mute';
@@ -383,12 +383,12 @@
     var m = vs.filter(function (v) { return MALE.test(v.name + ' ' + v.voiceURI) && !FEM.test(v.name + ' ' + v.voiceURI); });
     m.sort(function (a, b) { return (/en-US/i.test(b.lang) ? 1 : 0) - (/en-US/i.test(a.lang) ? 1 : 0); });
     if (m[0]) return m[0];
-    /* v214 (Eli 9:40 AM: the voice must speak even when the app is in Yiddish): Android names its voices without a gender, so when no voice is marked male we take the phone's English voice (never a voice marked female) */
+    /* v214 (the user 9:40 AM: the voice must speak even when the app is in Yiddish): Android names its voices without a gender, so when no voice is marked male we take the phone's English voice (never a voice marked female) */
     var o = vs.filter(function (v) { return !FEM.test(v.name + ' ' + v.voiceURI); }); o.sort(function (a, b) { return ((/en-US/i.test(b.lang) ? 2 : 0) + (b.localService ? 1 : 0)) - ((/en-US/i.test(a.lang) ? 2 : 0) + (a.localService ? 1 : 0)); });
     return o[0] || null;
   }
   if (window.speechSynthesis) { VOX.v = pickVoice(); speechSynthesis.onvoiceschanged = function () { VOX.v = pickVoice(); }; }
-  /* v227 (Eli Nov 6 2:34 PM, "still English"): on the YIDDISH map the voice is Yoel's recorded clips (yoel.js) — never the phone's English voice.
+  /* v227 (the user Nov 6 2:34 PM, "still English"): on the YIDDISH map the voice is Yoel's recorded clips (yoel.js) — never the phone's English voice.
      say(text, key, clips): clips = Yoel clip ids for this moment; none -> quiet (the screen still shows the text). The English map (MAPEN) keeps the English voice. */
   function yi() { return !window.MAPEN; }
   function say(t, key, clips) {
@@ -396,7 +396,7 @@
     if (yi()) { if (!window.YV || !clips || !clips.length || localStorage.getItem('jm_yoel') === '0') { if (key) VOX.said[key] = 1; return; } if (key) VOX.said[key] = 1; YV.play(clips); return; }
     if (!window.speechSynthesis || !t) return; if (key) VOX.said[key] = 1;
     if (!VOX.v) VOX.v = pickVoice();
-    try { var u = new SpeechSynthesisUtterance(t); if (VOX.v) { u.voice = VOX.v; u.lang = VOX.v.lang; } else u.lang = 'en-US'; u.rate = 0.95; /* v227 (Eli 3:29 PM): a bit slower, less robotic */ u.volume = Math.max(0.1, Math.min(1, +(localStorage.getItem('jm_vol') || 1)));
+    try { var u = new SpeechSynthesisUtterance(t); if (VOX.v) { u.voice = VOX.v; u.lang = VOX.v.lang; } else u.lang = 'en-US'; u.rate = 0.95; /* v227 (the user 3:29 PM): a bit slower, less robotic */ u.volume = Math.max(0.1, Math.min(1, +(localStorage.getItem('jm_vol') || 1)));
       if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(function () { speechSynthesis.speak(u); }, 120); } else speechSynthesis.speak(u); } catch (e) {}
   }
   function voxBusy() { return (window.YV && YV.busy()) || !!(window.speechSynthesis && speechSynthesis.speaking); }
@@ -423,16 +423,16 @@
   function ftEn(k) { var m = k * 0.621371; return m < 0.2 ? Math.round(m * 5280 / 50) * 50 + ' feet' : (m < 10 ? m.toFixed(1) : Math.round(m)) + ' miles'; }
 
   var DR = null;
-  /* v220 (Eli Nov 5: "not showing really everything"): while driving, the map's shops/places, house numbers, transit and far place names are hidden; street names, lights and cameras stay */
+  /* v220 (the user Nov 5: "not showing really everything"): while driving, the map's shops/places, house numbers, transit and far place names are hidden; street names, lights and cameras stay */
   var DCL = /^(poi_|airport|label_(other|village|state|country)|waterway_line_label|water_name)/, dclSaved = null;
   function declutter(on) { var m = J.map; if (!m || !m.getStyle) return; try {
     if (on) { if (dclSaved) return; dclSaved = {}; (m.getStyle().layers || []).forEach(function (l) { if (DCL.test(l.id) || /housenumber/.test(l.id)) { dclSaved[l.id] = m.getLayoutProperty(l.id, 'visibility') || 'visible'; m.setLayoutProperty(l.id, 'visibility', 'none'); } }); }
     else if (dclSaved) { Object.keys(dclSaved).forEach(function (id) { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', dclSaved[id]); }); dclSaved = null; } } catch (e) {} }
-  /* v205 (Eli 8:44/8:53/8:54 PM): our own navigation screen. Arrow (in the colour he picks), camera low on the screen, side card with the next turn,
+  /* v205 (the user 8:44/8:53/8:54 PM): our own navigation screen. Arrow (in the colour he picks), camera low on the screen, side card with the next turn,
      time / miles / arrival on the right, speed-limit sign always shown (red only when over), his speed small beside it, X to end the route, minimize. */
   var CARC = [['#1c64b8', 'בלוי'], ['#111111', 'שווארץ'], ['#f4f4f4', 'ווייס'], ['#9aa3ad', 'זילבער'], ['#5c636b', 'גרוי'], ['#d0021b', 'רויט'], ['#2b8a3e', 'גרין'], ['#d4a017', 'גאלד']];
   function carCol() { var c = localStorage.getItem('jm_carc'); return CARC.some(function (x) { return x[0] === c; }) ? c : CARC[0][0]; }
-  /* v207 (Eli 10:3x PM): choose your car — our own simple top-down drawings, in your colour; the arrow stays the default */
+  /* v207 (the user 10:3x PM): choose your car — our own simple top-down drawings, in your colour; the arrow stays the default */
   var CARS = [['arrow', 'פייל'], ['sedan', 'קאר'], ['suv', 'עס-יו-וי'], ['minivan', 'מיני-ווען'], ['pickup', 'פיקאפ'], ['van', 'ווען'], ['sprinter', 'ספרינטער'], ['truck', 'טראק'], ['moto', 'מאטארסייקל']];
   function carShape() { var s = localStorage.getItem('jm_cars'); return CARS.some(function (x) { return x[0] === s; }) ? s : 'arrow'; }
   function carSvg(c, shape) { var lt = c === '#f4f4f4' || c === '#d4a017' || c === '#9aa3ad', ed = lt ? '#1d1747' : '#ffffff', gl = '#cfe8ff', sh = shape || carShape();
@@ -483,7 +483,7 @@
   /* v213: keep the screen on while driving (⚙️ can turn it off); the phone drops the lock when the app is hidden, so take it again when he comes back */
   function wake() { if (!DR || localStorage.getItem('jm_wake') === '0') return; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (DR) DR.lock = l; else l.release(); }).catch(function () {}); } catch (e) {} }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && DR) wake(); });
-  /* v213 (Eli 7:11 AM "another box on the page for settings"): ⚙️ right on the driving screen opens the settings over the map */
+  /* v213 (the user 7:11 AM "another box on the page for settings"): ⚙️ right on the driving screen opens the settings over the map */
   function dSettings() { var w = $('dset'); if (w) { w.remove(); return; } if (!window.MORE || !MORE.settingsHtml) return;
     w = document.createElement('div'); w.id = 'dset'; w.className = 'dset'; w.innerHTML = '<div class="dseth"><b>⚙️ סעטינגס</b><button type="button" class="dsetx" aria-label="פארמאכן">✕</button></div><div class="dsetb2">' + MORE.settingsHtml(true) + '</div>';
     w.addEventListener('click', function (e) { if (e.target.closest('.dsetx')) w.remove(); });
@@ -521,7 +521,7 @@
     $('drec').addEventListener('click', function () { if (!DR) return; DR.free = false; DR.zo = 0; DR.z = null; this.classList.add('on'); if (DR.last) J.follow(DR.last.lon, DR.last.lat, DR.hd, { drive: true, zoom: zoomFor() }); else J.note('ווארט אויף GPS…'); });
     $('dzi').addEventListener('click', function () { if (!DR) return; DR.free = false; $('drec').classList.add('on'); DR.zo = Math.min(3, (DR.zo || 0) + 0.8); DR.z = null; if (DR.last) J.follow(DR.last.lon, DR.last.lat, DR.hd, { drive: true, zoom: zoomFor() }); });
     $('dzo').addEventListener('click', function () { if (!DR) return; DR.free = false; $('drec').classList.add('on'); DR.zo = Math.max(-4, (DR.zo || 0) - 0.8); DR.z = null; if (DR.last) J.follow(DR.last.lon, DR.last.lat, DR.hd, { drive: true, zoom: zoomFor() }); });
-    /* v213: the 🚦 (Google) button is gone from the driving screen (Eli 7:13 AM: "I don't know what this light is, take it off"); the same Google check is one line in ⚙️ */
+    /* v213: the 🚦 (Google) button is gone from the driving screen (the user 7:13 AM: "I don't know what this light is, take it off"); the same Google check is one line in ⚙️ */
     var srch = function () { stopDrive(false); if (window.NAV) NAV.dir(); }; $('dsrch').addEventListener('click', srch); if (!hasDest) $('dturn').addEventListener('click', srch);
     $('dvox').addEventListener('click', function () { var n = VOX.mode === 'all' ? 'alerts' : VOX.mode === 'alerts' ? 'mute' : 'all'; setVox(n); J.note(n === 'all' ? '🔊 זאגט יעדע דריי מיט א קאונטדאון' : n === 'alerts' ? '🔉 נאר קורץ פאר יעדע דריי און ווארנינגס' : '🔇 שטיל'); if (n === 'all') say('Voice on. I will say every turn.'); else if (n === 'alerts') say('Short alerts only.'); });
     VOX.said = {}; if (window.ALR && localStorage.getItem('jm_alr') !== '0') ALR.start();
@@ -540,8 +540,8 @@
     if (J.eng && J.eng.unfollow) J.eng.unfollow();
     if (endRoute) { if (J.setDest) J.setDest(null); if (J.eng && J.eng.setRoute) J.eng.setRoute(null); var rb = $('rbar'); if (rb && !rb.dataset.trip) rb.hidden = true; }
   }
-  /* v205 (Eli 9:22 PM): auto-zoom — out on a fast road far from the next turn, in when slow, near a turn or arriving; + / − shift it */
-  function zoomFor() { var mph = DR.sp != null && isFinite(DR.sp) ? DR.sp * 2.23694 : 0, z = mph < 12 ? 18.3 : mph < 28 ? 17.9 : mph < 42 ? 17.2 : mph < 58 ? 16.5 : 15.9; /* v220 (Eli Nov 5: "much more zoomed in"): about one step closer than v215, and the map tilts like a car navigator */
+  /* v205 (the user 9:22 PM): auto-zoom — out on a fast road far from the next turn, in when slow, near a turn or arriving; + / − shift it */
+  function zoomFor() { var mph = DR.sp != null && isFinite(DR.sp) ? DR.sp * 2.23694 : 0, z = mph < 12 ? 18.3 : mph < 28 ? 17.9 : mph < 42 ? 17.2 : mph < 58 ? 16.5 : 15.9; /* v220 (the user Nov 5: "much more zoomed in"): about one step closer than v215, and the map tilts like a car navigator */
     if (DR.nk != null) { if (DR.nk < 0.25) z = Math.max(z, 18); else if (DR.nk < 0.6) z = Math.max(z, 17.4); }
     if (DR.ak != null && DR.ak < 0.4) z = Math.max(z, 18.2);
     z += DR.zo || 0; z = Math.max(12, Math.min(19, z)); DR.z = DR.z == null ? z : DR.z + (z - DR.z) * 0.35; return Math.round(DR.z * 100) / 100; }
@@ -565,7 +565,7 @@
     var se = $('dspd'); if (se) se.textContent = v == null ? '–' : Math.round(v < 1 ? 0 : v);
     var un = $('dunit'); if (un) un.textContent = DR.us ? 'מ"ש' : 'ק"מ/ש';
     var hd = c.heading; if ((hd == null || !isFinite(hd)) && DR.last && km(DR.last.lat, DR.last.lon, p.lat, p.lon) > 0.008) { var r0 = Math.PI / 180, y0 = Math.sin((p.lon - DR.last.lon) * r0) * Math.cos(p.lat * r0), x0 = Math.cos(DR.last.lat * r0) * Math.sin(p.lat * r0) - Math.sin(DR.last.lat * r0) * Math.cos(p.lat * r0) * Math.cos((p.lon - DR.last.lon) * r0); hd = (Math.atan2(y0, x0) / r0 + 360) % 360; }
-    /* v215 (Eli: "the car should stay stable, no jumping"): on the route, the car sits ON the road line (GPS drifts a few metres side to side), the heading follows the road and turns smoothly */
+    /* v215 (the user: "the car should stay stable, no jumping"): on the route, the car sits ON the road line (GPS drifts a few metres side to side), the heading follows the road and turns smoothly */
     var sn = DR.route && !DR.arr ? snapR(p) : null, pv = p;
     if (sn && sn.d < 0.03) { pv = { lat: sn.pt[1], lon: sn.pt[0], t: p.t }; if (v == null || v > 2) hd = sn.b; }
     if (hd != null && isFinite(hd) && (v == null || v > 3 || (sn && sn.d < 0.03 && v > 1))) DR.hd = DR.hd == null || !isFinite(DR.hd) ? hd : (DR.hd + (((hd - DR.hd) + 540) % 360 - 180) * (Math.abs(((hd - DR.hd) + 540) % 360 - 180) > 100 ? 0.25 : 0.55) + 360) % 360;
@@ -573,7 +573,7 @@
     DR.last = p;
     DR.sp = sp; if (!DR.free) J.follow(pv.lon, pv.lat, DR.hd, { drive: true, zoom: localStorage.getItem('jm_az') === '0' ? (16.8 + (DR.zo || 0)) : zoomFor() });
     if (J.eng && J.eng.setCar) J.eng.setCar(pv.lon, pv.lat, DR.hd, carSvg(carCol()));
-    if (window.ALR) { ALR.onPos(p, DR.hd, v); var we = $('dwarn'); if (we) we.hidden = true; } /* v220 (Eli Nov 5): no 🚧 closure card while driving — closures are only avoided by the route */
+    if (window.ALR) { ALR.onPos(p, DR.hd, v); var we = $('dwarn'); if (we) we.hidden = true; } /* v220 (the user Nov 5): no 🚧 closure card while driving — closures are only avoided by the route */
     // speed limit: OSM maxspeed of the road you're on, refreshed every ~12 s or 150 m. No limit in OSM -> blank sign (never guessed)
     if (Date.now() - DR.lim.at > 12000 || km(DR.lim.lat, DR.lim.lon, p.lat, p.lon) > 0.15) {
       DR.lim = { at: Date.now(), lat: p.lat, lon: p.lon };
@@ -584,7 +584,7 @@
         .then(function (j) {
         if (!DR || !j) return; var w = (j.elements || [])[0], lim = w ? parseMax(w.tags.maxspeed, DR.us) : null;
         var box = $('dlim'); if (!box) return; box.classList.toggle('none', !lim); $('dlimv').textContent = lim || '–'; box.classList.toggle('eu', !DR.us);
-        /* v220 (Eli Nov 5: "it's talking the whole time, like the speed limit"): say the limit only when it CHANGES — the new number must show twice in a row (no flapping at cross streets), never the first limit of the trip, never because a lookup came back empty */
+        /* v220 (the user Nov 5: "it's talking the whole time, like the speed limit"): say the limit only when it CHANGES — the new number must show twice in a row (no flapping at cross streets), never the first limit of the trip, never because a lookup came back empty */
         if (lim) { if (lim === DR.limCand) DR.limN = (DR.limN || 0) + 1; else { DR.limCand = lim; DR.limN = 1; }
           if (DR.limN >= 2 && lim !== DR.limKnown) { if (DR.limKnown && localStorage.getItem('jm_slv2') === '1') say('Speed limit ' + lim, 'lim' + lim + '_' + Date.now()); DR.limKnown = lim; } }
         DR.limV = lim || DR.limV;
@@ -593,7 +593,7 @@
     var box2 = $('dlim'); if (box2) box2.classList.toggle('over', !!(DR.limV && v && v > DR.limV + 2));
     // route + next turn
     var dest = J.dest();
-    /* v213: route with the options from ⚙️ (Valhalla, fallback OSRM); checked again every 15 minutes (Eli 7:11 AM), when he leaves the route, or when he changes an option */
+    /* v213: route with the options from ⚙️ (Valhalla, fallback OSRM); checked again every 15 minutes (the user 7:11 AM), when he leaves the route, or when he changes an option */
     var stale = DR.route && !DR.arr && Date.now() - DR.route.at > 15 * 60000;
     if (dest && !DR.arr && (!DR.route || DR.route.dest !== dest.lat + ',' + dest.lon || offRoute(p) || stale)) {
       if (!DR.rting && (DR.force || !DR.rtAt || Date.now() - DR.rtAt > 15000)) { DR.rting = 1; DR.rtAt = Date.now(); DR.force = 0;
@@ -605,7 +605,7 @@
             if (!re && !DR.spoke) { DR.spoke = 1; say(startLine(rt, dest), 'go'); }
             if (re && why === 'off' && yi() && Date.now() - (DR.rrAt || 0) > 60000) { DR.rrAt = Date.now(); say(null, 'rr' + DR.rrAt, ['s16']); } /* v227: Yoel says "rerouting" when he left the route (at most once a minute) */
             trShow(rt);
-            if (why === 'check' && J.note) J.note('⚡ ' + (window.MAPEN ? 'Faster way found, about ' + Math.round((oldLeft - rt.s) / 60) + ' min' : 'א שנעלערער וועג, בערך ' + Math.round((oldLeft - rt.s) / 60) + ' מינוט')); /* v220: Eli wants only turns, ETA, limit changes and cameras spoken */
+            if (why === 'check' && J.note) J.note('⚡ ' + (window.MAPEN ? 'Faster way found, about ' + Math.round((oldLeft - rt.s) / 60) + ' min' : 'א שנעלערער וועג, בערך ' + Math.round((oldLeft - rt.s) / 60) + ' מינוט')); /* v220: the user wants only turns, ETA, limit changes and cameras spoken */
             if (DR.last) navTick(DR.last, DR.sp); })
           .catch(function () { if (window.OFF) OFF.netBad(); if (DR && !DR.route && window.OFF) { var sv = OFF.loadTrip(dest); if (sv) { DR.rting = 0; DR.route = sv; DR.route.at = Date.now(); DR.si = 0; DR.gi = 0; DR.rk = {}; DR.mx = {}; J.eng.setRoute(sv.geom); tollShow({ tolls: sv.tolls }); trShow(sv); chkShow(); if (window.SIG) SIG.route(sv.geom, DR.route, 1); if (DR.last) navTick(DR.last, DR.sp); return; } }
             if (DR) { DR.rting = 0; if (DR.route && why === 'check') { DR.route.at = Date.now() - 13 * 60000; return; } var n = $('ddist'); if (n && !DR.route) { n.textContent = 'דער וועג-סערווער ענטפערט נישט'; $('dstreet').textContent = 'פרובירט ווייטער…'; } } });
@@ -614,15 +614,15 @@
     DR.sp = sp; navTick(p, sp);
     try { if (window.HIST) HIST.onPos(p, dest); if (window.OFF) OFF.tick(p, c.accuracy); if (window.SIG) SIG.tick(p, DR.hd, VOX.mode, say); } catch (e) {}
   }
-  /* v215 (Eli: trip start like a real GPS): "Going to X, about N minutes". English only; a Yiddish name is not read by an English voice, so then the street name. Traffic words only when real reports changed the route. */
+  /* v215 (the user: trip start like a real GPS): "Going to X, about N minutes". English only; a Yiddish name is not read by an English voice, so then the street name. Traffic words only when real reports changed the route. */
   function startLine(rt, dest) { var n = (dest && dest.n) || '', st = rt.steps || [], nm = '';
     if (n && /[A-Za-z]/.test(n) && !/[\u0590-\u05FF]/.test(n)) nm = n.split(',')[0];
     else { for (var i = st.length - 1; i >= 0; i--) { var x = st[i].name || ''; if (x && /[A-Za-z]/.test(x) && !/[\u0590-\u05FF]/.test(x)) { nm = x; break; } } }
     var m = Math.max(1, Math.round((rt.s || 0) / 60)), t = m < 60 ? m + (m === 1 ? ' minute' : ' minutes') : Math.floor(m / 60) + (m < 120 ? ' hour' : ' hours') + (m % 60 ? ' and ' + (m % 60) + ' minutes' : '');
     var at = new Date(Date.now() + (rt.s || 0) * 1000), ah = at.getHours() % 12 || 12, am = at.getMinutes();
-    /* v220: Eli wants the trip length AND the arrival time at the start, nothing else */
+    /* v220: the user wants the trip length AND the arrival time at the start, nothing else */
     return (nm ? 'Going to ' + nm : 'Starting the trip') + '. About ' + t + '. You should arrive around ' + ah + ':' + (am < 10 ? '0' : '') + am + '.'; }
-  /* v215 (Eli: "it should stop and say you have arrived"): stop guiding, a ⭐ where you are, a short sound (⚙️), and the drive closes by itself after 20 seconds */
+  /* v215 (the user: "it should stop and say you have arrived"): stop guiding, a ⭐ where you are, a short sound (⚙️), and the drive closes by itself after 20 seconds */
   function chime() { if (localStorage.getItem('jm_arrsnd') === '0') return; try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return; var ac = new C(), vol = Math.max(0.1, Math.min(1, +(localStorage.getItem('jm_vol') || 1))) * 0.25;
       [[784, 0], [988, 0.16], [1175, 0.32]].forEach(function (n) { var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = n[0]; g.gain.setValueAtTime(0, ac.currentTime + n[1]); g.gain.linearRampToValueAtTime(vol, ac.currentTime + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + n[1] + 0.45); o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + n[1]); o.stop(ac.currentTime + n[1] + 0.5); });
       setTimeout(function () { try { ac.close(); } catch (e) {} }, 1500); } catch (e) {} }

@@ -100,7 +100,7 @@ body.hasaudio .sf-as { bottom: calc(170px + env(safe-area-inset-bottom)); }
 .sf-as-r { width: 92px; accent-color: var(--acc, #1f5fbf); }
 @media (max-width: 340px) { .sf-as-r { width: 70px; } }
 
-/* v158 (Eli 10:36 AM): the ▶ never sits on the bottom buttons — always above the bar, smaller, and only on a sefer page */
+/* v158 (the user 10:36 AM): the ▶ never sits on the bottom buttons — always above the bar, smaller, and only on a sefer page */
 html.smx-floating .sf-as { bottom: calc(150px + env(safe-area-inset-bottom)); }
 body:not(.r-sf) .sf-as { display: none !important; }
 

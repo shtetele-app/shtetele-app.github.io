@@ -1,4 +1,4 @@
-/* v215 boxes.js — Eli Nov 4 12:23 PM: the map opens with 3 boxes — (1) the REAL MAP, (2) TRAVEL, (3) HISTORY (maps across time).
+/* v215 boxes.js — the user Nov 4 12:23 PM: the map opens with 3 boxes — (1) the REAL MAP, (2) TRAVEL, (3) HISTORY (maps across time).
    Also: Chabad houses on the map (N, real OpenStreetMap data only), hotels shown INSIDE the app in Yiddish with a "book it for me" request to Tab
    (no prices, no booking sites), and "ask Tab for a full itinerary". Ask buttons open WhatsApp to Tab with the text filled in, like the app's other ask buttons. */
 (function () {
@@ -59,7 +59,7 @@
   TL.close = function () { TL.on = false; document.body.classList.remove('tlmode'); calm(false); var p = $('tlp'); if (p) p.hidden = true; if (J.eng && J.eng.setMarks) J.eng.setMarks('tl', []); J.close(); if (window.NAV && NAV.start) NAV.start(); };
   window.TL = TL;
 
-  /* ---------- CHABAD HOUSES (Eli 2:58 PM): real OpenStreetMap data only ---------- */
+  /* ---------- CHABAD HOUSES (the user 2:58 PM): real OpenStreetMap data only ---------- */
   var CB = { rows: null, on: localStorage.getItem('jm_chabad') === '1' };
   function cbLoad() { if (CB.rows) return Promise.resolve(CB.rows); return fetch(D + 'chabad.json?v=215').then(function (r) { return r.json(); }).then(function (j) { CB.rows = j.rows; return CB.rows; }); }
   function cbDraw() { var map = J.map; if (!map || !map.getSource) return; if (!map.isStyleLoaded || !map.isStyleLoaded()) { setTimeout(cbDraw, 600); return; }
@@ -147,7 +147,7 @@
     $('itf').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target;
       askTab('שלום טאב! מאכט מיר א פולן טריפ-פלאן.\nוואוהין: ' + f.w.value + '\nפון ' + f.d1.value + (f.d2.value ? ' ביז ' + f.d2.value : '') + '\n' + f.a.value + ' גרויסע, ' + f.c.value + ' קינדער' + (f.n.value ? '\nאיך דארף: ' + f.n.value : '') + '\nכשר, נעבן א שול. פרעגט מיך פאר יעדע בוקינג.'); }); }
 
-  /* ---------- search: "kosher food near me", "shul", "מקוה נאענט", "chabad near me" (Eli: search anything, English + Yiddish) ---------- */
+  /* ---------- search: "kosher food near me", "shul", "מקוה נאענט", "chabad near me" (the user: search anything, English + Yiddish) ---------- */
   var INT = [['f', /^(food|eat|eating|essen|עסן|צו עסן|takeout|take ?out|pizza|פיצא)$/i], ['m', /^(restaurants?|רעסטאראנ\S*|ריסטוראנט\S*)$/i], ['g', /^(grocer(y|ies)|supermarkets?|גראסערי\S*|גראסעריס)$/i], ['b', /^(baker(y|ies)|בעקעריי\S*|בעקערי\S*)$/i],
     ['s', /^(shuls?|synagogues?|minyan\S*|daven\S*|שול|שולן|מנין|מנינים|בית ?מדרש|ביהמ"ד|בתי ?מדרשים)$/i], ['k', /^(mikv\S*|mikveh\S*|מקווה|מקוואות)$/i], ['h', /^(hachnas\S* ?orchim|הכנסת ?אורחים)$/i], ['z', /^(kever|kivrei ?tzadikim|קבר|קברים|קברי ?צדיקים|ציון)$/i],
     ['chabad', /^(chabad( houses?)?|בית ?חב"ד|בתי ?חב"ד|חב"ד|חבד)$/i], ['hotel', /^(hotels?|motels?|האטעל\S*|מאטעל\S*)$/i]];

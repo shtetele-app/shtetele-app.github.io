@@ -1,4 +1,4 @@
-/* ytall.js — v281yt (Eli, Nov 9 12:07 PM: "all seforim what we have on the app should have Yiddish taytsh … and the same when I'm changing it to English").
+/* ytall.js — v281yt (the user, Nov 9 12:07 PM: "all seforim what we have on the app should have Yiddish taytsh … and the same when I'm changing it to English").
    The אידיש טייטש button on every piece of every sefer in the 📖 טעקסט view (Nach, Mishnah, Rambam, Mishnah Berurah, Kitzur, Tanya, Chassidus, Musar, Midrash,
    Chumash/SA/Tur in text mode with Rashi …) — the SAME server (/api/yt/ask + /api/yt) and the SAME box program as the Gemara mefarshim (dev_tzdaf/v4/taytsh_mf_worker.py).
    In English mode: Sefaria's own English where it exists (shown by the reader, or fetched here for Rashi / the Chumash and SA page pieces);
@@ -22,7 +22,7 @@
     if (!m || !pre) { pre = ref; n = '1a'; }
     return { c: /^[A-Z][A-Za-z]{2,24}$/.test(pre) ? pre : 'Y' + hash(pre), n: n };
   }
-  var NO = /Breslov|Moharan|Nachman|Yoel Roth|Kook/i; // Eli: no Breslov / R' Yoel Roth Torah
+  var NO = /Breslov|Moharan|Nachman|Yoel Roth|Kook/i; // the user: no Breslov / R' Yoel Roth Torah
   var CSS = ".yta-b{display:inline-block;margin:0 6px;height:24px;font-size:12.5px;padding:0 9px;border-radius:13px;border:1px solid #9fb4cc;background:#f3f7fb;color:#123d6b;font-weight:700;cursor:pointer;vertical-align:.15em;font-family:system-ui,sans-serif;line-height:22px}" +
     ".yta-b.on{background:#123d6b;color:#fff;border-color:#123d6b}.sf-rashi>.yta-b{display:block;margin:4px auto 2px}" +
     ".sf-text .yt-st{text-align:center;font-size:13px;color:#555;margin:-2px 0 8px;font-family:system-ui,sans-serif}.sf-text .yt-st .yt-nt{font-size:12px;color:#7a6a45}" +
@@ -88,7 +88,7 @@
   }
 
 
-  // ---------- 🔊 Listen (English mode only; Eli 12:12 PM "a button by English to listen to the shiur"): the phone's own voice, MEN's English voices only, never a Yiddish/Hebrew voice ----------
+  // ---------- 🔊 Listen (English mode only; the user 12:12 PM "a button by English to listen to the shiur"): the phone's own voice, MEN's English voices only, never a Yiddish/Hebrew voice ----------
   function isMaleEn(v) { return !!v && /^en/i.test(v.lang) && /male|david|guy|james|daniel|george|alex|fred|aaron|arthur|gordon|reed|rishi|tom|mark|christopher|eric|roger/i.test(v.name) && !/female|samantha|karen|victoria|zira|susan|moira|tessa|fiona|ava|allison|kate|serena|martha|nicky|shelley|sandy|flo|grandma/i.test(v.name); } // the same rule as the app's English voice (app.js isMaleEn, v175)
   function maleVoice() { var vs = 'speechSynthesis' in window ? speechSynthesis.getVoices() : []; return vs.filter(function (v) { return /^en[-_]US/i.test(v.lang) && isMaleEn(v); })[0] || vs.filter(isMaleEn)[0] || null; }
   function sentences(t) { var out = [], buf = ''; String(t).replace(/\s+/g, ' ').split(/(?<=[.!?:;])\s+/).forEach(function (s) { while (s.length > 220) { var c = s.lastIndexOf(' ', 210) > 60 ? s.lastIndexOf(' ', 210) : 210; out.push((buf + ' ' + s.slice(0, c)).trim()); buf = ''; s = s.slice(c); } if ((buf + ' ' + s).length > 220) { if (buf) out.push(buf.trim()); buf = s; } else buf += ' ' + s; }); if (buf.trim()) out.push(buf.trim()); return out.map(function (x) { return x.replace(/[\u0590-\u05FF\u05F3\u05F4]+/g, ' ').replace(/\s+/g, ' ').trim(); }).filter(function (x) { return /[A-Za-z]/.test(x); }); } // Hebrew words are skipped, never read by a generated voice

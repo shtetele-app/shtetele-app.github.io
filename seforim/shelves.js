@@ -1,4 +1,4 @@
-/* v282ch — 📚 ספרים לויט חסידות: each chassidus its own shelf (Eli Nov 9 1:06 PM "collections divided by the chassidus").
+/* v282ch — 📚 ספרים לויט חסידות: each chassidus its own shelf (the user Nov 9 1:06 PM "collections divided by the chassidus").
    Only seforim whose text is free on Sefaria open; the rest are listed as "not available yet" (no invented text).
    window.SefShelves = { render(lib, v) }  — called from seforim.js vShelf (marked v282ch). */
 (function () {

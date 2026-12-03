@@ -1,4 +1,4 @@
-/* 💼 ארבעט (Work) — v254 (Eli Nov 8 2026 9:41 PM voice note): everything about work for people without college.
+/* 💼 ארבעט (Work) — v254 (the user Nov 8 2026 9:41 PM voice note): everything about work for people without college.
    Sub-boxes: 🇺🇸 English from Yiddish · 🇪🇸 Spanish (from Yiddish or English) · 🏗️ every trade/industry A to Z + business basics ·
    🔎 job board (looking for work / looking for a worker, text only, 30 days, word filter, report) · 📝 resume builder + "which job fits me" (v2 jq2: 13 questions each with "קיינס פון די", optional birth step per Shabbos 156a, 122 job kinds in data/jobs.json; v3 jq3 Nov 10: big "optional" line + big skip on the birth step, 324 job kinds incl. 🎓 professions, a page for every job in 🏗️ trades, job picker in the resume).
    Own module and data (site/arbet/), loaded on first use like the recipe book. Word audio: recorded MALE English/Spanish voice only; never a Yiddish voice. */
@@ -149,7 +149,7 @@
   let ALLI = null; /*jq3: every job kind in jobs.json gets a page here — the 47 full pages plus one generated from jobs.json for each job that has none */
   function allInds() {
     if (ALLI && ALLI.n === jobsL().length) return ALLI.a;
-    const hide = new Set(DATA.jobs.hide_ind || []); // Eli Nov 10 9:14 AM: no mohel job
+    const hide = new Set(DATA.jobs.hide_ind || []); // the user Nov 10 9:14 AM: no mohel job
     const base = (DATA.ind.industries || []).filter((x) => !hide.has(x.id)); const have = new Set(base.map((x) => x.id));
     const hi = new Set(jobsL().filter((j) => j.hi && j.ind).map((j) => j.ind));
     base.forEach((x) => { if (hi.has(x.id)) x.hi = 1; });
@@ -305,7 +305,7 @@
     C.view.querySelectorAll('[data-cv]').forEach((b) => (b.onclick = () => go(['cv', b.dataset.cv])));
     const lr = document.getElementById('ablastres'); if (lr) lr.onclick = (e) => { e.preventDefault(); go(['cv', 'res']); };
   }
-  // ================= JOB QUIZ v2 (worker b46fb5f9, Nov 10 2026 — Eli: "קיינס פון די" on every question, birth info, many more jobs) /*jq2*/
+  // ================= JOB QUIZ v2 (worker b46fb5f9, Nov 10 2026 — the user: "קיינס פון די" on every question, birth info, many more jobs) /*jq2*/
   const jobsL = () => (DATA.jobs && DATA.jobs.jobs) || [];
   const jobOf = (id) => jobsL().find((x) => x.id === id);
   const jName = (x) => (x ? L(x.yi, x.en) : '');
@@ -366,7 +366,7 @@
     out.ss = ss; return out;
   }
   const hhmm = (v) => { v = ((Math.round(v) % 1440) + 1440) % 1440; const h = Math.floor(v / 60), mi = v % 60; return (h % 12 || 12) + ':' + String(mi).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
-  function gmNudge(bc) { // -> {day, hour} (each the Gemara entry, or null); jq3c (Eli 10:19 AM): the birth trait is a real factor in the ranking, built into the main score
+  function gmNudge(bc) { // -> {day, hour} (each the Gemara entry, or null); jq3c (the user 10:19 AM): the birth trait is a real factor in the ranking, built into the main score
     const G = DATA.jobs.gemara;
     if (!bc) return { day: null, hour: null };
     return { day: !bc.unsureDay ? G.days[bc.wd] : null, hour: bc.hour && !bc.unsureHour ? G.hours[bc.hour] : null };
@@ -379,7 +379,7 @@
     if (B.hosp) p.push('🏥 ' + E(B.hosp));
     return `<p class="ab-gmw ab-gmline">🌟 ${p.join(' · ')}. ${E(L(G.warn1_yi, G.warn1_en))}</p>`;
   }
-  function pBirth(onDone) { /*jqb: tap-only pickers (Eli 12:18 PM Nov 10: native date/time inputs were stuck on his Android phone)*/
+  function pBirth(onDone) { /*jqb: tap-only pickers (the user 12:18 PM Nov 10: native date/time inputs were stuck on his Android phone)*/
     const B = S.get('birth', {}); const P = PLACES;
     const MN = ['יאנואר', 'פעברואר', 'מערץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אויגוסט', 'סעפטעמבער', 'אקטאבער', 'נאוועמבער', 'דעצעמבער'];
     const MNE = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -459,7 +459,7 @@
       jobsL().forEach((j) => { const v = (o.s[j.t] || 0) * (j.hi && !o.hi ? 0.5 : 1) + ((o.j || {})[j.id] || 0); if (v > 0) { sc[j.id] += v; why[j.id].push([v, qi, k]); } }); });
     const B = birthOn(); const bc = B ? birthCalc(B) : null; const gm = gmNudge(bc);
     const answered = ans.some((k, qi) => Q[qi] && !Q[qi].opts[k].none);
-    /*jq4 (Eli 10:25 AM "be very very honest"): the answers decide. hiM first, then birth may only reorder/lift jobs the answers already support
+    /*jq4 (the user 10:25 AM "be very very honest"): the answers decide. hiM first, then birth may only reorder/lift jobs the answers already support
       (answer score >= 35% of the top answer score). A job below that gets no birth boost, so it never reaches the top 5 because of birth.
       When no job the trait points to ends up in the top 5, one plain line says so (gx) and nothing is boosted for it. */
     if (hiM !== 1) jobsL().forEach((j) => { if (j.hi) sc[j.id] *= hiM; });
@@ -498,7 +498,7 @@
         return `<button class="ab-jr${n ? '' : ' ab-jr1'}" data-job="${x.id}"><i>${x.icon}</i><span class="ab-jrt"><b>${n ? (n + 1) + '. ' : ''}${E(jName(x))}${x.hi ? ' <em class="ab-hi">🎓</em>' : ''}</b><small>${E(L(x.d, x.en_d))}</small>${w ? `<span class="ab-why">${L('ווייל איר האט געזאגט', 'Because you said')}: ${w}</span>` : ''}${natLine(r)}</span><span class="ab-go">›</span></button>`; };
       C.view.innerHTML = `<div class="ab"><p class="ab-lead">🧭 ${bc && usedB ? L('לויט אייערע תשובות (און א ביסל ווען איר זענט געבוירן), פאסן אייך אמבעסטן', 'From your answers (and a little from when you were born), these fit you best') : L('לויט אייערע תשובות, פאסן אייך אמבעסטן', 'From your answers, these fit you best')}:</p>
         ${oldB ? `<p class="ab-gmdis">🔁 ${L('מיר רעכענען יעצט ערליכער — די ענטפערס באשליסן. מאכט נאכאמאל דעם קוויז.', 'We now count more honestly — the answers decide. Take the quiz again.')}</p>` : ''}
-        ${(() => { /*yi3 best (Eli 11:42 PM "in the end it should be only one job, or two, three")*/ const r0 = R.res[0], ru = R.res.slice(1, 3), rest = R.res.slice(3); const s0 = r0.s || 0, s1 = (ru[0] && ru[0].s) || 0, s2 = (ru[1] && ru[1].s) || 0;
+        ${(() => { /*yi3 best (the user 11:42 PM "in the end it should be only one job, or two, three")*/ const r0 = R.res[0], ru = R.res.slice(1, 3), rest = R.res.slice(3); const s0 = r0.s || 0, s1 = (ru[0] && ru[0].s) || 0, s2 = (ru[1] && ru[1].s) || 0;
           const cl = !s0 || !s1 ? '' : s2 >= s0 * 0.9 ? `<p class="ab-close">⚖️ ${L('די ערשטע דריי זענען כמעט גלייך — קוקט אריין אין אלע דריי און זעט וואס פאסט אייך מער.', 'The first three are almost equal — look at all three and see which fits you more.')}</p>` : s1 >= s0 * 0.9 ? `<p class="ab-close">⚖️ ${L('די ערשטע צוויי זענען כמעט גלייך — קוקט אריין אין ביידע און זעט וואס פאסט אייך מער.', 'The first two are almost equal — look at both and see which fits you more.')}</p>` : s1 < s0 * 0.75 ? `<p class="ab-close">✅ ${L('לויט אייערע תשובות פאסט דער ערשטער קלאר אמבעסטן.', 'By your answers the first one clearly fits best.')}</p>` : '';
           return `<p class="ab-besth">🏆 ${L('דער בעסטער דזשאב פאר אייך', 'The best job for you')}</p><div class="ab-jrs ab-best">${card(r0, 0)}</div>${cl}${ru.length ? `<p class="ab-ruh">${L('אויך גוט פאר אייך', 'Also good for you')}</p><div class="ab-jrs">${ru.map((r, i) => card(r, i + 1)).join('')}</div>` : ''}${rest.length ? `<details class="ab-more"><summary>${L('זען מער', 'See more')} (${rest.length})</summary><div class="ab-jrs">${rest.map((r, i) => card(r, i + 3)).join('')}</div></details>` : ''}`; })()}
         ${gxLine()}${birthNote(bc, B || {})}

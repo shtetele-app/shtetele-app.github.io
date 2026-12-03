@@ -39,7 +39,7 @@
 .krbr p small{font-size:.65em;opacity:.7}
 .krbtn b{font-size:16px!important;line-height:1.3}
 
-/* v144 (Eli 7:34 AM Nov 2 "what we're not doing today should just disappear"): no greyed 'היינט נישט' blocks — gone */
+/* v144 (the user 7:34 AM Nov 2 "what we're not doing today should just disappear"): no greyed 'היינט נישט' blocks — gone */
 .heb .sd-off,.heb h2.sd-off,.heb .sd-off.sd-open{display:none!important}
 
 /* v152: today's leining inside the tefillah */
@@ -47,7 +47,7 @@
 .heb .krins h2{font-size:1.02em;margin:10px 0 4px}
 .heb .krins .krh3{font-size:1em;margin:12px 0 4px}
 
-/* v-siddur (Eli Nov 8 2:56 PM "divide it more"): list of parts + pieces, one piece per page, next/back */
+/* v-siddur (the user Nov 8 2:56 PM "divide it more"): list of parts + pieces, one piece per page, next/back */
 .sdl-all{display:block;width:100%;margin:0 0 10px;padding:11px 12px;border-radius:12px;border:1px solid #c9b48a;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:700;text-align:start}
 .sdsec{margin:16px 0 6px}
 .sdrow{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 6px;padding:10px 12px;border-radius:12px;border:1px solid rgba(160,130,60,.35);background:var(--card,#fff);color:inherit;font:inherit;text-align:start;box-sizing:border-box}

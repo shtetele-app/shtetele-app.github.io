@@ -52,7 +52,7 @@
   }
   function draw() {
     if (!J.eng || !J.eng.setMarks) return;
-    var show = A.on && !A.drv, it = show ? A.items : []; /* v220 (Eli Nov 5): never drawn while driving — only taken into account by the router */ /* v215 (Eli): closures are hidden unless he turns them on — the route always goes around them anyway */
+    var show = A.on && !A.drv, it = show ? A.items : []; /* v220 (the user Nov 5): never drawn while driving — only taken into account by the router */ /* v215 (the user): closures are hidden unless he turns them on — the route always goes around them anyway */
     J.eng.setMarks('alr', it.map(function (o) { return { lat: o.lat, lon: o.lon, i: '🚧', cls: 'alm', r: o }; }), card);
     if (J.eng.setLines) J.eng.setLines('alr', it.length ? { type: 'FeatureCollection', features: it.filter(function (o) { return o.geo.type !== 'Point'; }).map(function (o) { return { type: 'Feature', geometry: o.geo, properties: {} }; }) } : null, '#e8590c');
   }
@@ -104,7 +104,7 @@
       if (!A.drv) return;
       var b = { s: p.lat - 0.027, n: p.lat + 0.027, w: p.lon - 0.036, e: p.lon + 0.036 }; // ~3 km around you
       if (inNyc(b) && (Date.now() - A.drv.at > 180000 || km(A.drv.lat, A.drv.lon, p.lat, p.lon) > 1.5)) { A.drv = { at: Date.now(), lat: p.lat, lon: p.lon }; load(b, true); }
-      return; /* v220 (Eli Nov 5): closures are not announced or shown while driving; the route already goes around them */
+      return; /* v220 (the user Nov 5): closures are not announced or shown while driving; the route already goes around them */
       for (var i = 0; i < A.items.length; i++) { var o = A.items[i]; if (A.said[o.id]) continue;
         var n = near(p, o); if (n.d > 0.25) continue;
         if (n.d > 0.06 && hd != null && isFinite(hd)) { var df = Math.abs(((brg(p, n) - hd) + 540) % 360 - 180); if (df > 60) continue; } // only ahead of you
@@ -119,7 +119,7 @@
       return best; },
     setOn: function (on) { A.on = !!on; localStorage.setItem('jm_alr', on ? '1' : '0'); var c = $('alrchip'); if (c) c.classList.toggle('on', A.on); A.bb = ''; if (!A.drv) onView(false); else draw(); },
     items: function () { return A.items; }, text: alertText,
-    /* v215 (Eli: "closures hidden, but always avoided"): small boxes around today's closed blocks between a and b, for the router to stay out of. NYC DOT data only; elsewhere nothing. */
+    /* v215 (the user: "closures hidden, but always avoided"): small boxes around today's closed blocks between a and b, for the router to stay out of. NYC DOT data only; elsewhere nothing. */
     avoid: function (a, b) { var bx = { s: Math.min(a.lat, b.lat) - 0.01, n: Math.max(a.lat, b.lat) + 0.01, w: Math.min(a.lon, b.lon) - 0.013, e: Math.max(a.lon, b.lon) + 0.013 };
       if (!inNyc(bx) || bx.n - bx.s > 0.35 || bx.e - bx.w > 0.45) return Promise.resolve([]);
       var tm = new Promise(function (r) { setTimeout(function () { r(null); }, 6000); });

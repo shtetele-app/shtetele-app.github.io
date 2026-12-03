@@ -188,7 +188,7 @@
   async function tefText(t) {
     const k = 'tef_' + t.id; const c = st.get(k, null); if (c && c.v === 2) return c.h;
     const j = await sid(t.f); let html = '';
-    // v239 (Eli Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim") — the page title already names the tefilla — leading header lines that only repeat it ("ברכה אחרונה", "תְּפִלַת הַדֶּרֶךְ") are not shown again
+    // v239 (the user Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim") — the page title already names the tefilla — leading header lines that only repeat it ("ברכה אחרונה", "תְּפִלַת הַדֶּרֶךְ") are not shown again
     const tn = (s) => String(s).replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '').replace(/[^א-ת]/g, '').replace(/[יו]/g, ''); const tt = tn(t.yi);
     const rep = (x) => { const s = tn(x); const pl = String(x).replace(/<[^>]+>/g, '').trim(); return s.length > 1 && pl.length < 40 && (tt.includes(s) || s.includes(tt) || tn(j.parts[t.p[0]] ? j.parts[t.p[0]].t : '') === s); };
     t.p.forEach((pi, n) => { const part = j.parts[pi]; if (!part) return; let arr = part.p; if (t.pick) arr = t.pick(arr); if (n === 0) { let q = 0; while (q < 2 && arr.length > 1 && rep(arr[0])) { arr = arr.slice(1); q++; } } if ((t.p.length > 1 || n > 0) && !(n === 0 && rep(part.t))) html += `<div class="sh">${E(part.t)}</div>`; html += arr.map((x) => `<p>${clean(x)}</p>`).join(''); });

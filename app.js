@@ -3,7 +3,7 @@
 if(s.startsWith('/api/gemara?')){return of('/api/gemara/list',o)}
 if(/^\/api\/s\//.test(s)){const k=s.split('?')[0];return of(k,o).then(r=>r.ok?r:new Response('{"items":[]}',{headers:{'Content-Type':'application/json'}}))}}catch(e){}return of(u,o)}})();
 /* v167 shab guard */ if (window.__SHAB_CLOSED) throw new Error('Shabbos / Yom Tov: the app is closed'); // shab.js shows the closed screen; nothing of the app starts
-// v118 (Eli 9:04 "I close everything"): a cold start always begins on home — before anything else runs
+// v118 (the user 9:04 "I close everything"): a cold start always begins on home — before anything else runs
 try { if (location.hash && location.hash !== '#/' && location.hash !== '#') history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) {}
 (() => {
 'use strict';
@@ -23,17 +23,17 @@ const OPT_DEF = { tfont: 'frank', ufont: '', tt: '', bg: '', colorful: true, fon
   geoOnOpen: true, wind: '', clock: '12', wxHours: 13, feels: true, zsec: false, zhide: [], zcount: true, srcOff: [], catOff: [], tapPlay: true, summ: true, tstyle: 'ago', newFirst: true,
   kmSound: false, skipB: 15, skipF: 15, autoplay: true, wakePlay: false, bgplay: true, tx: true, txBig: true, notif: { km: false, shiur: false, news: false }, notifSound: true, confirmExit: false };
 let opt = Object.assign({}, OPT_DEF, store.get('opts', {}));
-if (!store.get('v195skip')) { opt.skipB = 15; opt.skipF = 15; store.set('opts', opt); store.set('v195skip', 1); store.set('v193skip', 1); } /* v195 (Eli 12:55 screenshot still 60/30): −15 / +15 for everyone, once */ if (!store.get('v193skip')) { if (opt.skipF === 30) opt.skipF = 15; store.set('opts', opt); store.set('v193skip', 1); } // v193: +15 like −15 (Eli 11:43 AM)
-if (!store.get('bg90')) { opt.bgplay = true; store.set('opts', opt); store.set('bg90', 1); } // keep playing in the background, like Spotify (Eli, Nov 1)
+if (!store.get('v195skip')) { opt.skipB = 15; opt.skipF = 15; store.set('opts', opt); store.set('v195skip', 1); store.set('v193skip', 1); } /* v195 (the user 12:55 screenshot still 60/30): −15 / +15 for everyone, once */ if (!store.get('v193skip')) { if (opt.skipF === 30) opt.skipF = 15; store.set('opts', opt); store.set('v193skip', 1); } // v193: +15 like −15 (the user 11:43 AM)
+if (!store.get('bg90')) { opt.bgplay = true; store.set('opts', opt); store.set('bg90', 1); } // keep playing in the background, like Spotify (the user, Nov 1)
 if (!store.get('v5dark', false)) { store.set('v5dark', true); opt.theme = 'dark'; store.set('opts', opt); store.set('dark2', true); } // v5: the new YouTube/Spotify look starts dark (light stays one tap away in Settings)
-if (!store.get('v121light', false)) { store.set('v121light', true); opt.theme = 'light'; store.set('opts', opt); store.set('dark2', false); } // v121 (Eli 8:55 "it's very dark"): the new look is light (dark stays in Settings)
+if (!store.get('v121light', false)) { store.set('v121light', true); opt.theme = 'light'; store.set('opts', opt); store.set('dark2', false); } // v121 (the user 8:55 "it's very dark"): the new look is light (dark stays in Settings)
 let showImg = store.get('img', true); let artImg = store.get('artimg', false); let showShorts = store.get('shorts', true);
 let vspeed = store.get('vspeed', 1); let aspeed = store.get('aspeed', 1);
 let fs = store.get('fs', 17); let sfs = store.get('sfs', 24);
 let dark = store.get('dark2', false); let accent = store.get('accent', 'blue');
 let dataSaver = store.get('saver', false); let refreshMin = store.get('refmin', 2); let autoNext = store.get('autonext', true); if (!store.get('an252', false)) { autoNext = true; store.set('autonext', true); store.set('an252', true); } /*v252n*/ // v252: "always go to the next" is on for everyone once
 const BANNED = /ברסלב|ברסלוב|ברעסלעוו|ברעסלאוו|ברסלאוו|breslov|breslev|bratslav|braslav|נחמן מ?אומן|נחמן מברסלב|רבי נחמן|רבינו נחמן|rebbe nachman|rabbi nachman|reb nachman|nachman of|(?:^|[^א-ת])נ[ ־-]?נח[ ־-]?נחמ|(?:^|[^א-ת])נ[ ־-]נח(?![א-ת])|(?:^|[^א-ת])(?:אומאן|באומן|לאומן)(?![א-ת])|קיבוץ אומן|ציון באומן|in uman\b|to uman\b|uman rosh|kibbutz uman|יואל ראטה|יואל רוטה|יואל ראט(?![א-ת])|yoel roth/i;
-// v53 (Eli 4:41 "take off everything about Breslov"): every list the app reads (news, videos, shiurim, music, papers, search) is filtered as it arrives
+// v53 (the user 4:41 "take off everything about Breslov"): every list the app reads (news, videos, shiurim, music, papers, search) is filtered as it arrives
 (function () {
   const LISTY = /^\/(api\/(c|s|music|find|search|sources|papers|yt|ta|y24|pl)\b|data\/(news_yi|music_|numbers|phonebooks|papers|local))/;
   const KEYS = ['t', 'T', 'x', 'n', 'y', 'sn', 'title', 'name_yi', 'name_en', 'b', 't0'];
@@ -42,7 +42,7 @@ const BANNED = /ברסלב|ברסלוב|ברעסלעוו|ברעסלאוו|ברס
   const orig = Response.prototype.json;
   Response.prototype.json = function () { let p = ''; try { const u = new URL(this.url); if (u.origin === location.origin) p = u.pathname; } catch (e) {} return orig.call(this).then((j) => (LISTY.test(p) ? clean(j, 0) : j)).then((j) => { try { return typeof simTakeOut === 'function' && /^\/api\//.test(p) ? simTakeOut(p, j) : j; } catch (e) { return j; } }); };
 })();
-// ndy (Eli Nov 10 2:59 PM "take off everything of Daf Yomi — it's not the Satmar shitah"): Daf Yomi is gone from every list the app reads —
+// ndy (the user Nov 10 2:59 PM "take off everything of Daf Yomi — it's not the Satmar shitah"): Daf Yomi is gone from every list the app reads —
 // news, shiurim, videos (the Daf Yomi channels), search, וויסן stories, music bylines, yahrzeit lines. Dirshu's "דף היומי בהלכה" (halacha) is not the Gemara Daf Yomi and stays.
 const NODY = /(?:דף[ ־-]?ה?יומי|daf[ _-]?(?:ha)?[ _-]?yomi|dafyomi)(?![ ־-]*(?:בהלכה|b'?\s?halach))/i; window.NODY = NODY; /*ndy*/
 (function () { /*ndy*/
@@ -82,7 +82,7 @@ const NODY = /(?:דף[ ־-]?ה?יומי|daf[ _-]?(?:ha)?[ _-]?yomi|dafyomi)(?![ 
 const badYT = new Set(store.get('badyt', [])); const EMPTYU = new Set(store.get('emptyu', []));
 
 function esc(s) { return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-// v180 (Eli Nov 2 10:09 PM "the spelling you have to be very careful"): text the app shows in plain heimish letters.
+// v180 (the user Nov 2 10:09 PM "the spelling you have to be very careful"): text the app shows in plain heimish letters.
 // yenc = safe for ANY text (also a source's own words): the ligatures ײ װ ױ and Hebrew presentation forms become plain letters, stray direction marks go.
 // yfix = only for OUR OWN generated / translated Yiddish (roundup, translations, bulletin headlines): + no vowel points + a few fixed heimish spellings.
 function yenc(s) { s = String(s == null ? '' : s); if (!/[\u05f0-\u05f2\ufb1d-\ufb4f\u200e\u200f\u202a-\u202e]/.test(s)) return s; return s.replace(/\u05f0/g, 'וו').replace(/\u05f1/g, 'וי').replace(/\u05f2/g, 'יי').replace(/[\ufb1d-\ufb4f]/g, (c) => c.normalize('NFKD')).replace(/[\u200e\u200f\u202a-\u202e]/g, ''); }
@@ -134,7 +134,7 @@ let YTR = {}; let YTRX = {}; let YTB = {}; let YNOB = new Set(); let newsYi = nu
 async function loadNewsYi() {
   try { const r = await fetch('/data/news_yi.json?t=' + Math.floor(Date.now() / 300e3)); if (!r.ok) return; const j = await r.json(); newsYi = j; (j.items || []).forEach((x) => { if (x.nobody) YNOB.add(x.u); if (x.u && x.b) YTB[x.u] = x.b; if (x.u && x.t) { YTR[x.u] = x.t; if (x.x) YTRX[x.u] = x.x; } (x.also || []).forEach((o) => { if (o.u && x.t) YTR[o.u] = x.t; }); }); } catch (e) {}
 }
-// v298fb (Eli Nov 9 5:51 PM "a lot of empty boxes in אינטערעסאנט"): channels with English titles that mark their Yiddish episodes — use the channel's own Yiddish words
+// v298fb (the user Nov 9 5:51 PM "a lot of empty boxes in אינטערעסאנט"): channels with English titles that mark their Yiddish episodes — use the channel's own Yiddish words
 function mixYi(i) {
   const t = String(i.t || ''); if (/\brebbe\b|אדמו"?ר|\bMK\b|knesset|כנסת/i.test(t)) return null;
   const m = t.match(/אידיש\s*[:：]\s*(.+)$/); if (m && hebDominant(m[1])) { const ep = (t.match(/^#?(\d{1,4})\s*:/) || [])[1]; return (ep ? '#' + ep + ' · ' : '') + m[1].trim(); }
@@ -189,8 +189,8 @@ const LISTS = ['ennews', 'news', 'local', 'rebbe', 'nvideo', 'interview', 'pod',
 const API = { ennews: 'news', local: 'news', news: 'news', nvideo: 'news', rebbe: 'news', interview: 'interview', pod: 'pod', video: 'video', torah: 'torah', history: 'history', sci: 'sci', tech: 'tech', km: 'listen' };
 const BOXOF = (k) => BOXES.find((b) => b[0] === k);
 // Yiddish24's own news columns, as sub-boxes inside "נייעס"
-// v176 (audit Nov 2, Eli's hard rule): NEVER Kol Mevaser cat 260 'הכל בכל', NEVER cat 12 interviews, NEVER 'אידישע נייעס און קרישקעלעך' — in every list.
-// To drop more categories everywhere (e.g. 302 רשות הרבים, 138 וועטער, if Eli decides), just add them here, e.g. ['260', '12', '302', '138'] (and the same list in _worker.js NEWS_DROP_CATS).
+// v176 (audit Nov 2, the user's hard rule): NEVER Kol Mevaser cat 260 'הכל בכל', NEVER cat 12 interviews, NEVER 'אידישע נייעס און קרישקעלעך' — in every list.
+// To drop more categories everywhere (e.g. 302 רשות הרבים, 138 וועטער, if the user decides), just add them here, e.g. ['260', '12', '302', '138'] (and the same list in _worker.js NEWS_DROP_CATS).
 const NEWS_DROP_CATS = ['260', '12'];
 const DROPCAT_RE = new RegExp('yiddish24\\.com/news/(?:' + NEWS_DROP_CATS.join('|') + ')/');
 function dropCat(x) { if (!x) return false; if (DROPCAT_RE.test((x.u || '') + ' ' + (x.na || '') + ' ' + (x.a || ''))) return true; if (x.c != null && NEWS_DROP_CATS.includes(String(x.c))) return true; if (/^y24n\d+$/.test(x.s || '') && NEWS_DROP_CATS.includes(String(x.s).slice(4))) return true; return /קרישקעלעך|הכל בכל|הכל-בכל/.test((x.t || '') + ' ' + (x.T || '')); }
@@ -201,7 +201,7 @@ const ESUB = [['all', 'All news'], ['wb', 'Williamsburg', /williamsburg/i], ['bp
 const REB = /אדמו"?ר|אדמו״ר|הרה"ק|הרה״ק|כ"ק|כ״ק|זי"ע|זי״ע|זצ"ל|זצ״ל|שליט"א|שליט״א|(?:^|[\s\"'(])(?:רבי|טיש|גור)(?=[\s,.:\"')]|$)|רבינו|רבי'ס|ראש ישיבה|הילולא|יארצייט|טישן|חסידים|חסידות|חצר|ביהמ"ד|בית המדרש|סאטמאר|בעלזא|וויזשניץ|ויזניץ|באבוב|צאנז|קלויזנבורג|סקווירא|ספינקא|פאפא|פופא|נאדווארנא|מונקאטש|ליזענסק|טאהש|קרעסטיר|ראחמיסטריווקא|דושינסקי|תולדות אהרן|ליובאוויטש|חב"ד|לעלוב|ריזשין|סטאלין|קאשוי|מאקאווא|שומרי אמונים/;
 
 // ---------- data ----------
-// Eli 8:14 PM (Nov 1): Kol Mevaser traffic reports never show (also filtered on the server and in the data steps)
+// the user 8:14 PM (Nov 1): Kol Mevaser traffic reports never show (also filtered on the server and in the data steps)
 const TRAFFIC = /טרא?פיק[\s\-־:]*(ריפארט|רעפארט|אפדעיט|אפדעיטס|באריכט)|טרעפיק[\s\-־:]*(ריפארט|רעפארט|אפדעיט|אפדעיטס|באריכט)|^\W*(טרא?פיק|טרעפיק)\s*[:\-–]|traffic\s*(update|report|alert)/i;
 const unTag = (s) => typeof s === 'string' && /<|&lt;|https?:\/\/wa\.link/i.test(s) ? s.replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/<[^>]*>?/g, ' ').replace(/https?:\/\/wa\.link\/\S+/gi, '').replace(/\s+/g, ' ').trim() : s; // v110: never show raw link code (audit: a wa.link <a href> showed as text)
 const cleanItem = (i) => { if (i) { for (const f of ['t', 'x', 'sum', 'sn']) if (i[f]) i[f] = unTag(i[f]); if (i.h && typeof i.h === 'string' && i.h.length < 300 && !/<\/?p>/.test(i.h)) i.h = unTag(i.h); } return i; };
@@ -213,7 +213,7 @@ async function getApi(ac, force) {
   if (data[ac] && !force && Date.now() - data[ac].at < 55e3) return data[ac].items;
   if (loading[ac] && !force) return loading[ac];
   loading[ac] = (async () => {
-    try { const r = await fetch('/api/c/' + ac + (force ? '?t=' + Date.now() : '')); const j = await r.json(); if (j.items) { j.items = noTraffic(j.items).filter((x) => !(x && krisk((x.t || '') + ' ' + (x.T || '') + ' ' + (x.x || '')))); if (ac === 'listen') j.items = j.items.filter((x) => !(x && (x.show || /_58_/.test(String(x.a || '')) || (/news\/310/.test(x.u || '') && +x.len > 360)))); // v198 (Eli 2:02 PM): no 'קריסקעלער' anywhere; the bulletin line = Kol Mevaser's short bulletins only
+    try { const r = await fetch('/api/c/' + ac + (force ? '?t=' + Date.now() : '')); const j = await r.json(); if (j.items) { j.items = noTraffic(j.items).filter((x) => !(x && krisk((x.t || '') + ' ' + (x.T || '') + ' ' + (x.x || '')))); if (ac === 'listen') j.items = j.items.filter((x) => !(x && (x.show || /_58_/.test(String(x.a || '')) || (/news\/310/.test(x.u || '') && +x.len > 360)))); // v198 (the user 2:02 PM): no 'קריסקעלער' anywhere; the bulletin line = Kol Mevaser's short bulletins only
  if (bulPaper && ac === 'listen') setTimeout(() => bulDropTraffic(bulPaper)); data[ac] = { items: j.items, at: Date.now(), failed: j.failed || [] }; if (ac === 'news' || ac === 'listen') { try { store.set('api_' + ac, { items: j.items.slice(0, 80), at: Date.now() }); } catch (x) {} } } } catch (e) {}
     if (!data[ac]) data[ac] = { items: [], at: Date.now(), failed: [] }; loading[ac] = null; return data[ac] ? data[ac].items : null;
   })();
@@ -241,7 +241,7 @@ function itemsFor(k, sub) {
   if ((k === 'torah' || k === 'history') && sub !== 'story') out = out.filter((i) => !isStory(i));
   if (k === 'news' || k === 'ennews') out = out.filter((i) => !isVid(i));
   if (opt.newFirst && (k === 'news' || k === 'nvideo' || k === 'interview')) out.sort((a, b) => (b.d || 0) - (a.d || 0));
-  if (k === 'history') out = out.filter((i) => !isVid(i) || i.a).map((i) => (isVid(i) ? (({ v, vu, ...x }) => x)(i) : i)); // Eli: history = audio and text only, no videos /*v298fb: their audio stays*/
+  if (k === 'history') out = out.filter((i) => !isVid(i) || i.a).map((i) => (isVid(i) ? (({ v, vu, ...x }) => x)(i) : i)); // the user: history = audio and text only, no videos /*v298fb: their audio stays*/
   if (k === 'nvideo') out = out.filter((i) => isVid(i) || i.mv);
   if (k === 'rebbe') { const seen = new Set(); out = out.filter((i) => REB.test(i.T) && !seen.has(i.u) && seen.add(i.u)); out.sort((a, b) => b.d - a.d); }
   if (k === 'local') {
@@ -276,11 +276,11 @@ setTimeout(() => { try { if (['kh_t_zrem', 'kh_t_yz', 'kh_t_omerRem'].some((k) =
 const SHEET_ROUTES = ['msg', 'nums', 'books', 'read', 'bul', 's', 'sf', 'daf', 'chok', 'siddur', 'pdf', 'km', 'pl', 'shuln', 'place', 'mizrach', 'zman', 'papers', 'c', 'find', 'settings'];
 (function () { const top = $('#top'); if (!top || $('#sheetx')) return; const b = document.createElement('button'); b.id = 'sheetx'; b.className = 'iconbtn'; b.textContent = '⌄'; b.setAttribute('aria-label', L('צומאכן', 'Close')); top.insertBefore(b, top.firstChild); b.addEventListener('click', () => { if (route[0] === 'sf' && window.ShtetlSeforim && window.ShtetlSeforim.back && window.ShtetlSeforim.back()) return; if (navs > 0) { navs--; history.back(); } else if (route[0] === 'siddur') { location.hash = route[2] !== undefined ? '#/siddur/' + route[1] : route[1] ? '#/siddur' : '#/torah'; } else location.hash = '#/'; }); })();
 const TABS = [['', '🏠', 'היים', 'Home'], ['b/news', '📰', 'נייעס', 'News'], ['torah', '📖', 'תורה', 'Torah'], ['m', '🎵', 'מוזיק', 'Music'], ['mine', '⭐', 'מיינע', 'Mine'], ['t', '🧰', 'מער', 'More']];
-// v80 (Eli 5:46, circled the music box's bottom bar): every box gets its OWN bottom bar like the music box, plus a "‹ צוריק צו שטעטעלע" pill and the box's title on top
+// v80 (the user 5:46, circled the music box's bottom bar): every box gets its OWN bottom bar like the music box, plus a "‹ צוריק צו שטעטעלע" pill and the box's title on top
 const BOXTABS = {
   news: [['b/news', '🏠', 'היים', 'Home'], ['b/news/hear', '🎧', 'הערן', 'Listen'], ['b/news/read', '📝', 'לייענען', 'Read'], ['b/news/search', '🔍', 'זוכן', 'Search']],
   int: [['b/int', '🏠', 'היים', 'Home'], ['b/int/people', '🏛️', 'מקורות', 'Sources'], ['b/int/mine', '⭐', 'מיינס', 'Mine'], ['b/int/search', '🔍', 'זוכן', 'Search']],
-  vid: [['b/vid', '📰', 'נייעס', 'News'], ['b/vid/mus', '🎵', 'מוזיק', 'Music'], ['b/vid/sim', '🎉', 'שמחות', 'Simchas'], ['b/vid/shiur', '📖', 'שיעורים', 'Shiurim'], ['b/vid/int', '🏛️', 'אינטערעסאנט', 'Interesting']], // v142 (Eli 1:13 AM): videos = all Jewish videos, by kind
+  vid: [['b/vid', '📰', 'נייעס', 'News'], ['b/vid/mus', '🎵', 'מוזיק', 'Music'], ['b/vid/sim', '🎉', 'שמחות', 'Simchas'], ['b/vid/shiur', '📖', 'שיעורים', 'Shiurim'], ['b/vid/int', '🏛️', 'אינטערעסאנט', 'Interesting']], // v142 (the user 1:13 AM): videos = all Jewish videos, by kind
   tor: [['b/tor', '🏠', 'היים', 'Home'], ['b/tor/people', '🎤', 'מגידי שיעורים', 'Speakers'], ['b/tor/mine', '⭐', 'מיינס', 'Mine'], ['b/tor/search', '🔍', 'זוכן', 'Search']],
   sef: [['sef', '🏠', 'היים', 'Home'], ['sf/chumash', '📜', 'פרשה', 'Parsha'], ['sf', '📚', 'לייברערי', 'Library'], ['sef/q', '🔍', 'זוכן', 'Search']],
   sim: [['simchas', '🎉', 'אלע', 'All'], ['simchas/chas', '💍', 'חתונות', 'Weddings'], ['simchas/sb', '🍷', 'שבע ברכות', 'Sheva brachos'], ['simchas/bm', '📜', 'בר מצוות', 'Bar mitzvahs'], ['simchas/br', '👶', 'בריתן', 'Brissen']],
@@ -318,9 +318,9 @@ function render(keepScroll) {
   const r = route[0] || '';
   if (h !== lastRoute) { if (!keepScroll) window.scrollTo(0, 0); lastRoute = h; releaseWake(); if (typeof npRender === 'function' && npOpen) { npOpen = false; npRender(); } }
   setTimeout(aaShow, 50); setTimeout(aaShow, 1500); drawTabs();
-  if (r !== 'sf') asOff(); // v158 (Eli 10:36 AM): the round ▶ auto-scroll button belongs only to a sefer page; leaving it takes the button away
+  if (r !== 'sf') asOff(); // v158 (the user 10:36 AM): the round ▶ auto-scroll button belongs only to a sefer page; leaving it takes the button away
   document.body.className = document.body.className.replace(/\br-[\w-]*/g, '').trim(); document.body.classList.add('r-' + (r || 'home'));
-  // v5 (Eli 4:29): everything he opens comes up as a full-screen sheet (slide up), ⌄ closes it back to where he was
+  // v5 (the user 4:29): everything he opens comes up as a full-screen sheet (slide up), ⌄ closes it back to where he was
   const isSheet = SHEET_ROUTES.includes(r) || (r === 't' && route.length > 1);
   const wasSheet = document.body.classList.contains('sheet');
   document.body.classList.toggle('sheet', isSheet);
@@ -344,7 +344,7 @@ function render(keepScroll) {
   if (r === 'c' && LISTS.includes(route[1])) return renderList(route[1]);
   if (r === 'b' && route[1] === 'sim') { location.replace('#/simchas'); return; }
   if ((r === 'h' || r === 'b') && route[1] === 'sid') { location.replace('#/siddur'); return; } // v-siddur: the old תפילה box link
-  if (r === 'b' && route[1] === 'news' && lang === 'en' && (!route[2] || route[2] === 'roundup' || route[2] === 'rday' || route[2] === 'rweek')) { if (ruLang !== 'en') ruLang = 'en'; return renderNewsBox(route[2] || ''); } // v146 (Eli 8:0x): English = same tiles, only our own news
+  if (r === 'b' && route[1] === 'news' && lang === 'en' && (!route[2] || route[2] === 'roundup' || route[2] === 'rday' || route[2] === 'rweek')) { if (ruLang !== 'en') ruLang = 'en'; return renderNewsBox(route[2] || ''); } // v146 (the user 8:0x): English = same tiles, only our own news
   if (r === 'b' && route[1] === 'news' && lang === 'yi' && (!route[2] || route[2] === 'roundup' || route[2] === 'kmtx' || route[2] === 'all' || route[2] === 'kmall' || route[2] === 'kmday' || route[2] === 'media' || route[2] === 'ivelt' || route[2] === 'w365' || route[2] === 'dmonroe' || route[2] === 'zemelvin' || route[2] === 'rday' || route[2] === 'rweek' || /^km\d+$/.test(route[2]) || NBOX.some((b) => b[0] === route[2]))) return renderNewsBox(route[2] || '');
   if (r === 'b' && route[1] === 'vid' && route[2] === 'p' && route[3]) return renderVPerson(decodeURIComponent(route[3]));
   if (r === 'b' && route[1] === 'vid' && (!route[2] || VTABS.some((t) => t[0] === route[2]))) return renderVideos(route[2] || 'ppl');
@@ -413,8 +413,8 @@ function wxStrip() { // hour by hour, at the very top of home
   if (!h.length) return `<button class="wxstrip" data-box="wx"><span class="wxs-h">🌤️ ${L('וועטער', 'Weather')} · ${esc(L(P.n, P.e))}</span><span class="wxs-row"><span class="skel" style="height:54px;flex:1"></span></span></button>`;
   return `<button class="wxstrip" data-box="wx"><span class="wxs-h">📍 ${esc(L(P.n, P.e))} <b>${Math.round(wx1.current.temperature_2m)}°${tunit()}</b> ${WX(wx1.current.weather_code)} <small>${esc(wxWord(wx1.current.weather_code))}</small><span class="wxs-go">${L('מער ›', 'More ›')}</span></span><span class="wxs-row">${h.map((x, n) => `<span class="wxh${n === 0 ? ' now' : ''}"><small>${n === 0 ? L('יעצט', 'Now') : hhm(x.t)}</small><i>${WX(x.c)}</i><b>${Math.round(x.temp)}°</b>${x.p >= 20 ? `<em>💧${x.p}%</em>` : '<em></em>'}</span>`).join('')}</span></button>`;
 }
-// v81 (Eli 5:52, "emergency"): no separate ספרים box — the תורה box opens a choice: hear shiurim, or the seforim themselves
-// shi1 (Eli Nov 10 5:31 PM "try to find the shiur … otherwise take off these three"): of the three Satmar chaburos only "תורתך שעשועי" has a running shiur online —
+// v81 (the user 5:52, "emergency"): no separate ספרים box — the תורה box opens a choice: hear shiurim, or the seforim themselves
+// shi1 (the user Nov 10 5:31 PM "try to find the shiur … otherwise take off these three"): of the three Satmar chaburos only "תורתך שעשועי" has a running shiur online —
 // betzeilmoreinu.com/toirascha (ר׳ הירצקא גרינפעלד, a shiur on each daf in the chaburah's order). Its card plays the newest ones in our player; יסודי התורה and זכרו are off
 // (no daily shiur online — dev_nodafyomi/SHIUR.md). The source is 'toirascha' in _worker.js (cats torah), so new shiurim come by themselves.
 let tshItems = null, tshAt = 0; /*shi1*/
@@ -432,7 +432,7 @@ function ndyChab() {
   return `<div class="tchoice-h2">🏛️ ${L('סאטמארער חבורה', 'Satmar chaburah')}</div><div class="chab"><b>📗 ${L('תורתך שעשועי', "Toras'cha Sha'ashu'ai")}</b><p>${L('א שיעור אויף יעדן דף, לויטן סדר פון דער חבורה — ר׳ הירצקא גרינפעלד', "A shiur on each daf, in the chaburah's order — R' Hirtzka Grinfeld")}</p><div class="tshl" data-tshbox="3"${tshItems ? '' : ' hidden'}>${tshRows(3)}</div><div class="chb"><button data-tgo="s/toirascha">🎧 ${L('אלע שיעורים', 'All shiurim')}</button><button data-tgo="daf">📖 ${L('גמרא', 'Gemara')}</button></div></div>`;
 }
 view.addEventListener('click', (e) => { const b = e.target.closest('[data-tshp]'); if (!b || !tshItems) return; const k = +b.dataset.tshp; const it = tshItems[k]; if (!it) return; e.stopPropagation(); playAudio({ ...it, T: it.t }, undefined, tshItems.slice(0, k).reverse().map((x) => ({ ...x, T: x.t }))); });
-function renderTorahChoice() { // v248torah (Eli Nov 8 8:36 PM): ONE Torah area — every Torah thing of the app, old and new, in one list
+function renderTorahChoice() { // v248torah (the user Nov 8 8:36 PM): ONE Torah area — every Torah thing of the app, old and new, in one list
   setHead(L('📖 תורה', '📖 Torah'));
   if (!document.getElementById('tchsm')) { const st = document.createElement('style'); st.id = 'tchsm'; st.textContent = '.hubbox.tchoice.sm{min-height:0;padding:14px 14px}.hubbox.tchoice.sm .hi{width:52px;height:52px;font-size:1.8rem;border-radius:15px}.hubbox.tchoice.sm b{font-size:1.25rem}.hubbox.tchoice.sm small{font-size:.86rem}.tchoice-h2{font-size:.98rem;font-weight:700;margin:16px 4px 8px;color:var(--ink2,#555)}'; document.head.appendChild(st); }
   const ch = (to, ic, t, sub, tint, sm) => `<button class="hubbox tchoice${sm ? ' sm' : ''}" ${to.indexOf(':') > 0 ? `data-tile="${to}"` : `data-tgo="${to}"`} style="--tint:${tint}"><span class="hi">${ic}</span><span class="ht"><b>${t}</b><small>${sub}</small></span><span class="hgo">›</span></button>`;
@@ -448,10 +448,10 @@ function renderTorahChoice() { // v248torah (Eli Nov 8 8:36 PM): ONE Torah area 
 }
 view.addEventListener('click', (e) => { const b = e.target.closest('[data-tgo]'); if (b) go(b.dataset.tgo); });
 
-// ---------- v114 (Eli 8:28 PM): 🕯️ לוויות · 🚌 באסן · ☀️ זמנים און וועטער (data: levayos.json, buses.json, weather_zmanim.json, made in the refresh) ----------
+// ---------- v114 (the user 8:28 PM): 🕯️ לוויות · 🚌 באסן · ☀️ זמנים און וועטער (data: levayos.json, buses.json, weather_zmanim.json, made in the refresh) ----------
 const xJ = {}; async function xLoad(f) { const c = xJ[f]; if (c && Date.now() - c.at < 300e3) return c.j; try { const j = await (await fetch('/data/' + f + '?t=' + Math.floor(Date.now() / 300e3))).json(); xJ[f] = { j, at: Date.now() }; return j; } catch (e) { return c ? c.j : null; } }
 
-// v214 (Eli Nov 4 2:47 PM): front page TOP line — Yiddish (Hebrew) date + English date + short weather; tap → זמנים און וועטער
+// v214 (the user Nov 4 2:47 PM): front page TOP line — Yiddish (Hebrew) date + English date + short weather; tap → זמנים און וועטער
 function todayLineText(w) {   // returns HTML (escaped parts); bdi keeps the English date whole in RTL
   let he = '';
   try { const p = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long' }).formatToParts(new Date()); const dn = +((p.find((x) => x.type === 'day') || {}).value || 0); const mn = ((p.find((x) => x.type === 'month') || {}).value || '').replace('חשוון', 'חשון').replace('סיוון', 'סיון').replace(/^ב/, '');
@@ -465,7 +465,7 @@ function wxShortOf(j) { const tw = (j && j.towns || []).find((x) => x.key === (j
   const fill = async () => { const el = document.getElementById('todayline'); if (!el) return; try { const w = wxShortOf(await xLoad('weather_zmanim.json')); if (w) el.innerHTML = todayLineText(w); } catch (e) {} };
   window.ShtetlTodayWx = fill; window.addEventListener('hashchange', () => setTimeout(fill, 300)); setTimeout(fill, 600); setInterval(fill, 600e3);
 })();
-// v217 (Eli picked "Today screen" 2:43 PM Nov 4; Tab's suggestion F): one ⭐ היינט page — date, weather, the next zmanim (72-min R"T),
+// v217 (the user picked "Today screen" 2:43 PM Nov 4; Tab's suggestion F): one ⭐ היינט page — date, weather, the next zmanim (72-min R"T),
 // Daf Yomi, top news, levayos and shiva today, quick links. Tap the date line on the front page to open it.
 let dafCache = null;
 async function dafToday() {
@@ -504,7 +504,7 @@ const LEV_TOWN_YI = { yerushalayim: 'ירושלים', jerusalem: 'ירושלים
 let LEVA = ''; /*v336ar*/
 function levTownYi(t) { const k = String(t || '').trim().toLowerCase(); return LEV_TOWN_YI[k] || t; }
 async function renderLev() {
-  // v178 (Eli 6:33 PM): ניחום אבלים is its own section next to לוויות — shiva notices from our levayos sources + א בליק (ahblick_nichum.json)
+  // v178 (the user 6:33 PM): ניחום אבלים is its own section next to לוויות — shiva notices from our levayos sources + א בליק (ahblick_nichum.json)
   const tab = route[1] === 'nichum' ? 'nichum' : 'lev';
   setHead(tab === 'nichum' ? L('🏠 ניחום אבלים', '🏠 Nichum aveilim') : L('🕯️ לוויות', '🕯️ Levayos')); view.innerHTML = '<div class="xbox"><div class="skel"></div></div>';
   const [j, ab] = await Promise.all([xLoad('levayos.json'), xLoad('ahblick_nichum.json').catch(() => null)]); if (route[0] !== 'lev') return;
@@ -533,7 +533,7 @@ view.addEventListener('click', (e) => { const b = e.target.closest('[data-levtab
 let busFrom = store.get('busfrom', 'וויליאמסבורג'); let busTo = store.get('busto', ''); let busDay = '';
 function busDayKey() { const d = new Date(); const w = d.getDay(); return w === 0 ? 'sun' : w === 4 ? 'thu' : w === 5 ? 'fri' : w === 6 ? 'motzei' : 'weekday'; }
 async function renderBus() {
-  setHead('🚌 טראנספארטאציע · Transportation'); /* v166 (Eli 1:38 PM): renamed from באסן, Yiddish + English both */ if (!view.querySelector('.xbox')) view.innerHTML = '<div class="xbox"><div class="skel"></div></div>';
+  setHead('🚌 טראנספארטאציע · Transportation'); /* v166 (the user 1:38 PM): renamed from באסן, Yiddish + English both */ if (!view.querySelector('.xbox')) view.innerHTML = '<div class="xbox"><div class="skel"></div></div>';
   const j = await xLoad('buses.json'); if (route[0] !== 'bus') return;
   const lines = (j && j.lines) || []; const DK = (j && j.day_keys) || {};
   const froms = [...new Set(lines.map((l) => l.from))]; if (!froms.includes(busFrom)) busFrom = froms[0] || '';
@@ -581,19 +581,19 @@ function renderHome() { // v5: four big boxes; everything else lives inside them
   const kl = data.listen && data.listen.items && data.listen.items[0];
   const isNew = kl && kl.d > kmSeen;
   const big = (h) => { if (homeHide.has('hub:' + h[0])) return ''; const hs = lang === 'yi' && HUBSUB[h[0]] ? `<small class="hs">${HUBSUB[h[0]]}</small>` : ''; return `<button class="hubbox hb2" data-hub="${h[0]}"><span class="hi">${h[3]}</span><span class="ht"><b>${L(h[1], h[2])}</b>${hs}</span></button>`; };
-  // v104 (Eli 7:47 "the whole app should only have boxes … nothing on top … the cleanest, most simple app"): home = ONLY the boxes, נייעס first
+  // v104 (the user 7:47 "the whole app should only have boxes … nothing on top … the cleanest, most simple app"): home = ONLY the boxes, נייעס first
   try { // v131 (B3): a gold date line under the gold wordmark — the day and the Hebrew date in letters
     const br = $('#brand'); let hd = $('#hdate'); if (br && !hd) { hd = document.createElement('small'); hd.id = 'hdate'; br.appendChild(hd); }
     if (hd) { const p = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long' }).formatToParts(new Date()); const dn = +((p.find((x) => x.type === 'day') || {}).value || 0); let mn = ((p.find((x) => x.type === 'month') || {}).value || '').replace('חשוון', 'חשון').replace('סיוון', 'סיון').replace(/^ב/, '');
       const G = (n) => { const o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל']; if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז'; const w = t[Math.floor(n / 10)] + o[n % 10]; return w.length > 1 ? w.slice(0, -1) + '״' + w.slice(-1) : w + '׳'; };
       hd.textContent = lang === 'en' ? new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date()) : (HDAYS[new Date().getDay()] + (dn ? ' · ' + G(dn) + ' ' + mn : '')); }
   } catch (e) {}
-  const ord = ['news', ...hubOrder.filter((k) => k !== 'sef' && k !== 'sid' && k !== 'news')]; // v-siddur (Eli Nov 8): no extra תפילה box — it is inside 📖 תורה
-  const frInst = window.SHTETL_FRIEND && !(matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? `<button class="frinst" id="frinst">📲 ${L('דאונלאודן די אפ', 'Install the app')}</button>` : ''; // v135 (Eli 11:24 PM): friends can install like him
-  // v180 (Eli Nov 2 10:09 + 10:14 PM "put in big, by the boxes … simple, friendly, much shorter"): one big banner among the boxes that opens the message box
-  const fb = `<button class="fbban" data-fbopen="1"><span class="fb-ic" aria-hidden="true">💡${ofUnread().length ? '<i class="ofdot" aria-hidden="true"></i>' : ''}</span><b>${L('האט איר א געדאנק? שרייבט אונז! 😊', 'Have an idea? Write to us! 😊')}</b><span class="fb-btn">✍️ ${L('שרייבט אונז', 'Write to us')}</span></button>`;
-  const boxes = ord.filter((k) => !HUB_OFF.includes(k)).map((k) => HUBS.find((h) => h[0] === k)).filter(Boolean).map((h) => big(h)).filter(Boolean); boxes.unshift(fb); // v181 (Eli Nov 2 11:01 PM "make it on top"): the ideas banner is the first thing on home
-  view.innerHTML = frInst + `<button class="todayline" id="todayline" data-tgo="today">${todayLineText()}</button><div id="ofrepslot">${ofHomeCard()}</div><div class="hgrid">${boxes.join('')}</div><p class="ver">שטעטעלע v${APPV}</p>`; setTimeout(() => window.ShtetlTodayWx && window.ShtetlTodayWx(), 30); // v137 (Eli 11:54 PM): the roundup box moved inside the נייעס page
+  const ord = ['news', ...hubOrder.filter((k) => k !== 'sef' && k !== 'sid' && k !== 'news')]; // v-siddur (the user Nov 8): no extra תפילה box — it is inside 📖 תורה
+  const frInst = window.SHTETL_FRIEND && !(matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? `<button class="frinst" id="frinst">📲 ${L('דאונלאודן די אפ', 'Install the app')}</button>` : ''; // v135 (the user 11:24 PM): friends can install like him
+  // v180 (the user Nov 2 10:09 + 10:14 PM "put in big, by the boxes … simple, friendly, much shorter"): one big banner among the boxes that opens the message box
+  const fb = ''; /* v350: hidden until the ideas box has a working destination (was /api/office) */
+  const boxes = ord.filter((k) => !HUB_OFF.includes(k)).map((k) => HUBS.find((h) => h[0] === k)).filter(Boolean).map((h) => big(h)).filter(Boolean); boxes.unshift(fb); // v181 (the user Nov 2 11:01 PM "make it on top"): the ideas banner is the first thing on home
+  view.innerHTML = frInst + `<button class="todayline" id="todayline" data-tgo="today">${todayLineText()}</button><div id="ofrepslot">${ofHomeCard()}</div><div class="hgrid">${boxes.join('')}</div><p class="ver">שטעטעלע v${APPV}</p>`; setTimeout(() => window.ShtetlTodayWx && window.ShtetlTodayWx(), 30); // v137 (the user 11:54 PM): the roundup box moved inside the נייעס page
 }
 view.addEventListener('click', (e) => { if (e.target.closest('[data-fbopen]')) { go('msg'); } });
 view.addEventListener('click', (e) => { const h = e.target.closest('[data-hub]'); if (h && h.dataset.hub === 'map') { openMap(); return; } if (h && h.dataset.hub === 'st') { location.href = '/statuses/'; return; } if (h && h.dataset.hub === 'all') { location.href = '/all/'; return; } if (h) go(['lev', 'bus', 'zw'].includes(h.dataset.hub) ? h.dataset.hub : h.dataset.hub === 'mus' ? 'm' : h.dataset.hub === 'more' ? 't' : h.dataset.hub === 'nums' ? 'nums' : h.dataset.hub === 'sef' ? 'sef' : h.dataset.hub === 'tor' ? 'torah' : h.dataset.hub === 'sim' ? 'simchas' : h.dataset.hub === 'sid' ? 'siddur' : h.dataset.hub === 'rec' ? 'rec' : h.dataset.hub === 'know' ? 'know' : h.dataset.hub === 'arb' ? 'arb' /*v254arb*/ : (HUB_API[h.dataset.hub] ? 'b/' : 'h/') + h.dataset.hub); });
@@ -603,8 +603,8 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 349;
-// ---------- v142 (Eli 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
+const APPV = 350;
+// ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
 function vdLoad(force) {
@@ -638,10 +638,10 @@ view.addEventListener('click', (e) => {
   const vq = vdList.slice(+c.dataset.vdi + 1).filter((y) => y && (y.vu || y.v)).map((y) => (y.vu ? { s: y.s, t: y.t, T: y.t, vu: y.vu, im: y.im } : { s: y.s, t: y.t, T: y.t, v: y.v, im: y.im })); /*v252n*/
   if (x.vu) playVideo({ s: x.s, t: x.t, T: x.t, vu: x.vu, im: x.im }, vq); else playVideo({ s: x.s, t: x.t, T: x.t, v: x.v, im: x.im }, vq);
 }, true);
-// ---------- v144 (Eli 7:28 AM Nov 2 "much more videos … all Jewish, Yiddish videos … make it per guy, his old videos too"): ווידעאס לויט מענטשן ----------
+// ---------- v144 (the user 7:28 AM Nov 2 "much more videos … all Jewish, Yiddish videos … make it per guy, his old videos too"): ווידעאס לויט מענטשן ----------
 // data: /data/vp/index.json (the people, small) + /data/vp/p/<k>.json (one person's whole channel, fetched only when opened) — made once a day by videos_people_make.py
 // pictures: only thumbnails the vision check answered a plain NO (it.p); everything else is a drawn title card. Plays only through YouTube's official nocookie embed.
-let VP = null; let VPat = 0; let vpCat = store.get('vpcat', 'all'); let vpLg = store.get('vplg', ''); /* v153 (Eli 8:54 AM): Yiddish ⇄ English videos both reachable from either app language */ let vpQ = ''; const VPC = {}; let vpCur = null; let vpShow = 60; let vpPQ = '';
+let VP = null; let VPat = 0; let vpCat = store.get('vpcat', 'all'); let vpLg = store.get('vplg', ''); /* v153 (the user 8:54 AM): Yiddish ⇄ English videos both reachable from either app language */ let vpQ = ''; const VPC = {}; let vpCur = null; let vpShow = 60; let vpPQ = '';
 const VPMUS = ['mus', 'chz']; // v166: what counts as 🎵 music on the Videos page
 function vpLoad() { if (VP && Date.now() - VPat < 30 * 60e3) return Promise.resolve(VP); return fetch('/data/vp/index.json?h=' + Math.floor(Date.now() / 36e5)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.people) { VP = j; VPat = Date.now(); } return VP; }).catch(() => VP); }
 function vpPerson(k) { if (VPC[k]) return Promise.resolve(VPC[k]); return fetch('/data/vp/p/' + encodeURIComponent(k) + '.json?h=' + Math.floor(Date.now() / 36e5)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items) { j.items = j.items.filter((x) => x && x.t && !BANNED.test(x.t) && !badYT.has(x.v)); VPC[k] = j; } return VPC[k] || null; }).catch(() => null); }
@@ -664,7 +664,7 @@ async function renderVPeople(chips) {
   await vpLoad(); if (!(route[0] === 'b' && route[1] === 'vid' && (route[2] || 'ppl') === 'ppl')) return;
   if (!VP) { view.innerHTML = `<div class="vdx">${chips}<p class="empty">${L('נאך נישטא — קוקט שפעטער', 'Nothing yet — check later')}</p></div>`; return; }
   const cats = [['all', '🎬', 'אלע', 'All'], ...(VP.cats || []).filter((c) => VP.people.some((p) => p.c === c[0]))];
-  // v166 (Eli 12:58 PM "I don't see that"): the whole count big at the top, a count on every language tab, and 🎵 music first and easy to find
+  // v166 (the user 12:58 PM "I don't see that"): the whole count big at the top, a count on every language tab, and 🎵 music first and easy to find
   const fmt = (n) => (n || 0).toLocaleString('en-US'); const vsum = (ps) => ps.reduce((s, p) => s + (p.cnt || 0), 0);
   const lgNow = vpLg || (lang === 'en' ? 'en' : 'yi'); const inLg = (p) => lgNow === 'all' || (p.lang || 'yi') === lgNow;
   const musAll = VP.people.filter((p) => VPMUS.includes(p.c)); const musLg = musAll.filter(inLg);
@@ -709,7 +709,7 @@ view.addEventListener('click', (e) => {
   if (e.target.closest('[data-vpmore]')) { e.preventDefault(); e.stopPropagation(); vpShow += 60; const g = document.getElementById('vpgrid'); if (g) g.innerHTML = vpGridHTML(); return; }
   const vi = e.target.closest('[data-vpi]'); if (vi && vpCur) { e.preventDefault(); e.stopPropagation(); const L0 = vpItemsShown(); const n0 = +vi.dataset.vpi; const x = L0[n0]; if (x) { navSet(L0, n0, vpOpen); vpOpen(x); } }
 }, true);
-// ---------- v142 (Eli 1:22 AM): "אלע נייעס" — every news item from all our sources in ONE list by time (roundup, Kol Mevaser written + voice + clips, stations, news videos), newest first, with its source ----------
+// ---------- v142 (the user 1:22 AM): "אלע נייעס" — every news item from all our sources in ONE list by time (roundup, Kol Mevaser written + voice + clips, stations, news videos), newest first, with its source ----------
 async function nbAllList0(D) {
   await Promise.all([ruLoad(), kmTxLoad(), vdLoad()]);
   const out = [];
@@ -724,7 +724,7 @@ async function nbAllList0(D) {
 }
 const NBALLIC = { ru: '🗞️', kmt: '📰', bul: '🔊', aud: '🎧', vid: '🎬', vid2: '🎬', read: '📝' };
 function nbAllHTML(list) { list.forEach((i) => yItem(i)); return `<div class="nb-all">${list.map((i, n) => `<button class="nu na" data-ni="${n}"><span class="nu-p">${nbPic(i)}</span><small dir="ltr">${hhm(i.d)}</small><b dir="rtl">${NBALLIC[i._k] || '📝'} ${esc(String(i.T).replace(/^🔊\s*/, ''))}</b><i class="na-s">${L('מקור', 'Source')}: ${esc(i._src || '')}</i></button>`).join('')}</div>`; }
-// ---------- v135 (Eli 11:07 + 11:09 PM): "נייעס איבערבליק" — every half hour one box with all stations' news, Yiddish main + English toggle, one story once (all its sources), checked pictures only ----------
+// ---------- v135 (the user 11:07 + 11:09 PM): "נייעס איבערבליק" — every half hour one box with all stations' news, Yiddish main + English toggle, one story once (all its sources), checked pictures only ----------
 let RU = null; let ruLang = store.get('rulang', lang === 'en' ? 'en' : 'yi'); let ruAll = false;
 const RUCAT = { world: ['וועלט · אמעריקע', 'World · US'], israel: ['ארץ ישראל', 'Israel'], jewish: ['אידישע וועלט', 'Jewish world'], ny: ['ניו יארק · לאקאל', 'New York · local'] };
 function ruTime(iso) { try { return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).format(new Date(iso)); } catch (e) { return ''; } }
@@ -734,14 +734,14 @@ function ruLoad(force) {
   return fetch('/data/roundup.json?t=' + Math.floor(Date.now() / 60e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && (j.items_yi || j.items_en)) { j._t = Date.now(); RU = j; } return RU; }).catch(() => RU);
 }
 function ruHead(b) { if (b.h) return yfix(b.h); const m = yfix(String(b.t || '').split(/(?<=[.!?])\s/)[0]); return cutW(m, 70); } // v180: our own spelling pass, and no word cut in half
-function firstLine(t, head) { // v149 (Eli 8:38 AM): under every headline ONE short opening sentence, like the Yiddish24 site
+function firstLine(t, head) { // v149 (the user 8:38 AM): under every headline ONE short opening sentence, like the Yiddish24 site
   let x = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (!x) return '';
   const h = String(head || '').replace(/\s+/g, ' ').trim(); if (h && x.startsWith(h)) x = x.slice(h.length).replace(/^[\s:.\-–—]+/, '');
   const m = x.match(/^(.{25,}?[.!?։׃])(\s|$)/); let f = m ? m[1] : x;
   if (f.length > 130) { f = f.slice(0, 125); f = f.slice(0, Math.max(f.lastIndexOf(' '), 80)) + '…'; }
   return f.length >= 12 && f !== h ? f : '';
 }
-function ruList(r, lim) { // v142 (Eli 1:10 AM "set it up the same way like Kol Mevaser, like a bulletin"): short numbered headlines, each with its time; tap = its sentences
+function ruList(r, lim) { // v142 (the user 1:10 AM "set it up the same way like Kol Mevaser, like a bulletin"): short numbered headlines, each with its time; tap = its sentences
   const en = ruLang === 'en'; const arr = ((en ? r.items_en : r.items_yi) || []).filter((b) => b && b.t && !(typeof BANNED !== 'undefined' && BANNED.test(b.t)));
   return arr.slice(0, lim || arr.length).map((b, n) => {
     const src = (b.s || []).join(', '); const cat = RUCAT[b.c] ? RUCAT[b.c][en ? 1 : 0] : '';
@@ -755,7 +755,7 @@ function ruList(r, lim) { // v142 (Eli 1:10 AM "set it up the same way like Kol 
 }
 let RUA = null; // v142: the spoken bulletin of this roundup (data/roundup_audio.json — a man's voice reading our own Yiddish); no audio = no button
 function ruaLoad() { return fetch('/data/roundup_audio.json?t=' + Math.floor(Date.now() / 60e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { RUA = j && j.u ? j : null; return RUA; }).catch(() => RUA); }
-function ruaOk() { return !!(RU && RUA && RUA.u && RUA.lang === 'en' && ruLang === 'en'); } // v176 (audit): no version match needed — the last good English readout plays until the new one is made (it is made before publish now) // v175 (Eli 4:39 PM): NO generated Yiddish speech — only the English readout (two male anchors), only on the English roundup
+function ruaOk() { return !!(RU && RUA && RUA.u && RUA.lang === 'en' && ruLang === 'en'); } // v176 (audit): no version match needed — the last good English readout plays until the new one is made (it is made before publish now) // v175 (the user 4:39 PM): NO generated Yiddish speech — only the English readout (two male anchors), only on the English roundup
 function ruaBtn() { return ruaOk() ? `<button class="ru-hear" data-ruhear="1">🎧 Listen${RUA.dur ? ` <small>${mmss(RUA.dur)}</small>` : ''}</button>` : ''; }
 function ruHear() { if (!ruaOk()) return; playAudio({ s: 'ru', k: 1, t: 'News roundup · ' + ruTime(RUA.for || RU.updated), a: RUA.u }, -1); try { $('#asrc').textContent = 'Shtetl · News roundup'; } catch (e) {} }
 function ruRender() {
@@ -796,17 +796,17 @@ setInterval(() => { if (document.visibilityState === 'visible' && document.getEl
 const HUBSUB = {"st": "היימישע סטאטוסן · קריעיטארס", "news": "בולעטין · לייענען · הערן", "map": "כשר׳ע ערטער · שולן · וועגן", "sim": "שידוכים · חתונות · בר מצוה", "int": "היסטאריע · ווידעאס · שמועסן", "vid": "נייעס · מוזיק · שמחות · שיעורים", "tor": "שיעורים · מעשיות", "sid": "סידור · תהלים", "sef": "ספרים צום לערנען", "mus": "ראדיא · זינגער · לידער", "nums": "וויכטיגע נומערן", "zw": "היינט · שבת", "lev": "לוויות · ניחום אבלים", "rec": "קאכן · באקן · שבת · יום טוב", "arb": "ענגליש · שפאניש · פראפעשנס · זוכן ארבעט · רעזומע", /*v254arb*/ "know": "היסטאריע · ווי אזוי עס ארבעט · סייענס", "bus": "צייטן · ראוטס", "map": "שולן · מקוואות · געשעפטן", "more": "כלים · לוח · סעטינגס"}; // v121: a small line under each box name
 const HUBS = [
   ['news', 'נייעס', 'News', '📰', '#e3ecfb'],
-  ['map', 'אידישע מעפ', 'Jewish Map', '🗺️', '#e3f6ef'], // v171: short title (was cut off) · v168 (Eli asked 3 times): opens /map/
+  ['map', 'אידישע מעפ', 'Jewish Map', '🗺️', '#e3f6ef'], // v171: short title (was cut off) · v168 (the user asked 3 times): opens /map/
   ['sim', 'מזל טוב', 'Mazel Tov', '🎉', '#fdf1d0'],
   ['int', 'אינטערעסאנט', 'Interesting', '🏛️', '#efe4fb'],
-  ['know', 'וויסן', 'Knowledge', '🧠', '#e3ecfb'], // v217 (Eli Nov 4 1:33/1:39/4:07 PM): history + how it works + science
+  ['know', 'וויסן', 'Knowledge', '🧠', '#e3ecfb'], // v217 (the user Nov 4 1:33/1:39/4:07 PM): history + how it works + science
   ['vid', 'ווידעאס', 'Videos', '🎬', '#fbe3e3'],
   ['tor', 'תורה', 'Torah', '📖', '#fdeccf'],
   ['sid', 'תפילה', 'Tefillah', '🙏', '#e3ecfb'],
   ['sef', 'ספרים', 'Seforim', '📚', '#efe6d4'],
   ['mus', 'מוזיק', 'Music', '🎵', '#e3f6ef'],
-  ['rec', 'קאכבוך', 'Recipe book', '🍲', '#fde9d9'], // v216 (Eli Nov 4 6:44 PM): the kosher recipe book
-  ['arb', 'ארבעט', 'Work', '💼', '#e3ecfb'], /*v254arb*/ // v254 (Eli Nov 8 9:41 PM): everything about work
+  ['rec', 'קאכבוך', 'Recipe book', '🍲', '#fde9d9'], // v216 (the user Nov 4 6:44 PM): the kosher recipe book
+  ['arb', 'ארבעט', 'Work', '💼', '#e3ecfb'], /*v254arb*/ // v254 (the user Nov 8 9:41 PM): everything about work
   ['nums', 'נומערן', 'Numbers', '📞', '#fde2e2'],
   ['zw', 'זמנים און וועטער', 'Zmanim & weather', '☀️', '#fdf1d0'],
   ['lev', 'ניחום אבלים', 'Nichum aveilim', '🕯️', '#ece9f3'],
@@ -819,14 +819,14 @@ const HUBS = [
 const SINGER_IMG = {"mus_en_shapiro": "https://lh3.googleusercontent.com/cKDB4Ojfyc-v4cQQBBSK9EUFNJa7IO3FBBRLaENJ6u_0-3TODSDA20QlBC8gnFnDXaW-366VnN_3O3Fv=w1920-h800-p-l90-rj","mus_en_gabay": "https://yt3.googleusercontent.com/FvnkKSkxixLovnONvpg04_QrDejfofHVyph-oEWlb7eCdpFqnBbAcLrQlFywTJ-DNo0f8k5rzgNBGJg=w2880-h1200-p-l90-rj","mus_en_goldwag": "https://lh3.googleusercontent.com/YlqXvHh00vX4GXvbjyRfn2KTjyk09x6UZw1xLWF9dq2XS2BlAKJR7Hv2UVyhdYdboj6yHnnVFFeIvvk=w2880-h1200-p-l90-rj","mus_en_weber": "https://lh3.googleusercontent.com/8NA6aDRqgiO8rYfu95M6yEc9TTjfeK8adpjfBTpEVcwtuev6CjPGq8lqKQGJVmyIrUkL7AmObOhyJOcM=w2880-h1200-p-l90-rj","mus_en_newcomb": "https://yt3.googleusercontent.com/cTU89sHl6gJu_VcsQhUfxKkVMbIeLpAlmVOnMv0QM2tPdsdpDw6aRBCKSW-vfU160mvqrcFoiU6VMAg=w2880-h1200-p-l90-rj","mus_en_rotenberg": "https://yt3.ggpht.com/ytc/AIdro_nUXRKBadMWsWAh1tE7bjdsJTL0FpvOBs93W2Tt8VU=w720-h300-l90-rj-dcoWSCrSkI","mus_en_pruzansky": "https://yt3.googleusercontent.com/VqR2DjLiyAdPj1-JaNwdlbQvmWsNag6SVsr1lwtgHzp8_EaLkE7pQZu2oKkDcbC884ONUt6vAQAmK0w=w2880-h1200-p-l90-rj","mus_en_gertner": "https://yt3.googleusercontent.com/rxOCbM7EGwXsIC8oxbXQfv7NcA9HC0B1gxjSrzgMTKoAp62UUDpYLf-_pyjOvGAxGx0njqZP=w682-h284-l90-rj-dcIYaSC64H","mus_en_yeedle": "https://yt3.googleusercontent.com/OeW_bTaWJI7xwzNqKB64ocYbjwQjmmhqjH_Ycy6yRlzgQAjshxbZ9Jojq_UUk48Qqirw00ZNseFEyA=w2880-h1200-p-l90-rj","mus_en_marcus": "https://yt3.googleusercontent.com/iMxRjA1WmCCoUk21bQH5H6hkc4bLvQAY2lxypabuCWKC29zR9WcxfHexH48LWpEBoyIZelol6-JCy-Uk=w2880-h1200-p-l90-rj", "mus_motty": "https://yt3.googleusercontent.com/fO474SI9aOCPz1TzVe6ja3ER9vP4s8qp7Ng4pvbDnQFpxZnMc_ZwUiHz9RLvoj3uZuRP_tFBYw=s176-c-k-c0x00ffffff-no-rj", "mus_lemmer": "https://yt3.googleusercontent.com/-Wu908QVOnto8AzTiUM7351wGSiAcfnc9jN_9peCUt9iUdeWesbJCSfeFRGY9UfPywKoj0ZTtA=s176-c-k-c0x00ffffff-no-rj", "mus_mbd": "https://yt3.googleusercontent.com/UJL9fa-heAnpDVOMuoGOQVwpbIL7bXoAksRZkM1zQTMbM8ujOVhvRK30fmjCsmBHTOD-KdXtgg=s176-c-k-c0x00ffffff-no-rj", "mus_taussig": "https://yt3.googleusercontent.com/DHn7I3Qfg92IsplQcBTR5F4r6kyvQbFuAy6GB-NY4GYVtv4vHjkWTVg44FylMu0eJcV3Q9G8fgc=s176-c-k-c0x00ffffff-no-rj", "mus_taussig_t": "https://yt3.googleusercontent.com/8LOP7W1pxluQVKFuYOkShg-kSvCAS41bpaF7ebb5TnGILVs_kNBDWie9UdKeAPX8Jglj8JrHWzQ=s176-c-k-c0x00ffffff-no-rj", "mus_ygreen": "https://yt3.googleusercontent.com/ytc/AIdro_kw4M1tNiTo4ZorPI30dY2HOS8qp-hnupHB5EkkCzzOug=s176-c-k-c0x00ffffff-no-rj", "mus_freilach": "https://yt3.googleusercontent.com/ytc/AIdro_koE3BVo4ppZCS0XzuPAGUvw3yO6QBOD28mJPx6R_KBWFA=s176-c-k-c0x00ffffff-no-rj", "mus_shira": "https://yt3.googleusercontent.com/R_iFlg5qsajM50gD40O4pUzJa5bH672Y7IQfRigfIHlfb4FvqIaEelFucJCCtB6YHISMcLIrY88=s176-c-k-c0x00ffffff-no-rj", "mus_malchus": "https://yt3.googleusercontent.com/h0NaFcWAXUjjuWe8KUEWS2OlLX-VOxBqCl-9ABhSNBgxzH8GBQNOd47B2P1_X3RKnwgg1lOIaZk=s176-c-k-c0x00ffffff-no-rj", "mus_yedidim": "https://yt3.googleusercontent.com/7B6u2TCjra17GVpZD8AqYWQ8ftjW_u5Wcv54aDe5UY4gGJrOKCyTLapTuv1V4GHm1rMK-_XKQw=s176-c-k-c0x00ffffff-no-rj", "mus_pinny": "https://yt3.googleusercontent.com/ytc/AIdro_n0HFZ7DfsjOGxkZ54W7U_bGriiLkB3t594bqZYlhoNH6M=s176-c-k-c0x00ffffff-no-rj", "mus_ungar": "https://yt3.googleusercontent.com/ahXhP_ND6w3CeL_YuYy7-IvhuAVggKPDd24Hzp8f8EBKA6H24OoVySpJ7snocIDKxSRcVIE=s176-c-k-c0x00ffffff-no-rj", "mus_yklein": "https://yt3.googleusercontent.com/HPLrUm_cUOTOpsjxoCivbuppWuhRZRKz-fNXOLaaUEwgEwxkGrVXh-9lJjmdJ3Fut7MeLFXj5A=s176-c-k-c0x00ffffff-no-rj", "mus_honig": "https://yt3.googleusercontent.com/otYhKENsYxT0-TApnYT-13zY543bJWlliQnRYeN4Kl8J8OXqgna2DR_ta3BQnah_d0EZPzb24g=s176-c-k-c0x00ffffff-no-rj", "mus_blevine": "https://yt3.googleusercontent.com/-rBBu01TdMwfzwUNxmRkqKLYtWeXcoH6RVbuYqv22zoBjxvwAONsmg6zy9fiGAIP2kUejHEwtA=s176-c-k-c0x00ffffff-no-rj", "mus_kalish": "https://yt3.googleusercontent.com/5FPMN7iO0aOga1VA7xtgIOIzr3mo1_D-7OzOmzcge801XpKlL608hQGdFxRC8YHgOscijbrhIg=s176-c-k-c0x00ffffff-no-rj", "mus_schnitzler": "https://yt3.googleusercontent.com/pR_wk0CW-vLcPPBLsKaDFwEkTcC94P-jj03OlofyA7h4MssbdmtI05wKU1NqUO3f41NTcb4YSQ=s176-c-k-c0x00ffffff-no-rj", "mus_leiner": "https://yt3.googleusercontent.com/1bUGvzC9Hy3iMjMWoQdC8_P8zkQhCUEp8e3pz59d4w5HFbJNBHfC0OL-I0qrLX5vjicLcEZ5tfE=s176-c-k-c0x00ffffff-no-rj", "mus_ohad": "https://yt3.googleusercontent.com/ARrp5li3qQHgS2_l4kwDPi4GdN86l10HoXCNi-uD69lzc0GVs3_IUyylMHJV5rFu8QWmrwJk=s176-c-k-c0x00ffffff-no-rj", "mus_falkowitz": "https://yt3.googleusercontent.com/lqfEFc1_gL5on1GMaTnYwgTlfBhavfZXmVS4bI_lv7lTBrKr8uSUagN0Cc4MtT-aTI31Q0YHukE=s176-c-k-c0x00ffffff-no-rj", "mus_amschwartz": "https://yt3.googleusercontent.com/lL6peXPXnDJuwTn9lXCrhz7yx7oLV9pXQ0ztfZCvNjzSu9PslWSdbksuC1EgJmKyg-oQPMNI=s176-c-k-c0x00ffffff-no-rj", "mus_ilowitz": "https://yt3.googleusercontent.com/zBEi5MmgXiwLR38YJd2y2XJxR9DXS6Iw9YWgOgN1TOo3_LbJm9iKWMGd56S8ShATR0yqHgHKPw=s176-c-k-c0x00ffffff-no-rj", "mus_shtendig": "https://yt3.googleusercontent.com/K0-DC0ebrpBaafoHdlQsYUF1s5DmzuNh6f7yOdO4OZJZwodT2dNbPZUSLQO3OglLAoyyNIqq=s176-c-k-c0x00ffffff-no-rj", "mus_daskal": "https://yt3.googleusercontent.com/XqFTRsqqFBi5sANbRhZc1Q6SXGovGiI6fOCBTajGH-JKRRkyf17k20V5LkkpHQdWzONLLPlW=s176-c-k-c0x00ffffff-no-rj", "mus_ssimcha": "https://yt3.googleusercontent.com/9fFBORtiK2emPAOmNl4Sn13Wi7Xmq4GIHNb34W0wM0_mSPDwABAAoLT9UMdKg8J4UTXQmSWfPA=s176-c-k-c0x00ffffff-no-rj", "mus_lev": "https://yt3.googleusercontent.com/rYI6WxMdth9yZmj7vZY6e3fTWXoqj13R68USrDcv_0-CWIwAEEVu6OkI-Yq4LskflbpYh75oow=s176-c-k-c0x00ffffff-no-rj", "mus_mezamrim": "https://yt3.googleusercontent.com/wgXYTm2_x1TzXEaTkZ1nJYQ7bI_sOAtOcUcOlimyaxcMBrt5K0qEvuQM556BV3l2PEyuE3SHZh8=s176-c-k-c0x00ffffff-no-rj", "mus_pirchei_ldn": "https://yt3.googleusercontent.com/WR7xQmFXpYZaTfXNfH4wgba7_Iq_FG1d6QOLxkV2BsBgiILPJpHFtOCOcCboZxn0h4Kb7CCa=s176-c-k-c0x00ffffff-no-rj", "mus_mbc": "https://yt3.googleusercontent.com/fPukId8TrC9ltem75SkMPkCuw3XQ6XNxhNG1vMrByOM3LWir86dfqTiqcWeg--1vOfA4bstL=s176-c-k-c0x00ffffff-no-rj"};
 // 24-hour music streams (free public mp3 streams from Kol Mevaser / Yiddish24's music service)
 const RADIO = [{"k": "y24live1", "y": "אלגעמיינע קאלעקשאן", "u": "https://music.y24.app/1"}, {"k": "y24live7", "y": "אידישע ניגונים קאלעקשאן", "u": "https://music.y24.app/7"}, {"k": "y24live9", "y": "קומזיץ קאלעקשאן", "u": "https://music.y24.app/9"}, {"k": "y24live37", "y": "לעבעדיג קאלעקשאן", "u": "https://music2.y24.app/37"}, {"k": "y24live8", "y": "חתונה פרייליך קאלעקשאן", "u": "https://music.y24.app/8"}, {"k": "y24live10", "y": "חתונה צווייטע טאנץ קאלעקשאן", "u": "https://music.y24.app/10"}, {"k": "y24live55", "y": "טאנץ קאלעקשאן", "u": "https://music2.y24.app/55"}, {"k": "y24live54", "y": "מארש קאלעקשאן", "u": "https://music2.y24.app/54"}, {"k": "y24live11", "y": "רואיגע / שטילע מוזיק", "u": "https://music.y24.app/11"}, {"k": "y24live2", "y": "שבת קאלעקשאן", "u": "https://music.y24.app/2"}, {"k": "y24live6", "y": "מוצאי שבת קאלעקשאן", "u": "https://music.y24.app/6"}, {"k": "y24live3", "y": "נגינה אן מוזיק", "u": "https://music.y24.app/3"}, {"k": "y24live5", "y": "חזנות קאלעקשאן", "u": "https://music.y24.app/5"}, {"k": "y24live16", "y": "ימים נוראים", "u": "https://music.y24.app/16"}, {"k": "y24live17", "y": "סוכות", "u": "https://music.y24.app/17"}, {"k": "y24live4", "y": "חנוכה קאלעקשאן", "u": "https://music.y24.app/4"}, {"k": "y24live12", "y": "פורים קאלעקשאן", "u": "https://music.y24.app/12"}, {"k": "y24live13", "y": "פסח קאלעקשאן", "u": "https://music.y24.app/13"}, {"k": "y24live14", "y": "ל״ג בעומר", "u": "https://music.y24.app/14"}, {"k": "y24live19", "y": "שבועות", "u": "https://music.y24.app/19"}, {"k": "y24live31", "y": "באבוב", "u": "https://music2.y24.app/31"}, {"k": "y24live28", "y": "בעלזא", "u": "https://music2.y24.app/28"}, {"k": "y24live29", "y": "וויזניץ", "u": "https://music2.y24.app/29"}, {"k": "y24live33", "y": "מוד׳זיץ", "u": "https://music2.y24.app/33"}, {"k": "y24live35", "y": "סאטמאר", "u": "https://music2.y24.app/35"}, {"k": "y24live30", "y": "סקולען", "u": "https://music2.y24.app/30"}, {"k": "y24live27", "y": "לחיים", "u": "https://music2.y24.app/27"}, {"k": "y24live41", "y": "אביש בראדט", "u": "https://music2.y24.app/41"}, {"k": "y24live21", "y": "אברהם פריעד", "u": "https://music.y24.app/21"}, {"k": "y24live47", "y": "אהר'לה סאמעט", "u": "https://music2.y24.app/47"}, {"k": "y24live25", "y": "אייזיק האניג", "u": "https://music.y24.app/25"}, {"k": "y24live32", "y": "בנציון שענקער", "u": "https://music2.y24.app/32"}, {"k": "y24live42", "y": "בערי וועבער", "u": "https://music2.y24.app/42"}, {"k": "y24live43", "y": "ברוך לוין", "u": "https://music2.y24.app/43"}, {"k": "y24live48", "y": "דודי קאליש", "u": "https://music2.y24.app/48"}, {"k": "y24live53", "y": "זאנוויל וויינבערגער", "u": "https://music2.y24.app/53"}, {"k": "y24live49", "y": "יהודה גרין", "u": "https://music2.y24.app/49"}, {"k": "y24live56", "y": "יואלי קליין", "u": "https://music2.y24.app/56"}, {"k": "y24live50", "y": "יעקב דאסקאל", "u": "https://music2.y24.app/50"}, {"k": "y24live1054", "y": "יעקב שוואקי", "u": "https://music.y24.app/1054"}, {"k": "y24live44", "y": "ישראל ווערדיגער", "u": "https://music2.y24.app/44"}, {"k": "y24live57", "y": "לוי פאלקאוויטש", "u": "https://music2.y24.app/57"}, {"k": "y24live34", "y": "מאטי אילאוויטש", "u": "https://music2.y24.app/34"}, {"k": "y24live51", "y": "מוטי שטיינמעץ", "u": "https://music2.y24.app/51"}, {"k": "y24live23", "y": "מיכאל שניצלער", "u": "https://music.y24.app/23"}, {"k": "y24live20", "y": "מרדכי בן דוד", "u": "https://music.y24.app/20"}, {"k": "y24live24", "y": "משה גאלדמאן", "u": "https://music.y24.app/24"}, {"k": "y24live45", "y": "שלומי גערטנער", "u": "https://music2.y24.app/45"}, {"k": "y24live52", "y": "שלומי דאסקאל", "u": "https://music2.y24.app/52"}, {"k": "y24live46", "y": "שמחה ליינר", "u": "https://music2.y24.app/46"}, {"k": "y24live58", "y": "שמילי אונגר", "u": "https://music2.y24.app/58"}, {"k": "y24live1058", "y": "וואקאליש", "u": "https://music.y24.app/1058"}, {"k": "y24live1057", "y": "מארש וואלס", "u": "https://music.y24.app/1057"}, {"k": "y24live1056", "y": "ווארעם", "u": "https://music.y24.app/1056"}, {"k": "y24live1055", "y": "לעבעדיג", "u": "https://music.y24.app/1055"}];
-// v218 (Eli 1:41 PM Nov 4): boxes the owner turned off on the owner page are hidden from home (kept on the phone for offline)
+// v218 (the user 1:41 PM Nov 4): boxes the owner turned off on the owner page are hidden from home (kept on the phone for offline)
 let HUB_OFF = store.get('huboff', []);
 setTimeout(() => { fetch('/api/flags', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { if (!j || !Array.isArray(j.hide)) return; const ch = JSON.stringify(j.hide) !== JSON.stringify(HUB_OFF); HUB_OFF = j.hide; store.set('huboff', HUB_OFF); if (ch && !route[0]) render(true); }).catch(() => {}); }, 1200);
 let hubOrder = store.get('hubord', HUBS.map((h) => h[0])); ['st','all'].forEach((x) => { if (!hubOrder.includes(x)) { const m = hubOrder.indexOf('more'); hubOrder.splice(m < 0 ? hubOrder.length : m, 0, x); } }); if (!hubOrder.includes('rec')) hubOrder.splice(Math.max(0, hubOrder.indexOf('mus') + 1), 0, 'rec'); if (!hubOrder.includes('know')) hubOrder.splice(Math.max(0, hubOrder.indexOf('int') + 1), 0, 'know'); if (!hubOrder.includes('arb')) hubOrder.splice(Math.max(0, hubOrder.indexOf('know') + 1), 0, 'arb'); /*v254arb*/ // v216/v217 if (!hubOrder.includes('map')) hubOrder.splice(Math.max(0, hubOrder.indexOf('news') + 1), 0, 'map'); // v168: the map high up for everyone if (!hubOrder.includes('sim')) { const ni = hubOrder.indexOf('news'); hubOrder.splice(ni >= 0 ? ni + 1 : 0, 0, 'sim'); } hubOrder = hubOrder.filter((k) => k !== 'sip'); if (!hubOrder.includes('sid')) { const ti = hubOrder.indexOf('tor'); hubOrder.splice(ti >= 0 ? ti + 1 : hubOrder.length, 0, 'sid'); } if (!hubOrder.includes('sef')) { const ti = hubOrder.indexOf('tor'); hubOrder.splice(ti >= 0 ? ti + 1 : hubOrder.length, 0, 'sef'); } HUBS.forEach((h) => { if (!hubOrder.includes(h[0])) { const mi = hubOrder.indexOf('more'); hubOrder.splice(mi >= 0 ? mi : hubOrder.length, 0, h[0]); } });
-// v66 (Eli 5:15 "one box for shiurim and one box for sipurim"): stories / maasos get their own box; the Torah box keeps shiurim only
+// v66 (the user 5:15 "one box for shiurim and one box for sipurim"): stories / maasos get their own box; the Torah box keeps shiurim only
 const SIPKEYS = ['kmtaam', 'kmzichr', 'y24s163', 'y24s204', 'tae977'];
 const STORYRX = /מעשה|מעשי(?:ות|ה)|מעשיות|סיפור|ספורי|סיפורי|ערציילונג|דערציילונג|זכרונות|\bstor(?:y|ies)\b|\btales?\b|maaseh|maasos|sipur/i;
-const isSipSrc = (k) => false; // v77: stories are back in תורה/אינטערעסאנט (Eli meant ספרים, not סיפורים)
+const isSipSrc = (k) => false; // v77: stories are back in תורה/אינטערעסאנט (the user meant ספרים, not סיפורים)
 const isSipSrc0 = (k) => { if (SIPKEYS.includes(k)) return true; const s = (typeof sources !== 'undefined' && sources[k]) || {}; return !!(s.n || s.y) && STORYRX.test((s.n || '') + ' ' + (s.y || '')) && !/^(abl|simcha)$/.test(k); };
 const isStory = (i) => false;
 const isStory0 = (i) => isSipSrc(i.s) || (STORYRX.test((i.T || '') + ' ' + (i.t || '')) && !/שיעור|shiur|הלכה|halach|דף |daf /i.test((i.T || '') + ' ' + (i.t || '')));
@@ -873,7 +873,7 @@ function hubTiles0(h) {
     ...srcTiles(['history']).filter((x) => SRC(x.t.slice(4)).type !== 'yt' && !/v/.test(SRC(x.t.slice(4)).media || '')).map((x) => ({ ...x, ic: SRC(x.t.slice(4)).type === 'rss' ? '🎧' : '🏛️' })),
     { h: ['אינטערעסאנט', 'Interesting'] },
     T('box:tech', 'טעכנאלאגיע', 'Tech', '💻'), ...(lang === 'en' ? [T('box:sci', 'וויסנשאפט', 'How it works', '✈️')] : []),
-    // v142 (Eli 1:13 AM "everything that is in videos now, put it in אינטערעסאנט"): the old videos box, whole
+    // v142 (the user 1:13 AM "everything that is in videos now, put it in אינטערעסאנט"): the old videos box, whole
     { h: ['🎬 ווידעאס און שמועסן', '🎬 Videos & podcasts'] },
     T('box:video', 'אלע ווידעאס', 'All videos', '🎬'), T('box:pod', 'אלע שמועסן', 'All podcasts', '🎙️'), T('go:b/ivid/people', 'אלע טשענעלס', 'All channels', '📺'),
     T('src:y24s', 'קול מבשר · שמועסן און אינטערוויוס', 'Kol Mevaser · talks & interviews', '🎙️'), // v144: moved off the news page
@@ -909,7 +909,7 @@ function hubTiles0(h) {
       { h: ['🎧 שיעורים צום הערן', '🎧 Shiurim to listen'] },
       T('box:daf', 'גמרא · ר׳ אברהם שלמה יאווא', "Gemara · R' A. S. Yavo", '📚'), T('box:chok', 'חק לישראל', "Chok L'Yisroel", '📜'), T('src:chokpod', "חק לר' יואל", "Chok L'Reb Yoel", '🎙️'), ...md('a'),
       ...(lang === 'yi' ? [{ h: ['📘 חומש מיט רש״י — שיעורים אויף די פרשה (' + (curParsha() || '') + ')', '📘 Chumash & Rashi shiurim'] }, ...CHUMASH_TA.filter((x) => srcLive(x[0])).map((x) => T('chu:' + x[0], x[1], x[2], '📘'))] : []),
-      { h: ['⚖️ דיין', '⚖️ Dayan'] }, T('ask:', 'דיין — פרעגט א שאלה', 'Dayan — ask a question', '⚖️'),   // v214: the דיין box (Eli Nov 4)
+      { h: ['⚖️ דיין', '⚖️ Dayan'] }, T('ask:', 'דיין — פרעגט א שאלה', 'Dayan — ask a question', '⚖️'),   // v214: the דיין box (the user Nov 4)
       { h: ['🎬 שיעורים צום זען', '🎬 Shiurim to watch'] },
       T('box:chok', 'חק לישראל (ווידעא)', "Chok (video)", '📜'), ...md('v'),
       { h: ['📚 ספרים', '📚 Seforim'] },
@@ -971,12 +971,12 @@ function openKnow(parts) { // v217: the knowledge section (history, how it works
   window.REC_V = APPV; loadKnow().then((K) => { if (route[0] === 'know') K.route(parts, { view, lang, L, esc, setHead, go: (p) => go(p) }); }).catch(() => { view.innerHTML = `<div class="empty">${L('עס האט זיך נישט געלאדן, פרובירט נאכאמאל', 'Could not load, try again')}</div>`; });
 }
 let recMod = null; function loadRecipes() { if (recMod) return recMod; recMod = new Promise((res, rej) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/recipes/recipes.css?v=' + APPV; document.head.appendChild(c); const s = document.createElement('script'); s.src = '/recipes/recipes.js?v=' + APPV; s.onload = () => (window.ShtetlRecipes ? res(window.ShtetlRecipes) : rej(new Error('no module'))); s.onerror = (e) => { recMod = null; rej(e); }; document.head.appendChild(s); }); return recMod; }
-function openRecipes(parts) { // v216 (Eli Nov 4 6:44–10:25 PM): the kosher recipe book — its own module, loaded on first use
+function openRecipes(parts) { // v216 (the user Nov 4 6:44–10:25 PM): the kosher recipe book — its own module, loaded on first use
   setHead(L('🍲 קאכבוך', '🍲 Recipe book')); if (!window.ShtetlRecipes) view.innerHTML = '<div class="skel"></div>'.repeat(4);
   window.REC_V = APPV; loadRecipes().then((R) => { if (route[0] === 'rec') R.route(parts, { view, lang, L, esc, setHead, go: (p) => go(p) }); }).catch(() => { view.innerHTML = `<div class="empty">${L('עס האט זיך נישט געלאדן, פרובירט נאכאמאל', 'Could not load, try again')}</div>`; });
 }
 let arbMod = null; function loadArbet() { if (arbMod) return arbMod; arbMod = new Promise((res, rej) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/arbet/arbet.css?v=' + APPV; document.head.appendChild(c); const s = document.createElement('script'); s.src = '/arbet/arbet.js?v=' + APPV; s.onload = () => (window.ShtetlArbet ? res(window.ShtetlArbet) : rej(new Error('no module'))); s.onerror = (e) => { arbMod = null; rej(e); }; document.head.appendChild(s); }); return arbMod; } /*v254arb*/
-function openArbet(parts) { /*v254arb*/ // v254 (Eli Nov 8 9:41 PM): 💼 ארבעט — English, Spanish, every trade A to Z, job board, resume + which job fits (own module, loaded on first use)
+function openArbet(parts) { /*v254arb*/ // v254 (the user Nov 8 9:41 PM): 💼 ארבעט — English, Spanish, every trade A to Z, job board, resume + which job fits (own module, loaded on first use)
   setHead(L('💼 ארבעט', '💼 Work')); if (!window.ShtetlArbet) view.innerHTML = '<div class="skel"></div>'.repeat(4);
   window.REC_V = APPV; loadArbet().then((A) => { if (route[0] === 'arb') A.route(parts, { view, lang, L, esc, setHead, go: (p) => go(p.join('/')) }); }).catch(() => { view.innerHTML = `<div class="empty">${L('עס האט זיך נישט געלאדן, פרובירט נאכאמאל', 'Could not load, try again')}</div>`; });
 }
@@ -1031,7 +1031,7 @@ view.addEventListener('click', (e) => { if (route[0] !== 'h') return; const o = 
 
 // one show / speaker on its own, split into 🎧 listen and 🎬 watch when it has both
 const srcData = {}; const srcTab = {};
-// v66 (Eli 5:20 "every speaker / channel page like the singer page in music, with the options"): big round photo, name, count, ▶ play all, 🔀 shuffle, ❤️ follow; every row gets ⋮ (like, my list, play next, add to queue, go to him)
+// v66 (the user 5:20 "every speaker / channel page like the singer page in music, with the options"): big round photo, name, count, ▶ play all, 🔀 shuffle, ❤️ follow; every row gets ⋮ (like, my list, play next, add to queue, go to him)
 let PIMG = null; fetch('/browse/img.json?v=' + APPV).then((r) => r.json()).then((j) => { PIMG = j || {}; if (route[0] === 's') { const h = document.querySelector('.phd img.phimg'); if (!h) render(true); } }).catch(() => { PIMG = {}; });
 const personImgUrl = (k) => { for (const x of [k, ...(SPK_MORE[k] || [])]) { const u = (typeof SINGER_IMG !== 'undefined' && SINGER_IMG[x]) || (PIMG && PIMG[x]); if (u) return u; } return ''; };
 const follows = () => store.get('follow', []);
@@ -1207,7 +1207,7 @@ async function renderPl(mode) {
 
 // ---------- a list (news, videos, shiurim …) ----------
 let cur = []; // what the open list shows, in order
-// v5 (Eli 4:31): every item gets a picture — a drawn category card (gradient + icon + label, no people) when it has no photo of its own
+// v5 (the user 4:31): every item gets a picture — a drawn category card (gradient + icon + label, no people) when it has no photo of its own
 const CATC = { world: ['🌍', 'וועלט נייעס', 'World', '#1e3a8a', '#0ea5e9'], local: ['🏘️', 'היימישע נייעס', 'Local', '#7c2d12', '#f59e0b'], rebbe: ['🕍', 'רבי׳שע נייעס', 'Rebbishe', '#4c1d95', '#a78bfa'], us: ['🇺🇸', 'אמעריקע', 'America', '#7f1d1d', '#3b82f6'], israel: ['🏛️', 'ארץ ישראל', 'Eretz Yisroel', '#065f46', '#34d399'], weather: ['🌦️', 'וועטער', 'Weather', '#0c4a6e', '#38bdf8'], tech: ['💡', 'וויסנשאפט', 'Science', '#312e81', '#22d3ee'], shiur: ['🎧', 'שיעור', 'Shiur', '#3f2a14', '#d4a373'], video: ['🎬', 'ווידעא', 'Video', '#111827', '#ef4444'], audio: ['🎧', 'צום הערן', 'Listen', '#1f2937', '#10b981'], simcha: ['🎉', 'שמחות', 'Simchas', '#701a75', '#f472b6'], paper: ['🗞️', 'צייטונג', 'Paper', '#292524', '#a8a29e'], news: ['📰', 'נייעס', 'News', '#1f2937', '#6366f1'] };
 function catOf(i, vid, aud) {
   const s = SRC(i.s) || {}; const cats = s.cats || []; const t = String((i.T || i.t || '') + ' ' + (i.x || ''));
@@ -1222,7 +1222,7 @@ function catOf(i, vid, aud) {
 function catCard(i, vid, aud) { const c = CATC[catOf(i, vid, aud)] || CATC.news; const area = (SRC(i.s) || {}).area; const place = { wb: 'וויליאמסבורג', bp: 'בארא פארק', monsey: 'מאנסי', kj: 'קרית יואל', lkwd: 'לייקוואוד' }[area]; return `<span class="ph catc" style="--c1:${c[3]};--c2:${c[4]}"><i>${c[0]}</i><small>${esc(lang === 'yi' ? (catOf(i, vid, aud) === 'local' && place ? place : c[1]) : c[2])}</small></span>`; }
 function rowHTML(i, n) {
   const vid = isVid(i); const aud = !vid && i.a; const txt = !vid && !aud;
-  if (i.im && /yiddish24/i.test(i.im)) i.im = ''; // v197 (Eli 1:53 PM): never a Yiddish24 picture
+  if (i.im && /yiddish24/i.test(i.im)) i.im = ''; // v197 (the user 1:53 PM): never a Yiddish24 picture
   if (!i.im && OGIMG[i.u] && !/yiddish24/i.test(OGIMG[i.u])) { i.im = OGIMG[i.u]; i._og = 1; }
   const pic = showImg && i.im && (SRC(i.s).img !== false || i._og);
   i._pic = pic ? i.im : ''; i._pcard = pic ? '' : 'cat'; // v149: the detail view shows exactly this picture
@@ -1239,7 +1239,7 @@ function rowHTML(i, n) {
   return `<div class="it${txt ? ' news' : ''}${playing}" data-n="${n}">${fav}<button class="dotb" data-dots="${n}" aria-label="${L('אפשאנס', 'Options')}">⋮</button><button class="open" data-open="${n}">${th}<span class="tx"><span class="t" dir="auto">${isNew}${esc(i.T)}</span>${sum}${txt ? '' : meta}</span></button>${txt ? `<div class="bot">${meta}${canHear ? `<button class="hear" data-hear="${n}"><span>▶</span> ${L('הערן', 'Listen')}${i.na ? ' 🎙' : ''}</button>` : ''}</div>` : ''}</div>`;
 }
 
-// v66 (Eli 5:17 "add pictures for the Kol Mevaser bulletin"): each bulletin gets the photo of a heimish story from its own hour (Kol Mevaser's own recorded stories first), else a drawn card with its time — never a person we didn't take from a heimish site
+// v66 (the user 5:17 "add pictures for the Kol Mevaser bulletin"): each bulletin gets the photo of a heimish story from its own hour (Kol Mevaser's own recorded stories first), else a drawn card with its time — never a person we didn't take from a heimish site
 const bulArtCache = {};
 function bulSvg(d) {
   const h = Math.floor((d / 36e5) * 47) % 360; const t = hhm(d).replace(/[\u2066\u2069]/g, ''); const dt = new Date(d);
@@ -1252,7 +1252,7 @@ function kmWide(d) { // v195: the big player's picture for a Kol Mevaser recordi
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25508f"/><stop offset="1" stop-color="#0c1a33"/></linearGradient></defs><rect width="1000" height="500" fill="url(#g)"/><circle cx="880" cy="70" r="210" fill="#fff" opacity=".06"/><circle cx="90" cy="470" r="170" fill="#fff" opacity=".05"/><rect x="0" y="0" width="1000" height="10" fill="#f5c518"/><text x="500" y="92" font-size="68" text-anchor="middle">🔊</text><text x="500" y="168" font-size="66" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif" direction="rtl">קול מבשר</text><text x="500" y="218" font-size="32" fill="#f5c518" text-anchor="middle" font-family="sans-serif" direction="rtl">נייעס בולעטין · ${t} · ${day}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
-function bulArt(kl) { // v196 (Eli 1:34 PM): a bulletin's picture = the real photo of its first story that has one (bul_paper: matched to a news article's own photo), else none
+function bulArt(kl) { // v196 (the user 1:34 PM): a bulletin's picture = the real photo of its first story that has one (bul_paper: matched to a news article's own photo), else none
   if (!kl) return { url: '', real: false };
   const P = bulPaper || {}; let url = '';
   try { for (const k of bulKeys(kl)) { const e = P[k]; if (e && e.im && !e.tr && !/yiddish24/i.test(e.im)) { url = e.im; break; } } } catch (e) {}
@@ -1266,7 +1266,7 @@ function bulCard() {
   const isNew = kl.d > kmSeen; const n = (kl.parts || []).length || 1;
   return `<div class="it news bul${isNew ? ' new' : ''}" data-bul="1"><button class="open" data-bul="1">${((bi) => bi ? `<span class="th"><span class="ph bulph">${bi}</span><span class="len">${n > 1 ? n + ' שעירן' : '▶'}</span></span>` : '')(showImg ? bulImg(kl, 'bulimg') : '')}<span class="tx"><span class="t">${isNew ? '<span class="newb">🆕</span> ' : ''}נייעס בולעטין · ${esc(hhm(kl.d))}</span><span class="x">${esc(kl.t && kl.t !== 'נייעס בולעטין' ? kl.t : 'דריקט און הערט די לעצטע נייעס')}</span></span></button><div class="bot"><span class="m">${esc(ago(kl.d))}</span><button class="hear" data-bul="1"><span>▶</span> הערן</button></div></div>`;
 }
-// v85 (Eli 6:32 "put back the bulletin … on top and big, and put actual pictures from the scenes"): each bulletin gets a REAL photo from a heimish news story of its own hour (the article's own picture), else the drawn card
+// v85 (the user 6:32 "put back the bulletin … on top and big, and put actual pictures from the scenes"): each bulletin gets a REAL photo from a heimish news story of its own hour (the article's own picture), else the drawn card
 const BULPH = {}; const BULPH_P = {}; const bulUsed = new Set();
 const BULOK = /^https:\/\/(www\.)?(theyeshivaworld\.com|thelakewoodscoop\.com|bechatzros\.com)\//; // sites that never print women's pictures (Kikar HaShabbat comes first, already with its picture)
 const BULNOW = /פאסאזשירינ|פרוי|פרויען|מיידל|מיידלעך|מאמע|ווייב|ווייבער|אשה|נשים|כלה|רביצין|טאכטער|woman|women|girl|mother|wife|wives|daughter|bride|hochul|harris|kamala|queen|princess|actress|singer|model\b|\bshe\b|\bher\b|\bms\.|\bmrs\.|lady|ladies|sister|niece|haley|stefanik|pelosi|aoc|ocasio|meloni|von der leyen/i;
@@ -1296,7 +1296,7 @@ function bulPhoto(kl) {
 function bulFill(root) { // swap the drawn card for the scene photo once it is found
   (root || document).querySelectorAll('img[data-bulph]').forEach((img) => { const d = +img.dataset.bulph; const kl = ((data.listen && data.listen.items) || []).find((x) => x.d === d); if (!kl) return; img.removeAttribute('data-bulph'); if (!showImg) return; bulPhoto(kl).then((p) => { if (!p) return; img.onerror = () => { img.src = bulSvg(d); }; img.src = p.im; const c = img.closest('[data-kmn]'); const cap = c && c.querySelector('.bulcap'); if (cap && p.t) { cap.textContent = '📍 ' + p.t; cap.hidden = false; } }); });
 }
-// v139 (Eli 12:21 AM Nov 2 "Kol Mevaser updated since 8:59"): Kol Mevaser's WRITTEN bulletin (Yiddish24 news/57, made by km_text_make.py → /data/km_text.json).
+// v139 (the user 12:21 AM Nov 2 "Kol Mevaser updated since 8:59"): Kol Mevaser's WRITTEN bulletin (Yiddish24 news/57, made by km_text_make.py → /data/km_text.json).
 // When it is newer than the newest audio bulletin, it shows ON TOP of the bulletin card: time + headlines, tap a headline for its few sentences.
 let kmTx = null, kmTxAt = 0;
 function kmTxLoad() { if (kmTx && Date.now() - kmTxAt < 120e3) return Promise.resolve(kmTx); kmTxAt = Date.now(); return fetch('/data/km_text.json?t=' + Math.floor(Date.now() / 120e3)).then((r) => r.json()).then((j) => { kmTx = j; kmTxFill(); return j; }).catch(() => kmTx); }
@@ -1310,7 +1310,7 @@ function kmTxHTML() {
     `<p class="srcnote">מקור: קול מבשר</p></div>`;
 }
 function kmTxRow(x) { return `<details class="kmtxi"><summary dir="auto">${esc(x.t)}</summary>${x.x ? `<p dir="auto">${esc(x.x).replace(/\n/g, '<br>')}</p>` : ''}</details>`; }
-// v141 (Eli 12:49 AM Nov 2 "these two should also have separate boxes"): the written bulletin is a TILE on the news page (badge time · N) → its own screen #/b/news/kmtx
+// v141 (the user 12:49 AM Nov 2 "these two should also have separate boxes"): the written bulletin is a TILE on the news page (badge time · N) → its own screen #/b/news/kmtx
 function kmTxBadge() { const g = kmTxGroup(); return g.length ? hhm(g[0].d) : ''; }
 function kmTxSub() { const g = kmTxGroup(); return g.length ? L('לייענען', 'Read') + ' · ' + g.length + ' נייעס' + '<br>' + esc(ago(g[0].d)) : L('נייעס בולעטין · געשריבן', 'Bulletin · written'); }
 function kmTxPageHTML() {
@@ -1336,7 +1336,7 @@ function bulBigHTML0(onlyBig) {
     (its.length > 1 && !onlyBig ? `<div class="bulrow">${its.slice(1, 8).map((x, n) => `<button class="bulsm" data-kmn="${n + 1}">${img(x, 'bulsmimg')}<span class="bulplay sm">▶</span><b>${hhm(x.d)}</b><small>${esc(ago(x.d))}</small><small class="bulcap" hidden></small></button>`).join('')}</div>` : '') + `</section>`;
 }
 document.addEventListener('click', (e) => { const m = e.target.closest('.bx-tnm'); if (m) { const sc = m.closest('.bx-top'); if (sc) sc.classList.add('open'); m.remove(); } });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-kmn]'); if (b) { e.stopPropagation(); e.preventDefault(); const it = data.listen && data.listen.items && data.listen.items[+b.dataset.kmn]; playKM(it); if (it) go('bul/' + it.d); } }, true); // v93 (Eli 7:04): every bulletin opens its own full page
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-kmn]'); if (b) { e.stopPropagation(); e.preventDefault(); const it = data.listen && data.listen.items && data.listen.items[+b.dataset.kmn]; playKM(it); if (it) go('bul/' + it.d); } }, true); // v93 (the user 7:04): every bulletin opens its own full page
 new MutationObserver(() => { if (document.querySelector('img[data-bulph]')) bulFill(); }).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-bul]'); if (b) { e.stopPropagation(); e.preventDefault(); playKM(); } }, true);
 
@@ -1405,7 +1405,7 @@ view.addEventListener('click', (e) => {
   const h = e.target.closest('[data-hear]'); if (h) { const i = cur[+h.dataset.hear]; const list = hearable(cur); hearStart(list, Math.max(0, list.indexOf(i))); return; }
   const o = e.target.closest('[data-open]'); if (o) { openItem(cur[+o.dataset.open]); }
 });
-// v158 (Eli 11:05–11:17 AM): ◀ פריערדיגע / קומענדיגע ▶ in every detail/player view — moves through the list the item came from (news, KM, videos, papers,
+// v158 (the user 11:05–11:17 AM): ◀ פריערדיגע / קומענדיגע ▶ in every detail/player view — moves through the list the item came from (news, KM, videos, papers,
 // podcasts, shiurim…). One slim strip with two pills at the screen edges, above the bottom bar/player; swipe left/right on a news story does the same.
 let NAV = null;
 function navSet(list, i, open) { NAV = Array.isArray(list) && list.length > 1 && i >= 0 && i < list.length ? { list: list.slice(), i, open, h: location.hash || '#/' } : null; setTimeout(navPaint, 60); }
@@ -1462,11 +1462,11 @@ async function renderKM() {
     <p class="srcnote">מקור פון די רעקארדינגס: קול מבשר</p>`;
 }
 
-// ---------- v93 (Eli 7:04 "when I go into a bulletin … open it on the full page … also videos from the scene"): one bulletin's own full page ----------
+// ---------- v93 (the user 7:04 "when I go into a bulletin … open it on the full page … also videos from the scene"): one bulletin's own full page ----------
 let bulStories = [], bulVids = [];
-// v104 (Eli 7:47 "Kol Mevaser like a paper"): the bulletin full page — while he talks, the story he is on NOW: its picture,
+// v104 (the user 7:47 "Kol Mevaser like a paper"): the bulletin full page — while he talks, the story he is on NOW: its picture,
 // headline and every word he says (timed transcript from tx_make.py, picture from bul_paper_make.py), highlighted and scrolling with the audio
-// v175 (Eli 4:04 PM, karaoke): words grouped in sentences (end mark, a pause > 0.9 s, or 28 words); the sentence being said is highlighted, a tap on it plays from there
+// v175 (the user 4:04 PM, karaoke): words grouped in sentences (end mark, a pause > 0.9 s, or 28 words); the sentence being said is highlighted, a tap on it plays from there
 function txSents(w) { const s = []; let c = 0; let n = 0; for (let i = 0; i < (w || []).length; i++) { s.push(c); n++; if (/[.?!:׃]["'״]?$/.test(w[i][2] || '') || (w[i + 1] && w[i + 1][0] - w[i][1] > 0.9) || n >= 28) { c++; n = 0; } } return s; }
 let bulSent = []; let bulLastS = -1; let npSent = []; let npLastS = -1;
 let bulPaper = null; let bulPaperAt = 0; const bulTx = {}; let bulKl = null; let bulCur = 0; let bulCurD = 0; let bulWords = []; let bulLastW = -1; let bulLineTop = -1;
@@ -1536,11 +1536,11 @@ view.addEventListener('click', (e) => { const b = e.target.closest('[data-ruen]'
 window.shNav = { clear: () => { NAV = null; }, open: (n) => { const x = (nbList || [])[n]; if (x) openItem(x, 0, true); } }; window.shNb = () => ({ list: (nbList || []).map((x) => ({ s: x.s, u: x.u, d: x.d, T: x.T, k: x._k, xs: x._xs, pic: x._pic })), nav: NAV ? NAV.i : -1 }); window.shRua = () => RUA; window.picErr = picErr; // for tests
 window.shBul = () => ({ cur: bulCur, t: aud.currentTime, paused: aud.paused, src: String(aud.currentSrc || '').slice(-36) }); // for tests
 
-// v106 (Eli 7:54 "don't separate by WHERE it comes from — only by WHAT it is"; 7:58 "lots of boxes, on top a line of all the new things"):
+// v106 (the user 7:54 "don't separate by WHERE it comes from — only by WHAT it is"; 7:58 "lots of boxes, on top a line of all the new things"):
 // the news box = a 🆕 row of the newest, then big boxes by TYPE; each box = one merged list from all sources, newest first, no duplicates
 const NBOX = [['bul', '📻', 'קול מבשר בולעטין', 'Kol Mevaser bulletins'], ['hear', '🎧', 'הערן', 'Listen'], ['read', '📝', 'לייענען', 'Read'], ['upd', '⚡', 'לעצטע אפדעיטס', 'Latest updates'], ['papers', '🗞️', 'צייטונגען', 'Papers'], ['week', '📰', 'וואכנבלעטער', 'Weekly papers'], ['pics', '📸', 'בילדער', 'Pictures'], ['vids', '🎬', 'ווידעאס', 'Videos']];
 let nbList = []; let nbTop = []; window.__nbList = () => nbList; // v161: QA hook (read-only)
-// v120 (Eli 8:50 + 9:08 PM "the weekly free papers from the street … a separate box in the news, from all areas"): 📰 וואכנבלעטער — cover grid by area → full-screen page reader (swipe, pinch-zoom); hidden pages = gray box
+// v120 (the user 8:50 + 9:08 PM "the weekly free papers from the street … a separate box in the news, from all areas"): 📰 וואכנבלעטער — cover grid by area → full-screen page reader (swipe, pinch-zoom); hidden pages = gray box
 let WKD = null; let wkArea = store.get('wkarea', '');
 async function wkLoad() { if (WKD && Date.now() - WKD._t < 15 * 60e3) return WKD; try { const j = await (await fetch('/data/weeklies.json?h=' + Math.floor(Date.now() / 9e5), { cache: 'no-cache' })).json(); j._t = Date.now(); WKD = j; } catch (e) { WKD = WKD || { papers: [] }; } return WKD; }
 const wkUrl = (D, p) => (p ? (/^https?:/.test(p) ? p : (D.base || '/') + p) : '');
@@ -1589,7 +1589,7 @@ function nbDedupe(arr) { const seen = []; const ims = new Map(); const us = new 
   const keepXs = (k, x) => { try { if (k && x && x.s && x.s !== k.s && (XSTN[x.s] || (x._xs || []).length)) { k._xs = [...new Set([...(k._xs || []), ...(XSTN[x.s] ? [x.s] : []), ...(x._xs || [])])].filter((s) => s !== k.s); } } catch (e) {} };
   return arr.filter((x) => { if (!x || !x.T || (x.u && us.has(x.u))) return false; if (x.im && ims.has(x.im)) { keepXs(ims.get(x.im), x); return false; } const w = nbWords(x.T); for (const v of seen) { let c = 0; w.forEach((y) => { if (v.w.has(y)) c++; }); if (c >= 3 && c / Math.max(1, Math.min(w.size, v.w.size)) >= 0.5) { keepXs(v.x, x); return false; } } seen.push({ w, x }); if (x.im) ims.set(x.im, x); if (x.u) us.add(x.u); return true; }); }
 function xsCredit(i) { try { return ((i && i._xs) || []).filter((s) => XSTN[s] && s !== i.s).map((s) => L(XSTN[s][1], XSTN[s][2])).join(' · '); } catch (e) { return ''; } }
-// v147 (Eli 8:2x "EVERY news item must have a picture"): a vision-checked photo when one exists — its own, or the same story's photo from
+// v147 (the user 8:2x "EVERY news item must have a picture"): a vision-checked photo when one exists — its own, or the same story's photo from
 // another station (matched by words) — else a neutral drawn tile per category/source (no people). Made here as SVG, nothing to download.
 const FBC = { world: ['🌍', '#1f6fa8', '#173a63', 'וועלט', 'World'], israel: ['🕍', '#2a7a6a', '#14403a', 'ארץ ישראל', 'Eretz Yisroel'], jewish: ['✡️', '#6a4ab0', '#2d1d63', 'אידישע וועלט', 'Jewish world'], ny: ['🗽', '#a8661a', '#4a2a08', 'ניו יארק', 'New York'], km: ['🔊', '#1f3f73', '#0e1d38', 'קול מבשר', 'Kol Mevaser'] /* v195: a clean Kol Mevaser news graphic, never someone else's photo */, news: ['📰', '#3a4a6a', '#1a2236', 'נייעס', 'News'] };
 const FBCACHE = {};
@@ -1608,12 +1608,12 @@ function picPool() { // vision-checked photos we already hold: roundup bullets (
   try { const top = (nbDataCache && nbDataCache.top) || []; top.forEach((x) => { if (x.im) out.push({ w: picWords((title(x) || x.t || '') + ' ' + (x.x || '')), im: x.im }); }); } catch (e) {}
   PICPOOL = out; PICPOOLat = Date.now(); return out;
 }
-function picFor(text) { return ''; /* v195 (Eli Nov 3 12:23 PM "the actual picture"): never another story's photo */ } function picFor0(text) { const w = picWords(text); if (w.size < 2) return ''; let best = null; let bs = 0;
+function picFor(text) { return ''; /* v195 (the user Nov 3 12:23 PM "the actual picture"): never another story's photo */ } function picFor0(text) { const w = picWords(text); if (w.size < 2) return ''; let best = null; let bs = 0;
   for (const p of picPool()) { let c = 0; w.forEach((x) => { if (p.w.has(x)) c++; }); const s = c / Math.max(3, Math.min(w.size, p.w.size)); if (c >= 2 && s > bs) { bs = s; best = p; } }
   return best && bs >= 0.34 ? best.im : ''; }
-function picImg(src, cat, label, cls, topic) { if (src && /yiddish24/i.test(src)) src = ''; /* v197: never a Yiddish24 picture */ if (!src && cat === 'km') return ''; /* v196 (Eli 1:34 PM "take away this symbol"): no KM graphic — a real photo or nothing */ const fb = newsFallback(cat, label); const tp = topic && topic !== src ? topic : ''; return `<img class="${cls || ''}" loading="lazy" decoding="async" alt="" src="${esc(src || tp || fb)}" ${tp ? `data-tp="${esc(tp)}" ` : ''}onerror="picErr(this,'${fb}')">`; } // v176: a failed outside picture → the Commons topic photo, and only then the neutral card
+function picImg(src, cat, label, cls, topic) { if (src && /yiddish24/i.test(src)) src = ''; /* v197: never a Yiddish24 picture */ if (!src && cat === 'km') return ''; /* v196 (the user 1:34 PM "take away this symbol"): no KM graphic — a real photo or nothing */ const fb = newsFallback(cat, label); const tp = topic && topic !== src ? topic : ''; return `<img class="${cls || ''}" loading="lazy" decoding="async" alt="" src="${esc(src || tp || fb)}" ${tp ? `data-tp="${esc(tp)}" ` : ''}onerror="picErr(this,'${fb}')">`; } // v176: a failed outside picture → the Commons topic photo, and only then the neutral card
 function picErr(im, fb) { try { const tp = im.getAttribute('data-tp'); if (tp && !im.dataset.tpt) { im.dataset.tpt = 1; im.src = tp; return; } im.onerror = null; im.src = fb; } catch (e) {} }
-// v167 (Eli 2:27 PM "the picture by Kol Mevaser should not be the Kol Mevaser logo; it should be a picture from the scene"): first a vision-checked photo we hold for the
+// v167 (the user 2:27 PM "the picture by Kol Mevaser should not be the Kol Mevaser logo; it should be a picture from the scene"): first a vision-checked photo we hold for the
 // SAME story (km_text / news_top / translated news, incl. scene photos found on other sites by scene_pics.py), then the topic match, and the last resort is a neutral TOPIC card — never the station card.
 let PBU = null; let PBUAt = 0; function pbuLoad() { if (PBU && Date.now() - PBUAt < 300e3) return Promise.resolve(PBU); PBUAt = Date.now(); return fetch('/data/pics_by_url.json?t=' + Math.floor(Date.now() / 300e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') PBU = j.items || j; return PBU; }).catch(() => PBU); } // v176: checked pictures by story URL (scene_pics.py) for the live lists
 function chkIm(i) { try { const u = i.u || ''; if (u && PBU && PBU[u]) return PBU[u]; const id = (u.match(/yiddish24\.com\/news\/\d+\/(\d+)/) || [])[1] || i.id;
@@ -1622,7 +1622,7 @@ function chkIm(i) { try { const u = i.u || ''; if (u && PBU && PBU[u]) return PB
   const c = (typeof newsYi !== 'undefined' && newsYi && newsYi.items) || []; for (const x of c) if (x.im && u && x.u === u) return x.im; } catch (e) {} return ''; }
 const TOPC = [['israel', /ישראל|ירושלים|בני ברק|תל אביב|נתניהו|עזה|חמאס|כנסת|ממשלה|צה"ל|israel|jerusalem|gaza/i], ['ny', /ניו יארק|ברוקלין|וויליאמסבורג|בארא פארק|מאנסי|לעיקוואוד|מאמדאני|סיטי|new york|brooklyn|williamsburg/i], ['jewish', /רבי|אידן|אידיש|חסיד|ישיבה|שול|ביהמ"ד|ת"ת|כולל|גבאי|שליט"א|זצ"ל|rebbe|jewish/i], ['world', /רוסלאנד|אוקריינע|איראן|אייראפע|כינע|ענגלאנד|פראנקרייך|דייטשלאנד|russia|ukraine|iran|europe|china/i]];
 function topicCat(t) { for (const [k, r] of TOPC) if (r.test(t || '')) return k; return 'news'; }
-// v174 (Eli 4:04 PM "a real picture, not the Shtetele logo"): the last fallback is a REAL topic/place photo (site/img/topic, Wikimedia Commons, vision-checked: no people)
+// v174 (the user 4:04 PM "a real picture, not the Shtetele logo"): the last fallback is a REAL topic/place photo (site/img/topic, Wikimedia Commons, vision-checked: no people)
 const TOPIX = /*TOPIX*/{"wburg":["wburg-1.webp","wburg-2.webp","wburg-3.webp"],"kj":["kj-1.webp","kj-2.webp","kj-3.webp"],"monsey":["monsey-1.webp"],"lakewood":["lakewood-2.webp"],"brooklyn":["brooklyn-1.webp","brooklyn-2.webp","brooklyn-3.webp"],"nyc":["nyc-1.webp","nyc-2.webp","nyc-3.webp"],"cityhall":["cityhall-1.webp","cityhall-2.webp"],"court":["court-2.webp","court-3.webp"],"police":["police-1.webp"],"subway":["subway-1.webp","subway-2.webp","subway-3.webp"],"whitehouse":["whitehouse-1.webp","whitehouse-2.webp","whitehouse-3.webp"],"capitol":["capitol-1.webp"],"vote":["vote-1.webp","vote-2.webp","vote-3.webp"],"jerusalem":["jerusalem-1.webp","jerusalem-2.webp"],"knesset":["knesset-1.webp","knesset-2.webp"],"israel":["israel-1.webp","israel-2.webp","israel-3.webp"],"russia":["russia-1.webp"],"iran":["iran-1.webp","iran-2.webp"],"europe":["europe-1.webp"],"snow":["snow-1.webp","snow-2.webp","snow-3.webp"],"rain":["rain-1.webp"],"storm":["storm-1.webp","storm-2.webp","storm-3.webp"],"ambulance":["ambulance-1.webp"],"hospital":["hospital-1.webp","hospital-2.webp"],"plane":["plane-1.webp","plane-2.webp"],"stocks":["stocks-1.webp","stocks-2.webp","stocks-3.webp"],"highway":["highway-1.webp","highway-2.webp","highway-3.webp"],"shul":["shul-1.webp","shul-2.webp"],"tech":["tech-1.webp","tech-2.webp"],"news":["news-2.webp"]}/*TOPIX*/;
 const TOPH = [['snow', /שניי|snow|blizzard/i], ['storm', /שטורעם|הוריקעין|טארנאדא|ווינטן|storm|hurricane|tornado/i], ['rain', /רעגן|פארפלייצ|flood|rain/i],
   ['firetruck', /פייער|פייערמאן|fdny|fire\b|blaze/i], ['ambulance', /הצלה|אמבולאנס|פארוואונדעט|אקסידענט|צונויפשטויס|ambulance|hatzolah|injured|crash/i], ['hospital', /שפיטאל|דאקטאר|מעדיצינ|hospital|doctor|medical|health/i],
@@ -1634,7 +1634,7 @@ const TOPH = [['snow', /שניי|snow|blizzard/i], ['storm', /שטורעם|הו�
   ['bneibrak', /בני ברק|bnei brak/i], ['jerusalem', /ירושלים|כותל|jerusalem|kotel/i], ['knesset', /כנסת|נתניהו|ממשלה|knesset|netanyahu/i], ['israel', /ארץ ישראל|ישראל|תל אביב|israel|tel aviv/i],
   ['ukraine', /אוקריינ|אוקראינ|קיעוו|ukrain|kyiv|kiev/i], ['russia', /רוסלאנד|מאסקווע|פוטין|russia|moscow|putin|kremlin/i], ['iran', /איראן|iran|tehran/i], ['europe', /אייראפע|ענגלאנד|לאנדאן|פראנקרייך|דייטשלאנד|europe|london|britain|france|germany/i],
   ['brooklyn', /ברוקלין|brooklyn/i], ['nyc', /ניו יארק|new york|nyc|manhattan/i], ['shul', /שול|בית המדרש|ביהמ"ד|רבי |אדמו"ר|חסיד|rebbe|synagogue/i], ['seforim', /ספר|ספרים|ישיבה|כולל|תלמוד|yeshiva|torah/i]];
-function topicPhoto(t) { return ''; } /* v195 (Eli Nov 3): no generic topic photos — the story's own picture or the neutral card */ // TDZ-safe (the first render can run before these consts)
+function topicPhoto(t) { return ''; } /* v195 (the user Nov 3): no generic topic photos — the story's own picture or the neutral card */ // TDZ-safe (the first render can run before these consts)
 function topicPhoto0(t) { t = String(t || ''); const pick = (k) => { const a = TOPIX[k] || []; if (!a.length) return ''; let h = 0; for (let n = 0; n < t.length; n++) h = (h * 31 + t.charCodeAt(n)) | 0; return '/img/topic/' + a[Math.abs(h) % a.length]; };
   for (const [k, r] of TOPH) if (r.test(t)) { const p = pick(k); if (p) return p; } return pick('news'); }
 const LOGO_RE = /logo|favicon|icon[-_.]|avatar|placeholder|default[-_.]|no[-_]?image|site[-_]?image|\.svg(\?|$)/i; // v178: never a source/station logo as a story picture
@@ -1645,8 +1645,8 @@ function nbPicSrc(i) { if (i.im && /yiddish24/i.test(i.im)) i.im = ''; if (i.im 
 function nbPic(i) { if (i._k === 'bul' && showImg) { const b = bulImg(i, ''); if (b) { i._pic = bulArt(i).url; i._pcat = 'km'; return b; } } const p = nbPicSrc(i); i._pic = p.src; i._pcat = p.cat; i._pcard = ''; return picImg(p.src, p.cat, undefined, undefined, showImg ? topicPhoto((i.T || '') + ' ' + (i.x || i.sum || '')) : ''); } // v147: never an empty box · v149: the detail view reuses i._pic / i._pcat
 function yItem(i) { if (!i || i._yf) return i; i._yf = 1; const ours = i.tr || /^tr_/.test(String(i.s || '')) || i.s === 'ru' || (i._k === 'kmclip' && /^KM_/.test(String(i.key || ''))); const f = ours ? yfix : yenc; if (i.T) i.T = f(i.T); if (i.t && typeof i.t === 'string') i.t = f(i.t); if (i.sum) i.sum = f(i.sum); if (i.x) i.x = f(i.x); if (i.b && typeof i.b === 'string') i.b = f(i.b); return i; } // v180: spelling pass on what a row shows
 function nbCard(i, n) { yItem(i); return `<button class="nc" data-ni="${n}"><span class="nc-p">${nbPic(i)}${i._k === 'vid' || i._k === 'aud' || i._k === 'bul' || i._k === 'kmclip' ? '<span class="nc-pl">▶</span>' : ''}</span><span class="nc-t"><b dir="rtl">${esc(i.T)}</b>${((fl) => fl ? `<small class="nc-fl" dir="${/[\u0590-\u05ff]/.test(fl) ? 'rtl' : 'ltr'}">${esc(fl)}</small>` : '')(firstLine(i.sum || i.x || '', i.T))}<small class="m">${esc(ago(i.d))}${i._k === 'kmclip' ? ' · 🔊 ' + L('מקור: קול מבשר', 'Source: Kol Mevaser') : ''}${i.s && i._k !== 'bul' && i._k !== 'kmclip' ? ' · ' + L('מקור: ', 'Source: ') + esc(xsCredit(i) ? xsCredit(i) + ' · ' : '') + esc(((x) => (SRC(x).y || SRC(x).n) ? srcName(x) : '')(String(i.s).replace(/^tr_/, '')) || (/[\u0590-\u05ff]/.test(i.sn || '') ? i.sn : '') || L('וועלט נייעס', 'World news')) : ''}</small></span></button>`; }
-// v144 (Eli 7:28 AM Nov 2): every Kol Mevaser news type = its own box on the news page. [category on yiddish24.com/news/N, icon, yi, en, sub yi, sub en, preview rows]
-// (news/310 = the half-hourly voice bulletin and news/57 = the written one have their own boxes; news/58 = the once-a-day show; news/153 traffic stays out per Eli v110; news/260 הכל בכל + shmuesn → אינטערעסאנט; news/311 scene clips → the pictures+videos box)
+// v144 (the user 7:28 AM Nov 2): every Kol Mevaser news type = its own box on the news page. [category on yiddish24.com/news/N, icon, yi, en, sub yi, sub en, preview rows]
+// (news/310 = the half-hourly voice bulletin and news/57 = the written one have their own boxes; news/58 = the once-a-day show; news/153 traffic stays out per the user v110; news/260 הכל בכל + shmuesn → אינטערעסאנט; news/311 scene clips → the pictures+videos box)
 const KMTY = [['59', '📋', 'סך הכל פון די נייעס', "The day's news summary", 'יעדן אוונט · הערן', 'every evening · listen', 2], ['302', '🏘️', 'רשות הרבים', 'Reshus Harabim', 'היימישע נייעס · הערן', 'local news · listen', 3], ['61', '🏛️', 'פאליטישע נייעס', 'Political news', 'יואל פעלזן · הערן', 'Yoel Felsen · listen', 2], ['97', '💼', 'ביזנעס נייעס', 'Business news', 'האנדל מיט הענדל · הערן', 'listen', 2], ['138', '🌦️', 'וועטער בליצן', 'Weather flashes', 'הערן', 'listen', 2], ['271', '🎙️', 'אן-עדזש נייעס', 'On Edge news', 'גערשי שווארץ · הערן', 'Gershy Schwarcz · listen', 2]];
 let KMTYD = store.get('kmty', {}) || {}; let kmTyDone = false; let kmTyP = null; let kmTyAt = 0;
 function kmTyLoad() {
@@ -1657,11 +1657,11 @@ function kmTyLoad() {
 }
 function kmAudioUrl(p) { const m = String(p || '').match(/^\/api\/au\?u=(.+)$/); return m && /cloudfront\.yiddish24\.com/.test(decodeURIComponent(m[1])) ? '/km-audio?u=' + m[1] : p; } // v149: KM sound through our own streaming route
 function kmClipKey(p) { let u = String(p || ''); if (u.includes('u=')) u = decodeURIComponent(u.split('u=')[1]); const b = u.split('?')[0].split('/').pop().replace(/\.(mp3|mp4|m4a|wav)$/i, ''); return b.replace(/[^A-Za-z0-9_-]/g, '_'); }
-function kmAllAudio0(D) { // v149 (Eli 8:32 + 8:51 AM, hotline 113): Kol Mevaser = ONLY the voice bulletin (news/310, the ~15-min updates) — one row per story (one clip each), headline + first line + the story's own picture
+function kmAllAudio0(D) { // v149 (the user 8:32 + 8:51 AM, hotline 113): Kol Mevaser = ONLY the voice bulletin (news/310, the ~15-min updates) — one row per story (one clip each), headline + first line + the story's own picture
   const seen = new Set(); const out = []; const bp = bulPaper || {};
   (D.bul || []).filter((x) => !x.show && /news\/310/.test(x.u || '')).forEach((x) => {
     const parts = x.parts || [x.a]; const nm = L('קול מבשר בולעטין', 'Kol Mevaser bulletin') + ' · ' + hhm(x.d).replace(/[\u2066\u2069]/g, '');
-    parts.forEach((p, n) => { const k = kmClipKey(p); if (!k || seen.has(k)) return; seen.add(k); const e = bp[k] || {}; if (e.tr) return; // traffic reports out (Eli Nov 1)
+    parts.forEach((p, n) => { const k = kmClipKey(p); if (!k || seen.has(k)) return; seen.add(k); const e = bp[k] || {}; if (e.tr) return; // traffic reports out (the user Nov 1)
       if (krisk((e.h || '') + ' ' + (e.s || ''))) return; // v198: never 'קריסקעלער'
       if (/^וועטער/.test(e.h || '')) return; // weather is not news
       const ep = +(k.match(/_(\d{10})$/) || [])[1]; const d = ep ? ep * 1000 : x.d;
@@ -1669,10 +1669,10 @@ function kmAllAudio0(D) { // v149 (Eli 8:32 + 8:51 AM, hotline 113): Kol Mevaser
       out.push({ s: 'km', t: T, T, sum: e.s || '', a: kmAudioUrl(p), u: (x.u || '') + '#' + k, d, _bd: x.d, _n: n, key: k, _k: 'kmclip', _kmb: 1, km: 1, _chk: e.im && !/yiddish24/i.test(e.im) ? 1 : 0, im: e.im && !/yiddish24/i.test(e.im) ? e.im : '', x: e.s || '' }); // v196: the photo of the same story from a news article's own picture (bul_paper), else no picture
     });
   });
-  // v154 (Eli 9:20 AM "it should be the same" as their app): their WRITTEN בולעטין (news/57) too — picture (vision-checked) + our first line, tap = read
+  // v154 (the user 9:20 AM "it should be the same" as their app): their WRITTEN בולעטין (news/57) too — picture (vision-checked) + our first line, tap = read
   ((kmTx && kmTx.items) || []).forEach((x) => { if (!x || !x.t || BANNED.test(x.t + ' ' + (x.x || ''))) return; const u = 'https://www.yiddish24.com/news/57/' + x.id; if (seen.has(u)) return; seen.add(u);
     out.push({ s: 'y24n57', sn: 'קול מבשר', t: x.t, T: x.t, x: x.x || '', b: x.x || '', u, d: +x.d, _bd: +x.d, _n: 0, sum: x.s || '', im: x.im || '', _chk: x.im ? 1 : 0, _k: 'kmt1', _kmb: 1 }); });
-  // v155 (Eli 9:34 AM "On Kol Mevaser I hear the audio … make sure it's in order"): their other audio news (58 אידישע נייעס, 12 interviews, 260 הכל בכל) by real time
+  // v155 (the user 9:34 AM "On Kol Mevaser I hear the audio … make sure it's in order"): their other audio news (58 אידישע נייעס, 12 interviews, 260 הכל בכל) by real time
   ((kmNa && kmNa.items) || []).forEach((x) => { if (!x || !x.a || !x.t || dropCat(x) || BANNED.test(x.t) || krisk(x.t + ' ' + (x.show || '')) || String(x.c) === '58') return; /* v158: not the daily show 'נייעס און קרישקעלעך' */ const u = 'https://www.yiddish24.com/news/' + x.c + '/' + x.id; if (seen.has(u)) return; seen.add(u);
     const mins = x.len ? Math.max(1, Math.round(x.len / 60)) : 0;
     out.push({ s: 'km', t: x.t, T: x.t, sum: '🔊 ' + x.show + (mins ? ' · ' + mins + ' ' + L('מינוט', 'min') : ''), x: '', a: kmAudioUrl('/api/au?u=' + encodeURIComponent(x.a)), u, d: +x.d, _bd: +x.d, _n: 0, key: 'na' + x.id, _k: 'kmclip', _kmb: 1, km: 1, _chk: 0, im: '' }); });
@@ -1682,27 +1682,27 @@ let kmNa = null; let kmNaAt = 0;
 function kmNaLoad() { if (kmNa && Date.now() - kmNaAt < 120e3) return Promise.resolve(kmNa); kmNaAt = Date.now(); return fetch('/data/km_newsaud.json?t=' + Math.floor(Date.now() / 120e3)).then((r) => r.json()).then((j) => { kmNa = j; return j; }).catch(() => kmNa); }
 function kmTyItems(cat) { const seen = new Set(); return (KMTYD[cat] || []).filter((x) => x.u && !seen.has(x.u) && seen.add(x.u)).map((x) => { let T = String(title(x) || x.t || '').trim(); const m = T.match(/^([^:]{2,30}):\s*(.{6,})$/); if (m) T = m[2]; T = T.replace(/…$/, ''); const a = x.na || x.a; return { ...x, T, na: a, _k: a ? 'aud' : (isVid(x) ? 'vid' : 'read') }; }).sort((a, b) => (b.d || 0) - (a.d || 0)); }
 function kmDayWord(d) { try { const f = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t)); const k = f(d); if (k === f(Date.now())) return L('היינט', 'today'); if (k === f(Date.now() - 864e5)) return L('נעכטן', 'yesterday'); const n = new Date(new Date(d).toLocaleString('en-US', { timeZone: 'America/New_York' })).getDay(); return L(['זונטאג', 'מאנטאג', 'דינסטאג', 'מיטוואך', 'דאנערשטאג', 'פרייטאג', 'שבת'][n], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][n]); } catch (e) { return ''; } }
-const ZEML = /זעמל|זמל|zeml|zemel|zembl|y24v267|video\/items\/267/i; // v158 (Eli 10:35 + 10:47 AM): no Zeml videos anywhere in the news
-// v166 (Eli 12:55 PM "add Williamsburg 365"; 1:47 PM ZemelVIN Telegram): two more news stations, made on our side (w365_make.py, tg_make.py) — Yiddish headline + first lines, checked photos only, 48 h
+const ZEML = /זעמל|זמל|zeml|zemel|zembl|y24v267|video\/items\/267/i; // v158 (the user 10:35 + 10:47 AM): no Zeml videos anywhere in the news
+// v166 (the user 12:55 PM "add Williamsburg 365"; 1:47 PM ZemelVIN Telegram): two more news stations, made on our side (w365_make.py, tg_make.py) — Yiddish headline + first lines, checked photos only, 48 h
 const XST = {}; function xsLoad(k, force) { const s = XST[k]; if (s && !force && Date.now() - s.at < 5 * 60e3) return Promise.resolve(s.j); return fetch('/data/' + k + '.json?t=' + Math.floor(Date.now() / 120e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items) XST[k] = { j, at: Date.now() }; return XST[k] ? XST[k].j : null; }).catch(() => (XST[k] ? XST[k].j : null)); }
-const XSTN = { ahblick: ['📰', 'א בליק', 'Ah Blick', 'ahblick', 'מקור: א בליק', 'linear-gradient(135deg,#7a4b2a,#3d2414)'], ivelt: ['💬', 'אייוועלט', 'Ivelt', 'ivelt', 'מקור: אייוועלט', 'linear-gradient(135deg,#3b6e8f,#1b3347)'], w365: ['🏙️', 'וויליאמסבורג 365', 'Williamsburg 365', 'w365', 'מקור: Williamsburg 365 (williamsburg365.com) · איבערגעזעצט אויף אידיש', 'linear-gradient(135deg,#b0302a,#4a1512)'], zemelvin: ['📣', 'זעמל VIN', 'Zemel VIN', 'zemelvin', 'מקור: ZemelVIN (טעלעגראם)', 'linear-gradient(135deg,#2a8ac0,#123c5a)'], dmonroe: ['📰', 'דעילי מאנרא · Daily Monroe', 'Daily Monroe · דעילי מאנרא', 'dmonroe', 'מקור: Daily Monroe · איבערגעזעצט אויף אידיש', 'linear-gradient(135deg,#2f8a4a,#123a20)'] }; // v169 (Eli 3:07 PM): Daily Monroe, same company as W365
-function xsItems(k) { const j = XST[k] && XST[k].j; const m = XSTN[k]; return ((j && j.items) || []).filter((x) => x.T && fresh48(x) && !BANNED.test(x.T + ' ' + (x.x || ''))).map((x) => ({ T: x.T, t: x.T, sum: x.x || '', x: x.x || '', b: x.b || '', u: x.u, d: x.d, s: m[3], sn: k === 'zemelvin' ? 'ZemelVIN (טעלעגראם)' : k === 'dmonroe' ? 'Daily Monroe' : 'וויליאמסבורג 365', im: x.im || '', _chk: 0 /* v178 (Eli 6:31 PM: a W365 'W' logo as the story picture): a station's own picture shows only once the photo check passed it (pics_by_url / news_top) */, _k: 'read', ...(k === 'w365' || k === 'dmonroe' ? { tr: 1 } : {}), ...(x.tv ? { _tgv: 1 } : {}) })); }
+const XSTN = { ahblick: ['📰', 'א בליק', 'Ah Blick', 'ahblick', 'מקור: א בליק', 'linear-gradient(135deg,#7a4b2a,#3d2414)'], ivelt: ['💬', 'אייוועלט', 'Ivelt', 'ivelt', 'מקור: אייוועלט', 'linear-gradient(135deg,#3b6e8f,#1b3347)'], w365: ['🏙️', 'וויליאמסבורג 365', 'Williamsburg 365', 'w365', 'מקור: Williamsburg 365 (williamsburg365.com) · איבערגעזעצט אויף אידיש', 'linear-gradient(135deg,#b0302a,#4a1512)'], zemelvin: ['📣', 'זעמל VIN', 'Zemel VIN', 'zemelvin', 'מקור: ZemelVIN (טעלעגראם)', 'linear-gradient(135deg,#2a8ac0,#123c5a)'], dmonroe: ['📰', 'דעילי מאנרא · Daily Monroe', 'Daily Monroe · דעילי מאנרא', 'dmonroe', 'מקור: Daily Monroe · איבערגעזעצט אויף אידיש', 'linear-gradient(135deg,#2f8a4a,#123a20)'] }; // v169 (the user 3:07 PM): Daily Monroe, same company as W365
+function xsItems(k) { const j = XST[k] && XST[k].j; const m = XSTN[k]; return ((j && j.items) || []).filter((x) => x.T && fresh48(x) && !BANNED.test(x.T + ' ' + (x.x || ''))).map((x) => ({ T: x.T, t: x.T, sum: x.x || '', x: x.x || '', b: x.b || '', u: x.u, d: x.d, s: m[3], sn: k === 'zemelvin' ? 'ZemelVIN (טעלעגראם)' : k === 'dmonroe' ? 'Daily Monroe' : 'וויליאמסבורג 365', im: x.im || '', _chk: 0 /* v178 (the user 6:31 PM: a W365 'W' logo as the story picture): a station's own picture shows only once the photo check passed it (pics_by_url / news_top) */, _k: 'read', ...(k === 'w365' || k === 'dmonroe' ? { tr: 1 } : {}), ...(x.tv ? { _tgv: 1 } : {}) })); }
 let IVD = null; let IVat = 0;
 function ivLoad(force) { if (IVD && !force && Date.now() - IVat < 5 * 60e3) return Promise.resolve(IVD); return fetch('/data/ivelt.json?t=' + Math.floor(Date.now() / 120e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items) { IVD = j; IVat = Date.now(); } return IVD; }).catch(() => IVD); }
-async function nbMedia0(D) { // v151 (Eli 8:53 AM "only scene videos … like NBC News … not a podcast"): ONLY real news footage (data/news_media.json — model-checked titles, vision-checked thumbnails) + vision-checked news photos
+async function nbMedia0(D) { // v151 (the user 8:53 AM "only scene videos … like NBC News … not a podcast"): ONLY real news footage (data/news_media.json — model-checked titles, vision-checked thumbnails) + vision-checked news photos
   let nm = null; try { nm = await (await fetch('/data/news_media.json?t=' + Math.floor(Date.now() / 120e3))).json(); } catch (e) {}
   let vids = [];
   if (nm && nm.items) { vids = nm.items.filter((x) => (x.vu || x.v) && x.T && !BANNED.test(x.T) && !ZEML.test(x.T + ' ' + (x.u || '') + ' ' + (x.s || ''))).map((x) => ({ T: x.T, t: x.T, ...(x.v ? { v: x.v } : { vu: x.vu }), d: x.d, s: x.s === 'yt' ? '' : x.s, u: x.u, im: x.im || '', _chk: x.im ? 1 : 0, _k: 'vid', ...(x.ch ? { sum: x.ch } : {}) })); } // v158: + heimish news channels' clips (YouTube, plays in our player); Zeml never
   else { let sv = []; try { sv = await browseCtx('news').sceneVids(); } catch (e) {} vids = sv.map((x) => ({ ...x, T: x.T || x.t, _k: 'vid', im: '' })); }
   const pics = (D.top || []).filter((x) => x.im && x.T).map((x) => ({ ...x, _k: 'read', _chk: 1 }));
   const seen = new Set();
-  const byD = (a, b) => (b.d || 0) - (a.d || 0); const ok = (x) => x.T && !BANNED.test(x.T) && !(x.u && seen.has(x.u)) && (!x.u || seen.add(x.u)); return [...vids.filter(ok).sort(byD), ...pics.filter(ok).sort(byD)].slice(0, 150); // v158: videos first (Eli 10:47 AM "a lot of news videos"), then pictures
+  const byD = (a, b) => (b.d || 0) - (a.d || 0); const ok = (x) => x.T && !BANNED.test(x.T) && !(x.u && seen.has(x.u)) && (!x.u || seen.add(x.u)); return [...vids.filter(ok).sort(byD), ...pics.filter(ok).sort(byD)].slice(0, 150); // v158: videos first (the user 10:47 AM "a lot of news videos"), then pictures
 }
 function nbMediaTile(x, n) { const vid = x._k === 'vid' || x._k === 'vid2'; const pic = showImg ? nbPic(x) : `<i>${vid ? '🎬' : '📰'}</i>`; /* v151: same picture rule as every news line (checked photo, matched photo, or the drawn tile) */ return `<button class="nb3-mt" data-ni="${n}"><span class="nb3-mp">${pic}${vid ? '<span class="nc-pl">▶</span>' : ''}</span><small dir="rtl">${esc(x.T)}</small><small class="nb3-ma">${esc(ago(x.d))}</small></button>`; }
-// v144b (Eli 7:57 AM Nov 2): "היינטיגע נייעס" + "די וואך'ס נייעס" — data/roundup_day.json / roundup_week.json from roundup_archive.py (every half-hour roundup kept, one story once)
+// v144b (the user 7:57 AM Nov 2): "היינטיגע נייעס" + "די וואך'ס נייעס" — data/roundup_day.json / roundup_week.json from roundup_archive.py (every half-hour roundup kept, one story once)
 const RUX = { day: null, week: null }; const RUXat = {};
 function ruxLoad(k, force) { if (RUX[k] && !force && Date.now() - (RUXat[k] || 0) < 5 * 60e3) return Promise.resolve(RUX[k]); return fetch('/data/roundup_' + k + '.json?t=' + Math.floor(Date.now() / 60e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.items_yi) { RUX[k] = j; RUXat[k] = Date.now(); } return RUX[k]; }).catch(() => RUX[k]); }
-/* v240 rs */ // v240 (Eli 11:38 AM Nov 8 2026: "only once a day ... only the main news from the day ... all together, not separate by the sources — only one box ... the same with the week")
+/* v240 rs */ // v240 (the user 11:38 AM Nov 8 2026: "only once a day ... only the main news from the day ... all together, not separate by the sources — only one box ... the same with the week")
 const RSYI = ['זונטאג', 'מאנטאג', 'דינסטאג', 'מיטוואך', 'דאנערשטאג', 'פרייטאג', 'שבת']; const RSEN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 function rsDay(iso, en, wd) { try { const t = new Date(iso + 'T12:00:00Z'); const md = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(t); return (wd ? (en ? RSEN : RSYI)[t.getUTCDay()] + ' · ' : '') + `<bdi dir="ltr">${md}</bdi>`; } catch (e) { return esc(iso); } }
 function rsWhen(span, k, en) { const sp = String(span || '').split('/'); return k === 'day' ? rsDay(sp[0], en, true) : rsDay(sp[0], en, false) + ' – ' + rsDay(sp[sp.length - 1], en, false); }
@@ -1757,17 +1757,17 @@ function ruxRender(k) {
     + `<p class="ru-cr" dir="${en ? 'ltr' : 'rtl'}">${en ? 'In our own words, from the half-hourly roundups' : 'אין אונזערע אייגענע ווערטער · פון די איבערבליקן יעדע האלבע שעה'}</p>`;
 }
 view.addEventListener('click', (e) => { if (e.target.closest('[data-rulang]') && document.getElementById('ruxbox')) setTimeout(() => ruxRender(route[2] === 'rweek' ? 'week' : 'day'), 0); });
-// v161 (Eli 12:46 PM "the news has to be updated, the corona news is way too old"): every news list shows only the last 48 h, newest first; no dateless items
+// v161 (the user 12:46 PM "the news has to be updated, the corona news is way too old"): every news list shows only the last 48 h, newest first; no dateless items
 const msOf = (d) => { let n = typeof d === 'string' && !/^\d+$/.test(d) ? Date.parse(d) : +d; if (!n || isNaN(n)) return 0; if (n < 1e12) n *= 1000; return n; };
 const fresh48 = (x) => { const n = msOf(x && x.d); return n > 0 && Date.now() - n <= 48 * 36e5 && n <= Date.now() + 36e5; };
 async function nbAllList(D) { return ((await nbAllList0(D)) || []).filter(fresh48).sort((p, q) => msOf(q.d) - msOf(p.d)); }
 async function nbMedia(D) { return ((await nbMedia0(D)) || []).filter(fresh48).sort((p, q) => msOf(q.d) - msOf(p.d)); }
 function kmAllAudio(D) { const L0 = (kmAllAudio0(D) || []).filter(fresh48).sort((p, q) => msOf(q.d) - msOf(p.d));
-  // v180 (Eli Nov 2 10:14 PM: a bulletin part showed only a big logo): a part with no headline / picture of its own yet shows the checked scene photo of its
+  // v180 (the user Nov 2 10:14 PM: a bulletin part showed only a big logo): a part with no headline / picture of its own yet shows the checked scene photo of its
   // bulletin's lead story (the first part of the same bulletin that has one); with none, the neutral topic photo — never a logo
   const lead = {}; L0.forEach((x) => { if (x._k === 'kmclip' && x.im && x._chk && x._bd && !(x._bd in lead)) lead[x._bd] = x.im; });
   L0.forEach((x) => { if (x._k === 'kmclip' && !x.im && x._bd && lead[x._bd] && /^(קול מבשר בולעטין|Kol Mevaser bulletin)/.test(x.T || '')) x._mpic = lead[x._bd]; });
-  // v182 (Eli Nov 2 11:03 PM "for everything picture"): a bulletin not transcribed yet (e.g. the 3:02 clips) has no lead of its own — it gets the checked
+  // v182 (the user Nov 2 11:03 PM "for everything picture"): a bulletin not transcribed yet (e.g. the 3:02 clips) has no lead of its own — it gets the checked
   // scene photo of the top story of that hour: Kol Mevaser's own WRITTEN bulletin first (same newsroom, photo vision-checked by km_text/scene_pics),
   // else our checked top list (news_top), the newest story from up to 2½ h before the bulletin to 20 min after. Never a logo; with none, the topic photo.
   const KMW = /פרוי|פרויען|מיידל|ווייב|אשה|נשים|שוועסטער|מאמע|טאכטער|רביצין|woman|women|girl|wife|sister|daughter|mother|queen|princess|lady/i; // a story about a woman never lends its picture
@@ -1786,9 +1786,9 @@ async function nbData() {
   const bul = ((data.listen && data.listen.items) || []).map((x) => ({ ...x, T: '🔊 ' + L('נייעס בולעטין · קול מבשר · ', 'News bulletin · Kol Mevaser · ') + hhm(x.d).replace(/[\u2066\u2069]/g, ''), sum: L('הערט און זעט די נייעס ווי א צייטונג', 'Hear and see the news like a paper'), _k: 'bul' }));
   const aud = nbDedupe(news.filter((x) => x.na && (x.T || title(x))).map((x) => ({ ...x, T: x.T || title(x), _k: 'aud' })));
   { const seenU = {}; IMUSE = {}; [...(top || []), ...news].forEach((x) => { if (!x || !x.im || !x.u) return; const k = x.im + '|' + x.u; if (seenU[k]) return; seenU[k] = 1; IMUSE[x.im] = (IMUSE[x.im] || 0) + 1; }); }
-  return { top: (top || []).filter(fresh48), read: read.filter(fresh48), bul: bul.filter((x) => x.km).filter(fresh48).sort((a, b) => (b.d || 0) - (a.d || 0)), hear: aud.filter(fresh48).sort((a, b) => (b.d || 0) - (a.d || 0)), news: news.filter(fresh48) }; // v112: bulletins have their own box (Eli 8:32). v161: news lists = last 48 h only
+  return { top: (top || []).filter(fresh48), read: read.filter(fresh48), bul: bul.filter((x) => x.km).filter(fresh48).sort((a, b) => (b.d || 0) - (a.d || 0)), hear: aud.filter(fresh48).sort((a, b) => (b.d || 0) - (a.d || 0)), news: news.filter(fresh48) }; // v112: bulletins have their own box (the user 8:32). v161: news lists = last 48 h only
 }
-// ---------- v180 (Eli Nov 2 10:09 PM "most people look on the news … make it the most advanced and most nicest … much more professional"):
+// ---------- v180 (the user Nov 2 10:09 PM "most people look on the news … make it the most advanced and most nicest … much more professional"):
 // a real news FRONT above the section tiles — a lead story with a big checked photo, the top stories by section, time-ago, source credit,
 // "just in" / "new" badges, a live "updated" line, skeleton loading. Stories = our own roundup bullets (the current round first, in its order of
 // importance, then the earlier rounds of the last 48 h, newest first; one story once). Pictures = the bullet's own checked photo or a checked photo
@@ -1821,12 +1821,12 @@ function nfPic(x, cls) { const src = showImg ? (x.img || picFor(x.h + ' ' + x.t)
 function nfBadge(x) { const age = Date.now() - x.ms; if (age < 20 * 60e3) return `<i class="nf-bdg nf-now">${L('יעצט', 'JUST IN')}</i>`; if (NFSEEN0 && x.ms > NFSEEN0) return `<i class="nf-bdg nf-new">${L('נייע', 'NEW')}</i>`; return ''; }
 function nfMeta(x) { const c = NFCAT[x.c]; return `<span class="nf-meta">${c ? `<b class="nf-c" style="--c:${c[2]}">${L(c[0], c[1])}</b>` : ''}<bdi class="nf-ago">${esc(ago(x.ms))}</bdi>${nfBadge(x)}</span>`; }
 function nfSrc(x) { return x.src ? `<small class="nf-src">${L('מקור', 'Source')}: ${x.src.split(', ').map((s) => `<bdi>${esc(s)}</bdi>`).join(' · ')}</small>` : ''; } // v180: each source isolated, so Latin + Yiddish names never jumble
-// v189 (Eli Nov 3 7:4x AM): renamed to "קרעמל". v183 (Eli Nov 3 12:03 AM "the old name … make it into the news"): Eli's own news recording, pinned on top of the news front and the 🎙 latest-news list.
+// v189 (the user Nov 3 7:4x AM): renamed to "קרעמל". v183 (the user Nov 3 12:03 AM "the old name … make it into the news"): the user's own news recording, pinned on top of the news front and the 🎙 latest-news list.
 // Hand-made here in the code (no generator rewrites it); the file lives under /audio/ (never cached by the service worker, so seeking works)
-const ELI_NEWS = []; // v194 (Eli 12:2x PM): the old recording "קרעמל" is taken out completely — the yellow box is only the newest Kol Mevaser bulletin (file moved to _removed/)
-// v192 (Eli Nov 3 10:51 + 11:02 AM "this box needs an update"; audit): the yellow box on top = the NEWEST real Kol Mevaser voice bulletin (news/310, from the
-// listen API, updates by itself); Eli's own recording "קרעמל" stays as the second row
-function krisk(s) { return /קר[יעא]?[סש]ק[עא]?ל|kri?sh?kel/i.test(String(s || '')); } // v198 (Eli 2:02 PM): anything 'קריסקעלער' goes in the garbage
+const ELI_NEWS = []; // v194 (the user 12:2x PM): the old recording "קרעמל" is taken out completely — the yellow box is only the newest Kol Mevaser bulletin (file moved to _removed/)
+// v192 (the user Nov 3 10:51 + 11:02 AM "this box needs an update"; audit): the yellow box on top = the NEWEST real Kol Mevaser voice bulletin (news/310, from the
+// listen API, updates by itself); the user's own recording "קרעמל" stays as the second row
+function krisk(s) { return /קר[יעא]?[סש]ק[עא]?ל|kri?sh?kel/i.test(String(s || '')); } // v198 (the user 2:02 PM): anything 'קריסקעלער' goes in the garbage
 function kmBulOk(x) { return x && x.km && !x.show && /news\/310/.test(x.u || '') && (x.parts || x.a) && !krisk((x.t || '') + ' ' + (x.T || '')) && !(+x.len > 360) && !/_58_/.test(String(x.a || '')); }
 function kmNewestBul() { const its = (data.listen && data.listen.items) || []; return its.filter(kmBulOk).sort((p, q) => (q.d || 0) - (p.d || 0))[0] || null; }
 function kmNowHTML() { const b = kmNewestBul(); if (!b) return ''; const n = (b.parts || [b.a]).length;
@@ -1838,7 +1838,7 @@ document.addEventListener('click', (e) => { const btn = e.target.closest('[data-
   const q = parts.map((p, n) => ({ s: 'km', t: nm + (parts.length > 1 ? ' · ' + (n + 1) + '/' + parts.length : ''), T: nm + (parts.length > 1 ? ' · ' + (n + 1) + '/' + parts.length : ''), a: kmAudioUrl(p), u: (b.u || '') + '#' + kmClipKey(p), d: b.d, km: 1, _k: 'kmclip' }));
   playAudio(q[0], -1, q.slice(1)); }, true);
 function eliNewsHTML() { return kmNowWrap() + ELI_NEWS.map((x, n) => `<button class="kmbig eli-news" data-elinews="${n}" style="background:var(--gold)" dir="rtl"><span class="ic">🎙</span><span class="tx"><b>${esc(x.T)}</b><small>${L('הערט זיך צו', 'Listen')} · ${mmss(x.dur)}</small></span><span class="go">▶</span></button>`).join(''); }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-elinews]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const x = ELI_NEWS[+b.dataset.elinews]; if (x) { playAudio({ ...x }, -1); try { $('#asrc').textContent = 'שטעטעלע'; } catch (er) {} } }, true); // v192: Eli's own recording — not credited to Kol Mevaser
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-elinews]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const x = ELI_NEWS[+b.dataset.elinews]; if (x) { playAudio({ ...x }, -1); try { $('#asrc').textContent = 'שטעטעלע'; } catch (er) {} } }, true); // v192: the user's own recording — not credited to Kol Mevaser
 function nfHTML(all) {
   const en = lang === 'en'; const dir = en ? 'ltr' : 'rtl';
   if (!RU) return `<div class="nf-skel"><div class="nf-sk1"></div><div class="nf-sk2"></div><div class="nf-sk3"></div><div class="nf-sk3"></div></div>`;
@@ -1876,16 +1876,16 @@ async function renderNewsBox(sub) {
   if (sub === 'week') return renderWeeklies();
   const D = await nbData(); if (route[0] !== 'b' || route[1] !== 'news' || (route[2] || '') !== (sub || '')) return;
   const back = `<button class="nb-back" data-nbgo=""><i>‹</i> ${L('נייעס', 'News')}</button>`;
-  if (sub === 'roundup') { // v138 (Eli 12:04 AM "I still want they should be like a box"): the roundup opens as its own screen from its tile
+  if (sub === 'roundup') { // v138 (the user 12:04 AM "I still want they should be like a box"): the roundup opens as its own screen from its tile
     view.innerHTML = `<div class="nbx"><button class="nb-back" data-nbgo=""><i>‹</i> ${L('צוריק', 'Back')}</button><section id="rubox" class="rubox nb-ru"></section></div>`; ruMount(); return;
   }
   if (sub === 'all') { const list = await nbAllList(D); if (route[2] !== 'all') return; nbList = list;
     view.innerHTML = `<div class="nbx"><button class="nb-back" data-nbgo=""><i>‹</i> ${L('צוריק', 'Back')}</button><div class="nb-h">🗂️ ${L('אלע נייעס', 'All news')} <small>${list.length}</small></div><p class="na-sub">${L('אלע נייעס פון אלע מקורות צוזאמען, די נייסטע אויבן', 'All news from all sources together, newest on top')}</p>${list.length ? nbAllHTML(list) : `<p class="empty">${L('נאך נישטא — קוקט שפעטער', 'Nothing yet — check later')}</p>`}</div>`; return;
   }
-  if (sub === 'kmtx') { // v141 (Eli 12:49 AM): the Kol Mevaser WRITTEN bulletin opens as its own screen from its tile
+  if (sub === 'kmtx') { // v141 (the user 12:49 AM): the Kol Mevaser WRITTEN bulletin opens as its own screen from its tile
     view.innerHTML = `<div class="nbx"><button class="nb-back" data-nbgo=""><i>‹</i> ${L('צוריק', 'Back')}</button><div id="kmtxpage"></div></div>`; kmTxFill(); kmTxAt = 0; kmTxLoad(); return;
   }
-  if (!sub) { // v144b (Eli 7:57 AM Nov 2 "exactly like the music page"): an even grid of CLOSED square tiles, music-card style; each opens its own list. News only.
+  if (!sub) { // v144b (the user 7:57 AM Nov 2 "exactly like the music page"): an even grid of CLOSED square tiles, music-card style; each opens its own list. News only.
     if (!WKD) wkLoad().then(() => { if (route[0] === 'b' && route[1] === 'news' && !route[2]) renderNewsBox(''); });
     const kmGot = Promise.resolve(false); ruxLoad('day'); ruxLoad('week'); // v147b: the other KM types are off the news page
     await Promise.race([kmGot, new Promise((r) => setTimeout(r, 1500))]); if (route[0] !== 'b' || route[1] !== 'news' || route[2]) return;
@@ -1897,18 +1897,18 @@ async function renderNewsBox(sub) {
     const RD = RUX.day; const RW = RUX.week;
     out.push(tile('rday', '📅', 'היינטיגע נייעס', "Today's news", RD ? (RD.story ? L('די הויפט נייעס · ', 'The main news · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) : RD.digest ? L('סך הכל · ', 'Summary · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) + ' · ' + RD.n : RD.n + ' ' + L('נייעס', 'stories')) : L('סך הכל פון טאג', 'the day in summary'), 'linear-gradient(135deg,#2a8a9a,#174a63)'));
     out.push(tile('rweek', '🗓️', "די וואך'ס נייעס", "This week's news", RW ? (RW.story ? L('די הויפט נייעס פון די וואך', "The week's main news") : RW.digest ? L('סך הכל פון די וואך · ', 'Week summary · ') + RW.n : RW.n + ' ' + L('נייעס', 'stories')) : L('סך הכל פון די וואך', 'the week in summary'), 'linear-gradient(135deg,#3a5ab0,#1d2763)'));
-    if (lang !== 'en') { // v146 (Eli 8:03 AM): ours first, then all stations, then Kol Mevaser last; English mode = only our own tiles
+    if (lang !== 'en') { // v146 (the user 8:03 AM): ours first, then all stations, then Kol Mevaser last; English mode = only our own tiles
     out.push(tile('read', '🗂️', 'אלע נייעס', 'All news', (D.read || []).length + ' ' + L('נייעס · אלע סטעישנס', 'stories · all stations'), G.all));
-    // v172 (Eli 4:04 PM): no Ivelt tile — Ivelt is only a source (its news goes into the main list and the roundup in our own words; never linked)
-    // v171 (Eli 3:15 PM "a little bit emergency"): Williamsburg 365 / ZemelVIN / Daily Monroe are NOT separate tiles — their stories only feed the roundup (די צייטונג, today/week) and the main news list, credited per item
+    // v172 (the user 4:04 PM): no Ivelt tile — Ivelt is only a source (its news goes into the main list and the roundup in our own words; never linked)
+    // v171 (the user 3:15 PM "a little bit emergency"): Williamsburg 365 / ZemelVIN / Daily Monroe are NOT separate tiles — their stories only feed the roundup (די צייטונג, today/week) and the main news list, credited per item
     out.push(tile('papers', '🗞️', 'צייטונגען', 'Papers', L('לויט ארט', 'by place'), G.pp));
     const wk = (WKD && WKD.papers) ? WKD.papers.filter((p) => p.issues && p.issues[0] && Date.now() - new Date(p.issues[0].date + 'T12:00:00') < 7 * 864e5).length : 0;
     out.push(tile('week', '📰', 'וואכנבלעטער', 'Weeklies', wk ? wk + ' ' + L('נייע', 'new') : '', G.pp));
     out.push(tile('media', '📸', 'נייעס בילדער און ווידעאס', 'News pictures & videos', L('ווידעאס · בילדער', 'videos · pictures'), G.md));
-    // v147b (Eli 8:32 AM): Kol Mevaser = ONE tile, only their בולעטין (voice bulletins + the short written bulletin items), newest first
+    // v147b (the user 8:32 AM): Kol Mevaser = ONE tile, only their בולעטין (voice bulletins + the short written bulletin items), newest first
     if (!bulPaper || !kmTx || !kmNa) Promise.all([bulPaperLoad(), kmTxLoad(), kmNaLoad()]).then(() => { if (route[0] === 'b' && route[1] === 'news' && !route[2]) renderNewsBox(''); });
     const ka = kmAllAudio(D); const kl = ka[0];
-    out.push(tile('kmall', '🎙️', 'לעצטע נייעס', 'Latest news', /* v158 (Eli 11:05 AM): renamed from 'קול מבשר בולעטין' */ kl ? esc(hhm(kl.d)) + ' · ' + esc(ago(kl.d)) + ' · ' + ka.length + ' ' + L('נייעס', 'items') : L('הערן', 'listen'), G.km, kl && kl.d > kmSeen));
+    out.push(tile('kmall', '🎙️', 'לעצטע נייעס', 'Latest news', /* v158 (the user 11:05 AM): renamed from 'קול מבשר בולעטין' */ kl ? esc(hhm(kl.d)) + ' · ' + esc(ago(kl.d)) + ' · ' + ka.length + ' ' + L('נייעס', 'items') : L('הערן', 'listen'), G.km, kl && kl.d > kmSeen));
     }
     nbList = []; nbTop = [];
     NF = nfStories(); const nfh = nfHTML(NF); try { store.set('nfseen', Date.now()); } catch (e) {}
@@ -1933,11 +1933,11 @@ async function renderNewsBox(sub) {
     return;
   }
   if (sub === 'ivelt') { location.replace('#/b/news'); return; } // v172: Ivelt is a source only
-  if (sub === 'ivelt') { // v158: Ivelt's public forums — newest activity, title + a short piece of the newest post; tap = the thread on Ivelt. v161 (Eli 11:35 AM "scroll down to the end"): all fitting sections, with chips
+  if (sub === 'ivelt') { // v158: Ivelt's public forums — newest activity, title + a short piece of the newest post; tap = the thread on Ivelt. v161 (the user 11:35 AM "scroll down to the end"): all fitting sections, with chips
     const j = await ivLoad(true); if (route[2] !== sub) return;
     const g = route[3] === 'n' || route[3] === 'i' ? route[3] : '';
     const all = ((j && j.items) || []).filter((x) => x.T && !BANNED.test(x.T + ' ' + (x.x || '')));
-    const list = all.filter(fresh48).filter((x) => !g || (x.g || 'n') === g).map((x) => ({ T: x.T, t: x.T, sum: (x.f ? x.f + ' · ' : '') + (x.x || ''), x: x.x || '', u: x.u, d: x.d, s: 'ivelt', sn: 'אייוועלט', im: x.im || '', _chk: 0 /* v178 (Eli 6:31 PM: a W365 'W' logo as the story picture): a station's own picture shows only once the photo check passed it (pics_by_url / news_top) */, _k: 'read', _ivelt: 1 }));
+    const list = all.filter(fresh48).filter((x) => !g || (x.g || 'n') === g).map((x) => ({ T: x.T, t: x.T, sum: (x.f ? x.f + ' · ' : '') + (x.x || ''), x: x.x || '', u: x.u, d: x.d, s: 'ivelt', sn: 'אייוועלט', im: x.im || '', _chk: 0 /* v178 (the user 6:31 PM: a W365 'W' logo as the story picture): a station's own picture shows only once the photo check passed it (pics_by_url / news_top) */, _k: 'read', _ivelt: 1 }));
     nbList = list;
     const chip = (k, yi, en) => `<a class="chip${g === k ? ' on' : ''}" href="#/b/news/ivelt${k ? '/' + k : ''}" ${g === k ? 'aria-current="true"' : ''}>${L(yi, en)} <small>${k ? all.filter((x) => (x.g || 'n') === k).length : all.length}</small></a>`;
     view.innerHTML = `<div class="nbx">${back}<div class="nb-h">💬 ${L('אייוועלט', 'Ivelt')} <small>${list.length}</small></div><div class="chips iv-chips">${chip('', 'אלע', 'All')}${chip('n', 'נייעס', 'News')}${chip('i', 'אינטערעסאנט · היסטאריע · צדיקים', 'Interesting · history')}</div>${list.length ? `<div class="nb-list">${list.map(nbCard).join('')}</div>` : `<p class="empty">${L('נאך נישטא — קוקט שפעטער', 'Nothing yet — check later')}</p>`}<p class="srcnote">מקור: אייוועלט (ivelt.com)</p></div>`;
@@ -1980,7 +1980,7 @@ view.addEventListener('click', (e) => {
   navSet(nbList, n0, nbOpen); nbOpen(i, n0);
 }, true);
 
-// v176 (Eli 5:54 PM "go from one news to the next without pressing a button"): at the end of a story, the next one — it opens by itself after 5 s
+// v176 (the user 5:54 PM "go from one news to the next without pressing a button"): at the end of a story, the next one — it opens by itself after 5 s
 // (only when "auto next" is on in Settings; ✕ or scrolling back up stops it; swipe left/right moves between stories too)
 let rdNextT = 0; let rdNextObs = null;
 function rdNextStop() { clearTimeout(rdNextT); rdNextT = 0; const b = document.getElementById('rdnext'); if (b) b.classList.remove('run'); }
@@ -2001,7 +2001,7 @@ function nbOpen(i, n, viaNav) { // v158: one opener for a news-box row, also use
   if (i._ivelt) return; // v172: never open Ivelt itself
   if (i._tgv) { window.open(i.u, '_blank', 'noopener'); return; } // v166: a ZemelVIN video post plays on Telegram's own page (nothing downloaded) // v158: Ivelt thread on Ivelt itself
   if (i._k === 'bul') { playKM(i); goR('bul/' + i.d); return; }
-  if (i._k === 'kmclip' || i._k === 'aud') { playAudio(nbPlayable(i), undefined, nbList.slice(n + 1).filter((x) => x._k === 'kmclip' || (x._k === 'aud' && x.na)).map(nbPlayable)); return; } // v149: tap a story = hear it, then the next stories · v176 (Eli 5:54 PM "go from one news to the next without pressing"): every recording in the list, one after the other
+  if (i._k === 'kmclip' || i._k === 'aud') { playAudio(nbPlayable(i), undefined, nbList.slice(n + 1).filter((x) => x._k === 'kmclip' || (x._k === 'aud' && x.na)).map(nbPlayable)); return; } // v149: tap a story = hear it, then the next stories · v176 (the user 5:54 PM "go from one news to the next without pressing"): every recording in the list, one after the other
   const nbVq = () => nbList.slice(n + 1).filter((x) => x && ((x._k === 'vid' && (x.vu || x.mv)) || (x._k === 'vid2' && (x.vu || x.v)))).map((x) => (x._k === 'vid' ? { ...x, vu: x.vu || x.mv } : x.vu ? { s: x.s, t: x.T, T: x.T, vu: x.vu } : { s: x.s, t: x.T, T: x.T, v: x.v })); /*v252n*/
   if (i._k === 'vid') { playVideo({ ...i, vu: i.vu || i.mv }, nbVq()); return; }
   if (i._k === 'vid2') { playVideo(i.vu ? { s: i.s, t: i.T, T: i.T, vu: i.vu } : { s: i.s, t: i.T, T: i.T, v: i.v }, nbVq()); return; } // v142 'אלע נייעס'
@@ -2023,7 +2023,7 @@ view.addEventListener('click', (e) => {
   const it = e.target.closest('[data-bpit]'); if (it) { bulCur = +it.dataset.bpit; bulPlayFrom(kl, bulCur); bulStory(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const od = e.target.closest('[data-bpold]'); if (od) { location.replace('#/bul/' + od.dataset.bpold); return; }
 });
-// v94 (Eli 7:08 "turn on everything from the phone, put it in the app"): real web permission requests + their state
+// v94 (the user 7:08 "turn on everything from the phone, put it in the app"): real web permission requests + their state
 async function permPaint() {
   const set = (k, ok) => { const el = document.querySelector(`[data-permst="${k}"]`); if (el) { el.textContent = ok === true ? '✓' : ok === false ? '✕' : '?'; el.className = 'permst ' + (ok === true ? 'ok' : ok === false ? 'no' : ''); } };
   try { set('notifications', 'Notification' in window ? (Notification.permission === 'granted' ? true : Notification.permission === 'denied' ? false : null) : false); } catch (e) {}
@@ -2107,14 +2107,14 @@ function mediaHTML(i, a) {
 async function renderRead() {
   const i = readItem; if (!i) { location.replace('#/'); return; }
   yItem(i); // v180: spelling pass (our own translations get the heimish spelling; a source's own words only lose encoding glitches)
-  // v178 (Eli 6:31 PM: "no previous/next on the story page"): a story opened from anywhere (home, אלע נייעס, roundup, a link) gets ⏮/⏭ through the main news list
+  // v178 (the user 6:31 PM: "no previous/next on the story page"): a story opened from anywhere (home, אלע נייעס, roundup, a link) gets ⏮/⏭ through the main news list
   if ((!NAV || !NAV.list.includes(i)) && !i.pdf) nbData().then((D) => { if (readItem !== i || (NAV && NAV.list.includes(i))) return; const L0 = (D && D.read) || []; let n = L0.findIndex((x) => x.u && x.u === i.u); const list = n >= 0 ? L0 : [i, ...L0]; if (n < 0) n = 0; navSet(list, n, nbOpen); if (NAV) NAV.h = '#/b/news/read'; }).catch(() => {});
   setHead(L('נייעס', 'News'));
   const hb = lang === 'en' || i.na || storyAudio[i.u] ? `<button class="hearall" id="hearone">▶ ${L('הערט די נייעס 🎙', 'Listen to this story')}</button>` : '';
   view.innerHTML = `<article class="art">${hb}<h1 dir="auto">${esc(i.T || i.t)}</h1><div class="am">${i.d ? esc(ago(i.d)) : ''}</div><div class="skel"></div><div class="skel"></div></article>`;
   const yb = lang === 'yi' || i.nolink ? (i.b || YTB[i.u] || '') : ''; // v172: nolink (Ivelt) = only our own text, never fetched
   let a = yb ? { h: yb.split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean).map((p) => '<p>' + esc(p) + '</p>').join(''), text: yb, full: 1, vids: [], pics: [] } : lang === 'yi' && i.tr ? { h: i.x ? '<p>' + esc(i.x) + '</p>' : '', text: 1, full: 0, vids: [], pics: [] } : await storyHTML(i); if (readItem !== i || route[0] !== 'read') return;
-  // v123 (QA P1-1/2/3, Eli 9:00 "only a small line"): never an English article body in Yiddish mode, never an empty page, never banned words in the body
+  // v123 (QA P1-1/2/3, the user 9:00 "only a small line"): never an English article body in Yiddish mode, never an empty page, never banned words in the body
   if (lang === 'yi' && !yb) {
     const ysum = [i.x, i.sum].filter((s) => s && hebDominant(s)).sort((p, q) => q.length - p.length)[0] || '';
     const at = a && typeof a.text === 'string' ? a.text : '';
@@ -2130,7 +2130,7 @@ async function renderRead() {
   }
   const m = mediaHTML(i, a);
   const others = (i.also || []).filter((o) => title({ ...o }) !== null).map((o) => `<button class="alsob" data-s="${esc(o.s)}" data-u="${esc(o.u)}">📰 <small dir="auto">${esc(o.t)}</small></button>`).join('');
-  // v149 (Eli 8:48 AM "when I open the news the picture disappears"): the SAME picture the list showed — its real photo, the matched photo, or the same drawn tile
+  // v149 (the user 8:48 AM "when I open the news the picture disappears"): the SAME picture the list showed — its real photo, the matched photo, or the same drawn tile
   let heroSrc = ''; let altCat = /^y24|^km/.test(String(i.s || '')) || i._kmb ? 'km' : (i._cat || 'news'); let useCard = false;
   if (showImg) {
     if (i._pic !== undefined) { heroSrc = i._pic || (OGIMG[i.u] && i._pcard ? OGIMG[i.u] : ''); if (i._pcat) altCat = i._pcat; useCard = !heroSrc && i._pcard === 'cat'; }
@@ -2171,7 +2171,7 @@ view.addEventListener('click', (e) => {
 let storyAudio = {};
 async function loadStoryAudio() {
   try { const r = await fetch('/audio/stories.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); storyAudio = {}; (j.items || []).forEach((x) => { if (x.u && x.file) storyAudio[x.u] = x; }); } } catch (e) {}
-  // v178 (Eli 6:54 PM "in English read every news story"): pre-made English story audio, two men (Chris + Eli's own voice), words light up
+  // v178 (the user 6:54 PM "in English read every news story"): pre-made English story audio, two men (Chris + the user's own voice), words light up
   if (lang === 'en') try { const r = await fetch('/data/en_audio.json?t=' + Math.floor(Date.now() / 300e3)); if (r.ok) { const j = await r.json(); Object.entries((j && j.items) || {}).forEach(([u, x]) => { if (u && x && x.a && !/[\u0590-\u05FF]/.test(x.t || '')) storyAudio[u] = { u, file: x.a, dur: x.dur, v: x.v, en: 1 }; }); } } catch (e) {}
 }
 setInterval(() => { if (lang === 'en') loadStoryAudio(); }, 300e3);
@@ -2188,7 +2188,7 @@ let uttGen = 0; let hearing = false; let hearList = []; let hearIdx = 0; let chu
 function isMaleEn(v) { return !!v && /^en/i.test(v.lang) && /male|david|guy|james|daniel|george|alex|fred|aaron|arthur|gordon|reed|rishi|tom|mark|christopher|eric|roger/i.test(v.name) && !/female|samantha|karen|victoria|zira|susan|moira|tessa|fiona|ava|allison|kate|serena|martha|nicky|shelley|sandy|flo|grandma/i.test(v.name); } // v175: English phone voice = men only
 function voiceFor(text) {
   const vs = 'speechSynthesis' in window ? speechSynthesis.getVoices() : [];
-  if (/[\u0590-\u05FF]/.test(text)) return null; // v175 (Eli 4:39 PM): never a generated Yiddish/Hebrew voice
+  if (/[\u0590-\u05FF]/.test(text)) return null; // v175 (the user 4:39 PM): never a generated Yiddish/Hebrew voice
   const male = isMaleEn;
   return { lang: 'en-US', v: vs.find((v) => /^en[-_]US/i.test(v.lang) && male(v)) || vs.find(male) || null }; // English: men's voices only
 }
@@ -2237,7 +2237,7 @@ function speakChunk(tok) {
   speechSynthesis.speak(u);
   if (chunks.length) $('#aseek').value = Math.round(chunkIdx / chunks.length * 1000);
 }
-// v252 (Eli Nov 8 9:22 PM: "always go to the next … not only five times, always. Anything on the app"): a list goes on past the rows shown — the rest of the whole list the item came from
+// v252 (the user Nov 8 9:22 PM: "always go to the next … not only five times, always. Anything on the app"): a list goes on past the rows shown — the rest of the whole list the item came from
 function anKey(x) { return x ? String(x.u || x.a || x.v || x.vu || x.na || '') + '|' + String(x.t || '') : ''; }
 function anMore(last, have, ok) { if (!last) return []; const hk = new Set((have || []).map(anKey)); const lk = anKey(last); const P = [];
   try { P.push([itemsFor('news') || [], 0]); } catch (e) {} try { P.push([nbList || [], 0]); } catch (e) {} try { P.push([(data.torah && data.torah.items) || [], 1]); } catch (e) {}
@@ -2330,7 +2330,7 @@ async function renderPdf() {
     view.onclick = (e) => { const z = e.target.closest('[data-pz]'); if (!z || route[0] !== 'pdf') return; pdfZoom = Math.min(3, Math.max(1, pdfZoom + (+z.dataset.pz) * 0.5)); box.style.overflowX = pdfZoom > 1 ? 'auto' : ''; box.querySelectorAll('.pdfpg').forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > -800 && r.top < innerHeight + 800) draw(el).catch(() => {}); else el.dataset.done = ''; }); };
   } catch (e) { const b = $('#pdfpages'); if (b) b.innerHTML = `<div class="empty">${L('די צייטונג האט זיך נישט געעפנט. פרובירט שפעטער.', 'The paper did not open. Try later.')}</div>`; }
 }
-// v66 (Eli 5:11 "take the simchas off all that stuff, just the simchas of the day, organized in the box"): every simcha item is taken OUT of every list as it arrives and kept here; #/simchas shows today's, grouped by kind
+// v66 (the user 5:11 "take the simchas off all that stuff, just the simchas of the day, organized in the box"): every simcha item is taken OUT of every list as it arrives and kept here; #/simchas shows today's, grouped by kind
 const SIM_KINDS = [
   ['chas', 'חתונות', 'Weddings', '💍', /חתונ|נישואי|wedding|chasuna/i],
   ['sb', 'שבע ברכות', 'Sheva brachos', '🍷', /שבע[ -]ברכות|sheva brach/i],
@@ -2350,7 +2350,7 @@ function simKind(i) {
   return '';
 }
 const SIMPOOL = {}; // u → item (with .sk kind)
-// v102 (Eli: "all names, both sides"): each side on its own line; grandparents / shadchan as a lighter sub-line
+// v102 (the user: "all names, both sides"): each side on its own line; grandparents / shadchan as a lighter sub-line
 function simWho(w) { return String(w || '').split(/\s+–\s+/).map((side) => { const ps = side.split(/\s+·\s+/); return '<span class="simside">' + esc(ps[0]) + ps.slice(1).map((q) => '<span class="simsub">' + esc(q) + '</span>').join('') + '</span>'; }).join(''); }
 var SIMEXT = { items: [], at: 0 }; // v83: ordinary simchas from the free simcha feeds (data/simchas.json, made by simchas_make.py): {k,w,p,d,g}
 const SIMCAT = /^\/api\/(c\/(news|video|interview|listen)\b|find|search)/;
@@ -2369,7 +2369,7 @@ async function getSimchas(force, fast) { // v176 (audit: blank at 6 s on a cold 
     (async () => { if (force || !SIMEXT.at || Date.now() - SIMEXT.at > 10 * 60e3) { try { const j = await (await fetch('/data/simchas.json?h=' + Math.floor(Date.now() / 6e5))).json(); SIMEXT.file = Array.isArray(j.items) ? j.items : []; SIMEXT.upd = +j.updated || 0; SIMEXT.at = Date.now(); } catch (e) {} } })(),
     (async () => { if (fast) return; if (force || !SIMEXT.lat || Date.now() - SIMEXT.lat > 10 * 60e3) { try { const ac = new AbortController(); const tmo = setTimeout(() => ac.abort(), 7000); const j = await (await fetch('/api/simx', { signal: ac.signal })).json(); clearTimeout(tmo); if (Array.isArray(j.items)) { SIMEXT.live = j.items; SIMEXT.lat = Date.now(); } } catch (e) {} } })(),
     (async () => { if (fast) return; if (force || !srcData.simcha || Date.now() - srcData.simcha.at > 5 * 60e3) { try { const j = await (await fetch('/api/s/simcha' + (force ? '?t=' + Date.now() : ''))).json(); srcData.simcha = { items: j.items || [], at: Date.now(), more: !!j.more, p: 0 }; } catch (e) {} } })()]);
-  // v225 (Eli 11:52 AM Nov 6 "everything live by itself"): the site reads the same simcha feeds live (/api/simx); a row the box has not written up yet shows in the feed's own words until the box's Yiddish row (same id) takes its place. No live answer = the box file alone, as before.
+  // v225 (the user 11:52 AM Nov 6 "everything live by itself"): the site reads the same simcha feeds live (/api/simx); a row the box has not written up yet shows in the feed's own words until the box's Yiddish row (same id) takes its place. No live answer = the box file alone, as before.
   { const f = SIMEXT.file || []; const ids = new Set(f.map((x) => x && x.id)); const since = (SIMEXT.upd || 0) - 30 * 60e3;
     const nw = (SIMEXT.upd && Array.isArray(SIMEXT.live)) ? SIMEXT.live.filter((x) => x && x.id && x.w && !ids.has(x.id) && x.d > since && !BANNED.test(x.w + ' ' + (x.p || ''))) : [];
     if (SIMEXT.file) SIMEXT.items = nw.length ? f.concat(nw) : f; }
@@ -2385,9 +2385,9 @@ async function getSimchas(force, fast) { // v176 (audit: blank at 6 s on a cold 
   return { day, items: list, groups, d: list[0] ? list[0].d : 0, all };
 }
 function simDayWord(r) { return r.day === 'today' ? L('היינט', 'Today') : r.day === 'yesterday' ? L('נעכטן — היינט נאך נישטא', 'Yesterday — none yet today') : L('לעצטע שמחות', 'Latest simchas'); }
-// v79 (Eli 5:42 "only the actual simchas… write it by your own, not from them… one big list"): our own plain list — kind, who, where — grouped by day, today first; no articles, no pictures, no links
+// v79 (the user 5:42 "only the actual simchas… write it by your own, not from them… one big list"): our own plain list — kind, who, where — grouped by day, today first; no articles, no pictures, no links
 
-// v92 (Eli 6:59): the hall's full name + street address. Checked against public listings (maps / venue pages) Nov 1, 2026. a = how papers/feeds write it.
+// v92 (the user 6:59): the hall's full name + street address. Checked against public listings (maps / venue pages) Nov 1, 2026. a = how papers/feeds write it.
 const HALLS = [
   { a: /עטרת\s*חנ?י?קא|ateres chynka/i, n: 'אולם עטרת חנקא', q: 'Ateres Chynka Hall, 129 Elmwood Ave, Brooklyn, NY 11230', ad: '129 Elmwood Ave, בארא פארק' },
   { a: /עטרת\s*גאלדא|ateres golda/i, n: 'אולם עטרת גאלדא', q: 'Ateres Golda Hall, 1362 50th St, Brooklyn, NY', ad: '1362 50th St, בארא פארק' },
@@ -2408,7 +2408,7 @@ function hallFix(p) {
   if (!h) return p;
   return ['🏛️ ' + h.n + ' — ' + h.ad].concat(segs.slice(1)).join(' · ');
 }
-// v93 (Eli 7:05 "Google Maps links for everything" — his own ask, the one exception to nothing-links-out): the map search for a row's place
+// v93 (the user 7:05 "Google Maps links for everything" — his own ask, the one exception to nothing-links-out): the map search for a row's place
 const SIMTOWN = { frumtoronto: ['טאראנטא', 'Toronto, ON'], luachlkwd: ['לייקוואוד', 'Lakewood, NJ'], /*v336ar*/ gitmorgen: ['וויליאמסבורג', 'Williamsburg, Brooklyn, NY'], dvaryoim: ['וויליאמסבורג', 'Williamsburg, Brooklyn, NY'], luachbp: ['בארא פארק', 'Boro Park, Brooklyn, NY'], luachmon: ['מאנסי', 'Monsey, NY'], kjweekly: ['קרית יואל', 'Kiryas Joel, NY'] };
 function simMap(p, s) {
   if (!p) return '';
@@ -2428,8 +2428,8 @@ function simMapRow(i, x) { // a real place first; else the first town printed be
   const ext = (SIMEXT.items || []).find((y) => y.w === x.who && y.p_en); if (ext) { const p0 = ext.p_en.split(/\s*·\s*/)[0]; return { q: p0, t: p0 }; }
   return null;
 }
-// v99 (Eli 7:12 PM Nov 1: "all Jewish areas should be separate"): every simcha gets one area — the hall's town, else the place/town printed with the names, else the paper's own town
-const SIM_AREAS = [ /*v336ar (Eli Nov 10 9:28 PM "add all Jewish areas"): every area that has simchas shows; the first match wins, so a neighborhood comes before its city; 4th = region*/
+// v99 (the user 7:12 PM Nov 1: "all Jewish areas should be separate"): every simcha gets one area — the hall's town, else the place/town printed with the names, else the paper's own town
+const SIM_AREAS = [ /*v336ar (the user Nov 10 9:28 PM "add all Jewish areas"): every area that has simchas shows; the first match wins, so a neighborhood comes before its city; 4th = region*/
   ['וויליאמסבורג', 'Williamsburg', /וו?יל(?:י)?אמסבורג|וומ"ס|williamsburg|1121[16]|11249/i, 'ny'],
   ['בארא פארק', 'Boro Park', /בארא ?פארק|(?:^|[\s(])ב"פ(?:$|[\s),])|boro(?:ugh)? ?park|11219|11204|11218/i, 'ny'],
   ['קראון הייטס', 'Crown Heights', /קראון[ -]?הייטס|קרוין הייטס|crown heights|11213|11225/i, 'ny'],
@@ -2555,7 +2555,7 @@ function simAreaOf(i, x) {
   if (!ar && !i.ext) ar = simAreaTest((i.T || '') + ' ' + (i.t || '') + ' ' + (i.x || ''));
   if (!ar && i.wen) ar = simAreaTest(i.wen);
   i._a = ar || SIM_OTHER[0];
-  // v190 (Eli Nov 3): a simcha shows under EVERY town printed in it (chosson side or kallah side), not only the first one
+  // v190 (the user Nov 3): a simcha shows under EVERY town printed in it (chosson side or kallah side), not only the first one
   const aa = new Set([i._a]); (Array.isArray(i.aa) ? i.aa : []).forEach((q) => { if (SIM_AREAS.some((z) => z[0] === q)) aa.add(q); });
   String((x && x.who) || i.w || '').replace(/\(([^()]{2,25})\)/g, (m, g) => { const t = simAreaTest(g); if (t) aa.add(t); return m; });
   i._aa = [...aa];
@@ -2631,9 +2631,9 @@ async function renderSimchas(force) {
   if (grp === 'h') all = all.filter((i) => i.g === 'h'); else if (grp === 'o') all = all.filter((i) => i.g !== 'h');
   const allK = all;
   if (want && SIM_KINDS.some((k) => k[0] === want)) all = all.filter((i) => i.sk === want);
-  const kinds = SIM_KINDS.map((k) => ({ k: k[0], ic: k[3], n: allK.filter((i) => i.sk === k[0]).length, yi: k[1], en: k[2] })).filter((k) => k.n || k.k === 'tn' || k.k === 'br'); // v99: תנאים and וואך נאכט always have their chip (Eli)
+  const kinds = SIM_KINDS.map((k) => ({ k: k[0], ic: k[3], n: allK.filter((i) => i.sk === k[0]).length, yi: k[1], en: k[2] })).filter((k) => k.n || k.k === 'tn' || k.k === 'br'); // v99: תנאים and וואך נאכט always have their chip (the user)
   const chips = kinds.length > 1 ? '<div class="chips simchips"><button class="chip" data-simf=""' + (!want ? ' aria-pressed="true"' : '') + '>' + L('אלע', 'All') + '</button>' + kinds.map((g) => `<button class="chip" data-simf="${g.k}"${want === g.k ? ' aria-pressed="true"' : ''}>${g.ic} ${esc(L(g.yi, g.en))} <b>${g.n}</b></button>`).join('') + '</div>' : '';
-  // v92 (Eli 6:59): everyone's simchas first; the Rebbishe ones (from the news) in their own section at the bottom, same full-row format
+  // v92 (the user 6:59): everyone's simchas first; the Rebbishe ones (from the news) in their own section at the bottom, same full-row format
   const mkDays = (arr) => { const ds = []; arr.forEach((i) => { const k = dayKey(i.d); let g = ds.find((x) => x.k === k); if (!g) { g = { k, d: i.d, its: [] }; ds.push(g); } g.its.push(i); }); return ds; };
   const kic = (k) => (SIM_KINDS.find((x) => x[0] === k) || SIM_KINDS[SIM_KINDS.length - 1])[3];
   const kLabel = (i, x) => { const w = String(x.who || ''); if (i.sk === 'br') { if (/^וואך ?נאכט/.test(w)) return ['וואך נאכט', 'Vach nacht']; if (/^שלום זכר/.test(w)) return ['שלום זכר', 'Shalom zachar']; if (/^פדיון הבן/.test(w)) return ['פדיון הבן', 'Pidyon haben']; } if (i.sk === 'tn' && /תנאים/.test(w)) return ['תנאים', 'Tenaim']; return simOne(i.sk); };
@@ -2642,10 +2642,10 @@ async function renderSimchas(force) {
     const tm = new Date(i.d).toLocaleTimeString(lang === 'en' ? 'en-US' : 'he-IL', { hour: 'numeric', minute: '2-digit' });
     return `<li class="simrow"><span class="simic">${kic(i.sk)}</span><span class="simtx"><span class="simk">${esc(L(kw[0], kw[1]))}${i._a && (!i.ext || area) ? ' · ' + esc(i._a) : ''}</span><b dir="auto">${x.rel === 'mit' ? L('מיט ', 'with ') : x.rel ? esc(x.rel) + L(' פון ', ' of ') : ''}${lang === 'en' && i.wen ? esc(i.wen) : simWho(x.who)}</b>${pl ? `<small dir="auto">${/^🏛️/.test(pl) ? '' : '📍 '}${esc(pl)}</small>` : ''}${(() => { const m = simMapRow(i, x); return m ? `<a class="simmap" href="${esc(mapsUrl(m.q))}" target="_blank" rel="noopener">📍 ${L('מעפ', 'Map')}${m.t ? ' · ' + esc(m.t) : ''}</a>` : ''; })()}${i.src === 'dvaryoim' ? `<small class="simcred">${L('מקור: דבר יום ביומו', 'Source: Dvar Yoim')}</small>` : ''}</span><span class="simtm" dir="ltr">${esc(tm)}</span></li>`;
   }).join('') + '</ul>').join('');
-  // v99: area chips on top + one section per area (Eli 7:12 PM)
+  // v99: area chips on top + one section per area (the user 7:12 PM)
   const ANAMES = SIM_AREAS.map((q) => [q[0], q[1]]).concat([SIM_OTHER]);
   allK.forEach((i) => simAreaOf(i, i._p || simParse(i)));
-  let area = SIMA; // v190 (Eli Nov 3: kept getting stuck on one town): the town filter always opens on אלע ערטער; a chosen town lasts only while you stay on the page
+  let area = SIMA; // v190 (the user Nov 3: kept getting stuck on one town): the town filter always opens on אלע ערטער; a chosen town lasts only while you stay on the page
   const aN = {}; all.forEach((i) => { (i._aa || [i._a]).forEach((q) => { aN[q] = (aN[q] || 0) + 1; }); }); // v190: every town in the row counts
   /*v336ar: NY / upstate / NJ towns each a chip; the rest under a region chip (🇮🇱 ארץ ישראל ›) that opens its cities below — only places that have simchas*/
   const rgOf = (a) => { const q = SIM_AREAS.find((z) => z[0] === a); return q ? q[3] : ''; };
@@ -2658,9 +2658,9 @@ async function renderSimchas(force) {
   const shown = !area ? all : area.startsWith('R:') ? all.filter((i) => (i._aa || [i._a]).some((q) => rgOf(q) === area.slice(2))) : all.filter((i) => i._a === area || (i._aa && i._aa.includes(area))); /*v336ar*/
   const regular = shown.filter((i) => i.ext), rebb = shown.filter((i) => !i.ext);
   const aHead = (q, n) => `<div class="simarea" id="sima-${esc(q[0])}">📍 ${esc(L(q[0], q[1]))} <small>${n}</small></div>`;
-  const regHTML = rowsHTML(mkDays(regular)); // v191 (Eli Nov 3 11:02: under אלע ערטער the town sections looked like a stuck Williamsburg filter): one list by day, all towns mixed; each card already shows its town
+  const regHTML = rowsHTML(mkDays(regular)); // v191 (the user Nov 3 11:02: under אלע ערטער the town sections looked like a stuck Williamsburg filter): one list by day, all towns mixed; each card already shows its town
   const body = regHTML + (rebb.length ? `<div class="simtop simrebb"><b>👑 ${L('ביי רביים און רבנים', 'Rebbes & rabbonim')}</b><small>${rebb.length}</small></div>` + rowsHTML(mkDays(rebb)) : '');
-  if (!want) { // v122 (Eli: "lots of boxes, on top a line of all the new things" — same as news): 🆕 newest simchas, then one box per kind
+  if (!want) { // v122 (the user: "lots of boxes, on top a line of all the new things" — same as news): 🆕 newest simchas, then one box per kind
     const SC = { chas: ['#c2416b', '#8a1f45'], sb: ['#7b4bc4', '#4f2d8c'], tn: ['#b8790e', '#875706'], sd: ['#2f5bd3', '#1b3891'], bm: ['#1e8a63', '#0e5e43'], br: ['#12938f', '#0a6663'], ap: ['#cf5139', '#972f1d'], bb: ['#2a7fb8', '#175785'], ot: ['#5b7a3a', '#3d5524'] };
     const SUB = { chas: 'וואו, ווען, ביי וועמען', sb: 'יעדן אוונט פון דער וואך', tn: 'תנאים · ווארט', sd: 'נייע שידוכים', bm: 'בר מצוה בחורים', br: 'ברית · שלום זכר · וואך נאכט', ap: 'אפשערן', bb: 'מזל טוב צום קינד', ot: 'אנדערע שמחות' };
     const newest = allK.slice().sort((a, b) => (b._t || b.d || 0) - (a._t || a.d || 0)).slice(0, 12);
@@ -2670,13 +2670,13 @@ async function renderSimchas(force) {
     return;
   }
   const simBack = `<button class="nb-back" data-simgo=""><i>‹</i> ${L('צוריק', 'Back')}</button>`;
-  const wantK = want ? SIM_KINDS.find((k) => k[0] === want) : null; // v128 (Eli 10:26 PM "the title at the simchas is a mess"): one clean title = the kind, no third chip row
+  const wantK = want ? SIM_KINDS.find((k) => k[0] === want) : null; // v128 (the user 10:26 PM "the title at the simchas is a mess"): one clean title = the kind, no third chip row
   view.innerHTML = `<div class="simp simp2"><div class="simtop">${simBack}<b>${wantK ? wantK[3] + ' ' + esc(L(wantK[1], wantK[2])) : '🎉 ' + L('אלע שמחות', 'All simchas')}</b><small>${shown.length}</small></div>` + achips + gchips + (want ? '' : chips) + (body || `<p class="empty">${want ? L('די צייטונגען האבן די וואך נאך נישט געדרוקט קיין ', 'The papers have not printed any ') + esc(L((SIM_KINDS.find((k) => k[0] === want) || ['', 'שמחות', 'simchas'])[1], (SIM_KINDS.find((k) => k[0] === want) || ['', '', 'simchas'])[2])) + L(' — מען קוקט יעדע האלבע שעה', ' yet — checked every half hour') : L('נאך נישטא קיין שמחות — קוקט שפעטער', 'No simchas yet — check later')}</p>`) + '</div>';
 }
 view.addEventListener('click', (e) => { if (route[0] !== 'simchas') return; const sg = e.target.closest('[data-simgo]'); if (sg) { go('simchas' + (sg.dataset.simgo ? '/' + sg.dataset.simgo : '')); return; } const ca = e.target.closest('[data-sima]'); if (ca) { SIMA = ca.dataset.sima; renderSimchas(); window.scrollTo(0, 0); return; } const cg = e.target.closest('[data-simg]'); if (cg) { try { localStorage.setItem('kh_simg', cg.dataset.simg); } catch (er) {} renderSimchas(); return; } const c = e.target.closest('[data-simf]'); if (c) { location.replace('#/simchas' + (c.dataset.simf ? '/' + c.dataset.simf : '')); } });
 view.addEventListener('click', (e) => { if (route[0] !== 'simchas' || true) return; const c = e.target.closest('[data-simk]'); if (c) { const el = document.getElementById('sim-' + c.dataset.simk); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } const o = e.target.closest('[data-open]'); if (o) openItem(cur[+o.dataset.open]); });
 const PAPERS = [['wb', 'וויליאמסבורג', 'Williamsburg', ['gitmorgen', 'dvaryoim']], ['bp', 'בארא פארק', 'Boro Park', ['luachbp']], ['monsey', 'מאנסי', 'Monsey', ['luachmon']], ['kj', 'קרית יואל', 'Kiryas Joel', ['kjweekly']], ['lkwd', 'לייקוואוד', 'Lakewood', ['luachlkwd']]]; /*v336ar*/
-// v158 (Eli: "דבר יום ביומו … with all the old issues, pick any date"): every issue back to 2009 — a date picker + month list; opens in our own PDF viewer
+// v158 (the user: "דבר יום ביומו … with all the old issues, pick any date"): every issue back to 2009 — a date picker + month list; opens in our own PDF viewer
 const DV_FIRST = '2009-07-31';
 function dvNY() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()); }
 function dvUrl(iso) { const [y, m, d] = iso.split('-').map(Number); return `https://dvaryoim.com/images/Dvar_Yoim_${m}_${d}_${String(y).slice(2)}.pdf`; }
@@ -2745,7 +2745,7 @@ function renderFind() {
     `<button class="more2" data-sefq="${esc(q0)}">📚 ${L('זוכט דאס אין די ספרים', 'Search this in the seforim')}</button>` + (!tiles.length && !cur.length ? `<div class="empty" id="fnone">${L('נישט געפונען', 'Nothing found')}</div>` : '');
   findSimLev(q, q0); findMore(q, q0);
 }
-// v146 (Eli 8:0x AM Nov 2 "everything searchable"): more sections in the one search — our roundups, all-stations news, videos (every person + every title),
+// v146 (the user 8:0x AM Nov 2 "everything searchable"): more sections in the one search — our roundups, all-stations news, videos (every person + every title),
 // music (singers, albums, songs) and the siddur. Big catalogs come from data/search_vid.json + data/search_mus.json, fetched only on the first search.
 const SRCH = {}; const SRCHp = {};
 function srchLoad(k, url) { if (SRCH[k]) return Promise.resolve(SRCH[k]); if (!SRCHp[k]) SRCHp[k] = fetch(url).then((r) => (r.ok ? r.json() : null)).then((j) => { SRCH[k] = j; return j; }).catch(() => { SRCHp[k] = null; return null; }); return SRCHp[k]; }
@@ -2826,7 +2826,7 @@ aud.addEventListener('ended', () => {
   if (aMode === 'story') { if (autoNext) hearNext(); return; }
   if (!autoNext) aQueue = aQueue.filter((x) => x.s === 'km'); // the parts of one bulletin always continue
   const n = aQueue.shift(); if (n) { const q = aQueue; playAudio(n, 0, q); }
-  else if (aMode === 'audio' && aNow && aNow.s === 'km') kmJump(1); else if (aMode === 'audio') anNextAudio(); /*v252n*/ // v195 (Eli 12:55 "it has to go automatically to the next news"): the next (earlier) Kol Mevaser bulletin plays by itself
+  else if (aMode === 'audio' && aNow && aNow.s === 'km') kmJump(1); else if (aMode === 'audio') anNextAudio(); /*v252n*/ // v195 (the user 12:55 "it has to go automatically to the next news"): the next (earlier) Kol Mevaser bulletin plays by itself
 });
 // v195: Kol Mevaser bulletins as one playlist (newest first) — ⏭ / the end of a bulletin = the next earlier one, ⏮ = back
 function kmBulList() { return (((data.listen && data.listen.items) || []).filter((x) => x && x.d && kmBulOk(x))).slice().sort((a, b) => b.d - a.d); } // v198: only Kol Mevaser's short bulletins (news/310), never the long show
@@ -2847,7 +2847,7 @@ $('#aseek').addEventListener('input', (e) => { if (aMode !== 'tts' && aud.durati
 $('#aplay').addEventListener('click', () => togglePlay());
 $('#aback').addEventListener('click', () => { if (hearing) hearPrev(); else aud.currentTime = Math.max(0, aud.currentTime - opt.skipB); });
 $('#afwd').addEventListener('click', () => { if (hearing) hearNext(); else aud.currentTime += opt.skipF; });
-// v194 (Eli 12:23 PM: "go to the previous part"): ⏮ / ⏭ move through the parts of a bulletin (and the clips queued after it); shown only when there is one
+// v194 (the user 12:23 PM: "go to the previous part"): ⏮ / ⏭ move through the parts of a bulletin (and the clips queued after it); shown only when there is one
 function trkBtns() { try { const p = $('#aprev'), n = $('#anext'); const km = aMode === 'audio' && aNow && aNow.s === 'km'; if (p) { p.hidden = aMode !== 'audio'; p.disabled = false; } if (n) { n.hidden = aMode !== 'audio'; n.disabled = !(aQueue.length || km || (aNow && aNow.s !== 'radio')); /*v252n*/ } } catch (e) {} } // v195: ⏮ / ⏭ always in the player
 $('#aprev').addEventListener('click', () => { if (hearing) { hearPrev(); return; } if (aud.currentTime > 5 && aNow && aNow.s !== 'km') { aud.currentTime = 0; return; } const p = aHist.pop(); if (!p) { if (!(aNow && aNow.s === 'km' && kmJump(-1))) { try { aud.currentTime = 0; } catch (e) {} } return; } if (aNow) aQueue.unshift(aNow); const q = aQueue; playAudio({ ...p, _prev: 1 }, 0, q); });
 $('#anext').addEventListener('click', () => { if (hearing) { hearNext(); return; } const n = aQueue.shift(); if (n) { const q = aQueue; playAudio(n, 0, q); } else if (aNow && aNow.s === 'km') kmJump(1); else anNextAudio(); }); /*v252n*/
@@ -2940,7 +2940,7 @@ async function goFull(lock) {
   try { await (f.requestFullscreen ? f.requestFullscreen({ navigationUI: 'hide' }) : f.webkitRequestFullscreen()); if (lock) { try { await screen.orientation.lock('landscape'); } catch (e) {} } return true; } catch (e) { return false; }
 }
 $('#vfull').addEventListener('click', async () => { $('#pfhint').hidden = true; if (!(await goFull(true))) toast(L('גאנצע סקרין ארבעט נישט', 'Full screen not available')); });
-// v292pip (Eli Nov 9 4:29 PM "why can't I make it small"): native video = the phone's own small window; YouTube blocks it on Android Chrome (uniplayer_block_pip, dev_pip/DIAG.md) — say so plainly and offer the ways that do work
+// v292pip (the user Nov 9 4:29 PM "why can't I make it small"): native video = the phone's own small window; YouTube blocks it on Android Chrome (uniplayer_block_pip, dev_pip/DIAG.md) — say so plainly and offer the ways that do work
 function vidMS() { if (!('mediaSession' in navigator)) return; const ms = navigator.mediaSession; const set = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
   set('play', () => { hv.play().catch(() => {}); }); set('pause', () => hv.pause()); set('stop', () => hv.pause());
   set('seekbackward', () => { hv.currentTime = Math.max(0, hv.currentTime - 15); }); set('seekforward', () => { hv.currentTime += 15; });
@@ -3373,7 +3373,7 @@ function nowTefila() { // which tefila is it now, by today's zmanim
   if (ms < alos) return { id: 'shema', yi: 'קריאת שמע על המטה', en: 'Shema at bedtime', alt: { id: 'maariv', yi: 'מעריב', en: 'Maariv' } };
   return { id: 'maariv', yi: 'מעריב', en: 'Maariv', alt: ms < tzeis ? { id: 'mincha', yi: 'מנחה', en: 'Mincha' } : null };
 }
-// v102 (Eli 7:43 PM: "all the short tefillos under מער — put everything in the siddur… everything about tefillah"): the short tefillos live in the תפילה box now (their pages are the tools module's t/tefila/*)
+// v102 (the user 7:43 PM: "all the short tefillos under מער — put everything in the siddur… everything about tefillah"): the short tefillos live in the תפילה box now (their pages are the tools module's t/tefila/*)
 const SHORT_TEF = [['t/tefila/bentshen', '🍞', 'ברכת המזון', 'Birkas Hamazon', 'בענטשן', 'Bentshen'], ['t/tefila/meeinshalosh', '🍇', 'על המחיה', 'Al Hamichya', 'מעין שלש', 'Me\'ein shalosh'], ['t/tefila/nefashos', '💧', 'בורא נפשות', 'Borei Nefashos', 'ברכה אחרונה', 'After-bracha'], ['t/tefila/derech', '🚗', 'תפילת הדרך', 'Tefilas Haderech', 'אויפ\'ן וועג', 'On the road'], ['t/tefila/asheryatzar', '🤲', 'אשר יצר', 'Asher Yatzar', 'ברכה', 'Bracha'], ['t/tefila/birchos', '🌅', 'ברכות השחר', 'Birchos Hashachar', 'אינדערפרי', 'Morning'], ['t/tefila/ksm', '🛏', 'קריאת שמע על המטה', 'Shema at bedtime', 'ביינאכט', 'At night'], ['t/omer', '🌙', 'ספירת העומר', 'Sefiras Haomer', 'מיט׳ן נוסח', 'With the nusach'], ['zman', '🕐', 'זמני תפילה', 'Zmanim', 'סוף זמן ק״ש / תפילה', 'Latest Shema / Tefillah'], ['mizrach', '🧭', 'מזרח', 'Mizrach', 'וואו צו דאווענען', 'Which way to daven']];
 const MAIN = ['shachris', 'mincha', 'maariv', 'shema', 'bentshen', 'brachos'];
 async function renderSiddur() {
@@ -3400,10 +3400,10 @@ view.addEventListener('input', (e) => {
   const hits = []; (sidIndex || []).forEach((g) => { if (QH(g.yi + ' ' + g.en, q)) hits.push([g.id, g.ic + ' ' + L(g.yi, g.en), '']); g.parts.forEach((pt, n) => { if (QH(pt, q)) hits.push([g.id + '/' + n, pt, L(g.yi, g.en)]); ((g.pc || {})[n] || []).forEach((x, k) => { if (QH(x[1] + ' ' + (x[2] || ''), q)) hits.push([g.id + '/' + n + '/' + k, x[1] + (x[2] ? ' · ' + x[2] : ''), L(g.yi, g.en) + ' · ' + pt]); }); }); });
   box.innerHTML = hits.length ? `<div class="items">${hits.slice(0, 30).map((h) => `<button class="plrow" data-sidp="${esc(h[0])}"><span>📖 ${esc(h[1])}</span>${h[2] ? `<small>${esc(h[2])}</small>` : ''}</button>`).join('')}</div>` : `<div class="empty">${L('נישט געפונען', 'Not found')}</div>`;
 });
-// v128 (Eli 10:10 PM Nov 1: "in the mikvahs, in the shuls … by the tefillas"): שולן + מקוואות (men only) inside תפילה — data/shuls.json from shuls_make.py (godaven public shul pages + hand-checked men's mikvaos)
+// v128 (the user 10:10 PM Nov 1: "in the mikvahs, in the shuls … by the tefillas"): שולן + מקוואות (men only) inside תפילה — data/shuls.json from shuls_make.py (godaven public shul pages + hand-checked men's mikvaos)
 const SHA = [['wb', 'וויליאמסבורג', 'Williamsburg'], ['kj', 'קרית יואל', 'Kiryas Joel'], ['bp', 'בארא פארק', 'Boro Park'], ['monsey', 'מאנסי', 'Monsey']];
 let shulData = null, shulMore = 60;
-// v130 (Eli 10:38 PM Nov 1: "make it near me"): first chip לעבן מיר (default) sorts every area by distance from the phone. The position stays in this page's memory only — never stored, never sent.
+// v130 (the user 10:38 PM Nov 1: "make it near me"): first chip לעבן מיר (default) sorts every area by distance from the phone. The position stays in this page's memory only — never stored, never sent.
 let shulPos = null, shulPosT = 0, shulGeo = '', shulGeoT = 0; const SH_WB = [40.7081, -73.9571];
 function shulAr() { let a = 'near'; try { a = localStorage.getItem('kh_shla2') || 'near'; } catch (e) {} return a === 'near' || SHA.some((x) => x[0] === a) ? a : 'near'; }
 function shulMi(a, b) { const R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(h))); }
@@ -3417,7 +3417,7 @@ function shulLocate(force) {
       () => { if (t0 !== shulGeoT) return; shulGeo = shulPos ? 'ok' : 'no'; if (route[0] === 'shuln') shulList(); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   } catch (e) { shulGeo = 'no'; }
 }
-// v133 (Eli 10:46 PM: "near me … everywhere in the whole world"): worldwide tiles (data/world, built weekly by world_make.py) merged into לעבן מיר.
+// v133 (the user 10:46 PM: "near me … everywhere in the whole world"): worldwide tiles (data/world, built weekly by world_make.py) merged into לעבן מיר.
 // Only tile files for a ~5° region are fetched (static files); the exact position never leaves the phone.
 let shulWorld = null, shulWorldK = '';
 function shulWorldLoad() {
@@ -3523,7 +3523,7 @@ document.addEventListener('click', (e) => {
 let wake = null;
 async function keepAwake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
 function releaseWake() { if (wake) { try { wake.release(); } catch (e) {} wake = null; } }
-// v-siddur (Eli Nov 8 2:56 PM "the tefillos and the zmiros, like zmiros Shabbos, is one big thing — divide it more"): a group opens as a LIST of its parts;
+// v-siddur (the user Nov 8 2:56 PM "the tefillos and the zmiros, like zmiros Shabbos, is one big thing — divide it more"): a group opens as a LIST of its parts;
 // long parts are split into pieces (index.json "pc": each zemer, each mizmor, each section on its own) and "sec" groups them (Friday night · Shabbos day · Shalosh Seudos · Motzei Shabbos);
 // one tap opens just that piece, ⬅ goes on to the next one; "all on one page" keeps the old long page. Text and nusach are the same files as before.
 const sidOffC = {};
@@ -3598,8 +3598,8 @@ view.addEventListener('click', (e) => { const b = e.target.closest('.sdshow'); i
 document.addEventListener('change', (e) => { if (e.target.id === 'sidjump') { const el = document.getElementById('sp' + e.target.value); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && route[0] === 'siddur' && route[1]) keepAwake(); });
 
-// ---------- שיעורים: the Chok-style page — the Chok, the Gemara (Daf Yomi) and Eli's speakers; one clear shiur each ----------
-const SPK = [['bid', "ר' אלימלך בידערמאן", "R' Elimelech Biderman", ['kmbid'], '🕯️']]; // speakers Eli confirmed (more get added here when he sends them)
+// ---------- שיעורים: the Chok-style page — the Chok, the Gemara (Daf Yomi) and the user's speakers; one clear shiur each ----------
+const SPK = [['bid', "ר' אלימלך בידערמאן", "R' Elimelech Biderman", ['kmbid'], '🕯️']]; // speakers the user confirmed (more get added here when he sends them)
 let dafData = store.get('daf', null); let shQ = '';
 async function loadDaf(force) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -3657,7 +3657,7 @@ async function renderSpeaker(id) {
 }
 view.addEventListener('click', (e) => { if (route[0] !== 'c' || route[1] !== 'torah') return; const b = e.target.closest('[data-spk]'); if (b) go('c/torah/' + b.dataset.spk); });
 
-// ---------- Gemara: pick a masechta and a daf — the Kol Halashon shiur, צורת הדף, טייטש and the Gemara text (ndy, Eli Nov 10 2:59 PM: no "today's Daf Yomi") ----------
+// ---------- Gemara: pick a masechta and a daf — the Kol Halashon shiur, צורת הדף, טייטש and the Gemara text (ndy, the user Nov 10 2:59 PM: no "today's Daf Yomi") ----------
 const gem0 = () => ({ ref: 'Berakhot.2', he: 'ברכות ' + hebNum(2) }); /*ndy*/
 const gemText = {}; /*ndy*/
 const gemClean = (h) => { h = String(h || '').replace(/<br\s*\/?>/gi, '<br>').replace(/<\/(p|div)>/gi, '</p>').replace(/<(p|div)(\s[^>]*)?>/gi, '<p>'); h = h.replace(/<(?!\/?(p|br|b|small|i|strong)\b)[^>]*>/gi, ''); h = h.replace(/<(p|b|small|i|strong)\s[^>]*>/gi, '<$1>'); return h.replace(/(<p>\s*<\/p>)+/g, '').trim(); }; /*ndy*/
@@ -3693,7 +3693,7 @@ async function renderDaf() { /*ndy*/
 }
 
 
-// v5: English mode — English maggidei shiur on the same daf (R' Eli Stefansky; R' Sruly Bornstein as backup)
+// v5: English mode — English maggidei shiur on the same daf (R' the user Stefansky; R' Sruly Bornstein as backup)
 let enDaf = null; const TZN = {"Berakhot": "Berachos", "Shabbat": "Shabbos", "Eruvin": "Eruvin", "Pesachim": "Pesachim", "Shekalim": "Shekalim", "Yoma": "Yoma", "Sukkah": "Sukah", "Beitzah": "Beitzah", "Rosh Hashanah": "Rosh Hashanah", "Taanit": "Ta'anis", "Megillah": "Megilah", "Moed Katan": "Moed Katan", "Chagigah": "Chagigah", "Yevamot": "Yevamos", "Ketubot": "Kesuvos", "Nedarim": "Nedarim", "Nazir": "Nazir", "Sotah": "Sotah", "Gittin": "Gitin", "Kiddushin": "Kidushin", "Bava Kamma": "Bava Kama", "Bava Metzia": "Bava Metzia", "Bava Batra": "Bava Basra", "Sanhedrin": "Sanhedrin", "Makkot": "Makos", "Shevuot": "Shevuos", "Avodah Zarah": "Avodah Zarah", "Horayot": "Horayos", "Zevachim": "Zevachim", "Menachot": "Menachos", "Chullin": "Chulin", "Bekhorot": "Bechoros", "Arakhin": "Erchin", "Temurah": "Temurah", "Keritot": "Kerisus", "Meilah": "Me'ilah etc", "Kinnim": "Me'ilah etc", "Tamid": "Me'ilah etc", "Middot": "Me'ilah etc", "Niddah": "Nidah"};
 function enDafRows(pick) {
   const m = String(pick.ref || '').match(/^(.+)\.(\d+)$/); if (!m) return '';
@@ -3706,9 +3706,9 @@ function enDafRows(pick) {
 // v5: tzuras hadaf — the real Vilna page (Gemara, Rashi, Tosfos) for the daf being learned; zoom with − / + (pinch is locked app-wide)
 let tzAmud = 'a'; let tzZoom = 100;
 function tzBlock(pick) {
-  // v241 (Eli Nov 8 3:56 PM "put it in one box"): the daf's text and its tzuras hadaf share one switch; the page is zoomable right here
+  // v241 (the user Nov 8 3:56 PM "put it in one box"): the daf's text and its tzuras hadaf share one switch; the page is zoomable right here
   const m = String(pick.ref || '').match(/^(.+)\.(\d+)$/); if (!m) return '';
-  // v244 (Eli Nov 8 5:36 PM): three views — גמרא / צורת הדף (typed) / אידיש טייטש
+  // v244 (the user Nov 8 5:36 PM): three views — גמרא / צורת הדף (typed) / אידיש טייטש
   const v = dafPV(), B = (k, ic, y, e) => `<button class="sf-pvb${v === k ? ' on' : ''}" data-dpv="${k}"><span class="ic">${ic}</span>${L(y, e)}</button>`;
   return `<div class="sf-pv sf-pv3">${B('t', '📖', 'גמרא', 'Gemara')}${B('p', '📜', 'צורת הדף', 'Page view')}${window.TypedDaf ? B('y', '🗣', 'אידיש טייטש', 'Yiddish') : ''}</div>` +
     (v !== 't' ? `<div class="tzbar"><button class="pbtn" data-tza="a" aria-pressed="${tzAmud === 'a'}">ע״א</button><button class="pbtn" data-tza="b" aria-pressed="${tzAmud === 'b'}">ע״ב</button></div><div id="${v === 'y' ? 'ytinline' : 'tzinline'}" data-m="${esc(m[1])}" data-d="${m[2]}"></div>` : '');
@@ -3718,7 +3718,7 @@ function tzMount() {
   const b = $('#tzinline'); if (b && window.GemaraDaf && window.GemaraDaf.inline) window.GemaraDaf.inline(b, b.dataset.m, +b.dataset.d, tzAmud);
   const y = $('#ytinline'); if (y && window.TypedDaf) window.TypedDaf.taytsh(y, y.dataset.m, +y.dataset.d, tzAmud);
 }
-// v124 (Eli 9:20 "the whole Shas, every blatt"): full-screen Vilna page reader for every amud — #/shas/<Masechta>/<daf><a|b>
+// v124 (the user 9:20 "the whole Shas, every blatt"): full-screen Vilna page reader for every amud — #/shas/<Masechta>/<daf><a|b>
 let gdvH = null; let gdvQuiet = false;
 function gdvClose() { if (gdvH) { gdvQuiet = true; try { gdvH.close(); } catch (e) {} gdvH = null; gdvQuiet = false; } }
 window.gdvClose = gdvClose;
@@ -3854,7 +3854,7 @@ document.addEventListener('change', (e) => { if (e.target.id === 'ownbgf' && e.t
 // the quick "Aa" button on every text page: font, size, spacing, page colour
 const AA_ROUTES = ['sf', 'siddur', 'chok', 'daf', 'read', 'km'];
 function aaShow() {
-  let b = $('#aabtn'); const on = false; // v5 (Eli 4:27): no setting controls on content pages — fonts/size/colours live only in Settings
+  let b = $('#aabtn'); const on = false; // v5 (the user 4:27): no setting controls on content pages — fonts/size/colours live only in Settings
   if (!b && on) { b = document.createElement('button'); b.id = 'aabtn'; b.textContent = 'Aa'; b.setAttribute('aria-label', L('פאנט', 'Font')); b.addEventListener('click', () => aaSheet()); document.body.appendChild(b); }
   if (b) b.hidden = !on; if (!on && $('#aasheet')) $('#aasheet').remove();
 }
@@ -3951,9 +3951,9 @@ async function shiurCheck() {
 
 const SETSECS = []; // filled by renderSettings, for the search box
 let bgAsked = false;
-const OFFICE_URL = ''; // v150 (Eli 8:37 AM): no phone number anywhere — the office is a message box inside the app (sent to our own server, Tab forwards it to Eli)
+const OFFICE_URL = ''; // v150 (the user 8:37 AM): no phone number anywhere — the office is a message box inside the app (sent to our own server, Tab forwards it to the user)
 function officeDev() { let d = store.get('ofdev', ''); if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''); store.set('ofdev', d); } return d; }
-// v182 (Eli Nov 2 11:07–11:11 PM "I should be able to see the names from the people and phone number"): an optional phone field; the message
+// v182 (the user Nov 2 11:07–11:11 PM "I should be able to see the names from the people and phone number"): an optional phone field; the message
 // goes to the same /api/office (Tab still forwards it) and shows at once in the owner's private inbox (/owner). sd = the anonymous stats number
 // of this phone, so the owner page can show the name the writer gave next to their visits. Nothing else is sent.
 function ofPhone() { return String((document.getElementById('ofphone') || {}).value || '').replace(/[^0-9+\-() .]/g, '').trim().slice(0, 25); }
@@ -3977,8 +3977,8 @@ document.addEventListener('click', async (e) => {
   } catch (x) { if (st) st.textContent = L('קיין אינטערנעט — פרובירט נאכאמאל', 'No connection — try again'); }
   sb.disabled = false;
 });
- // v147 (Eli 8:2x: his own number, owner + friends copies; allowed exit like the shayla button). v146: e.g. 'tel:+17185550000' or 'https://wa.me/17185550000' — empty = button hidden
-// v189 (Eli Nov 3 7:35 AM "I want to be able to text back to the people"): the owner answers a message on /owner; the person who wrote it sees the
+ // v147 (the user 8:2x: his own number, owner + friends copies; allowed exit like the shayla button). v146: e.g. 'tel:+17185550000' or 'https://wa.me/17185550000' — empty = button hidden
+// v189 (the user Nov 3 7:35 AM "I want to be able to text back to the people"): the owner answers a message on /owner; the person who wrote it sees the
 // answer here, in their own app. Matched ONLY by this phone's random message-box number (ofdev, made when they first sent a message) — the app asks
 // for answers only if it ever sent a message. Nothing else is sent; no name, no phone. A red dot on the ideas banner/button until it was opened.
 function ofReps() { return store.get('ofrep', []) || []; }
@@ -4000,8 +4000,8 @@ async function ofFetchReplies(force) { const dev = store.get('ofdev', ''); if (!
 view.addEventListener('click', (e) => { if (e.target.closest('[data-ofrepok]')) { e.stopPropagation(); ofMarkRead(); ofPaint(); return; } if (e.target.closest('[data-ofrepgo]')) { go('msg'); } });
 setTimeout(() => ofFetchReplies(true), 2500);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ofFetchReplies(false); });
-// v180 (Eli Nov 2 10:09 + 10:14 PM): the big front-page banner "האט איר א געדאנק? שרייבט אונז!" opens this screen — the same message box
-// (same /api/office backend, office_poll.py forwards it to Eli). Never a phone number or an outside link here.
+// v180 (the user Nov 2 10:09 + 10:14 PM): the big front-page banner "האט איר א געדאנק? שרייבט אונז!" opens this screen — the same message box
+// (same /api/office backend, office_poll.py forwards it to the user). Never a phone number or an outside link here.
 function renderMsg() {
   setHead(L('געדאנקען און הערות', 'Ideas & comments'));
   view.innerHTML = `<div class="msgpg"><div class="msg-hero"><span class="msg-ic">💡</span><b>${L('האט איר א געדאנק? שרייבט אונז! 😊', 'Have an idea? Write to us! 😊')}</b></div><div id="ofrepall">${ofAllCards()}</div>${officeForm()}</div>`;
@@ -4022,8 +4022,8 @@ function renderSettings() {
   const newsSrc = Object.values(sources).filter((s) => (s.cats || []).includes('news') && (lang === 'yi' ? s.lg !== 'en' : true));
   const shiurSrc = [['gemara', L('גמרא', 'Gemara')], ...TORAH_SRC.map((s) => [s[0], L(s[1], s[2])])].filter((s) => srcLive(s[0]));
   const nPerm = 'Notification' in window ? Notification.permission : 'no';
-  // v146 (Eli 8:0x): "צו קאנטאקטן דעם אפיס" — hidden until OFFICE_URL is set (tel:… / https://wa.me/…; root will send the number)
-  const officeBtn = `<button class="permbtn officebtn" data-office="1">💡 ${L('געדאנקען און הערות', 'Ideas & comments')}${ofUnread().length ? '<i class="ofdot" aria-hidden="true"></i>' : ''}</button>` + officeForm().replace('<div class="officebox" id="officebox">', `<div class="officebox" id="officebox" hidden>${ofAllCards()}`);
+  // v146 (the user 8:0x): "צו קאנטאקטן דעם אפיס" — hidden until OFFICE_URL is set (tel:… / https://wa.me/…; root will send the number)
+  const officeBtn = ''; /* v350: hidden until the ideas box has a working destination */
   view.innerHTML = `<div class="permcard srow" id="permcard">${officeBtn}<b>⚙️ ${L('פערמישנס פאר די אפ', 'App permissions')}</b><small class="hint">${L('דריקט אויף יעדעס איינס צו געבן פערמישן — דער טעלעפאן וועט פרעגן.', 'Tap each one to allow — the phone will ask.')}</small>
     <button class="permbtn" data-perm="notifications">🔔 ${L('נאטיפיקעישנס (נייע בולעטינס, שיעורים)', 'Notifications')} <span class="permst" data-permst="notifications">…</span></button>
     <button class="permbtn" data-perm="geolocation">📍 ${L('לאקעישן — פאר זמנים, די נאענטסטע שול, מעפ', 'Location — zmanim, nearest shul, maps')} <span class="permst" data-permst="geolocation">…</span></button>
@@ -4213,14 +4213,14 @@ document.body.appendChild(npEl);
 let npItem = null; let npTx = null; let npKey = ''; let npWords = []; let npLast = -1; let npOpen = false; let txIdx = null;
 const txBtn = document.createElement('button'); txBtn.className = 'pbtn'; txBtn.id = 'atxbtn'; txBtn.textContent = '📝'; txBtn.setAttribute('aria-label', 'Words'); $('#aclose').before(txBtn);
 txBtn.addEventListener('click', () => { npOpen = !npOpen; npRender(); });
-// v184 (Eli Nov 3 12:12 AM "I'm going in to hear the news and making it big"): ⤢ on the player bar (or a tap on its title) opens the full-screen
+// v184 (the user Nov 3 12:12 AM "I'm going in to hear the news and making it big"): ⤢ on the player bar (or a tap on its title) opens the full-screen
 // listen page — big picture, big title, big buttons (±30/60 s, speed, play) and the words scrolling along; ⌄ makes it small again
 const bigBtn = document.createElement('button'); bigBtn.className = 'pbtn'; bigBtn.id = 'abig'; bigBtn.textContent = '⤢'; bigBtn.setAttribute('aria-label', 'Big'); $('#aclose').before(bigBtn);
 const npBig = () => { npOpen = true; npRender(); };
 bigBtn.addEventListener('click', npBig);
 $('#audio .ameta').addEventListener('click', () => { if (!npOpen) npBig(); }); try { const th = document.getElementById('athumb'); if (th) th.addEventListener('click', () => { if (!npOpen) npBig(); }); } catch (e) {}
 const mkSkip = (id, txt, s, before) => { const b = document.createElement('button'); b.className = 'pbtn npx'; b.id = id; b.textContent = txt; b.setAttribute('aria-label', (s > 0 ? '+' : '') + s + ' s'); b.addEventListener('click', () => { if (hearing) { if (s < 0) hearPrev(); else hearNext(); return; } try { aud.currentTime = Math.max(0, Math.min((aud.duration || 1e9) - 1, aud.currentTime + s)); } catch (e) {} }); before.parentNode.insertBefore(b, before); return b; };
-// v193 (Eli 11:43 AM screenshot "messy"): the extra ±60 buttons are gone — one clean row: −15 / play / +15, speed, timer
+// v193 (the user 11:43 AM screenshot "messy"): the extra ±60 buttons are gone — one clean row: −15 / play / +15, speed, timer
 $('#npclose').addEventListener('click', () => { npOpen = false; npRender(); });
 function txKeyOf(src) {
   try { let u = src || ''; const m = u.match(/[?&]u=([^&]+)/); if (m) u = decodeURIComponent(m[1]); if (/^\/api\/kh/.test(u)) return ''; u = u.split('?')[0]; if (/\/data\/en_audio\//.test(u)) return 'enst_' + u.split('/').pop().replace(/\.mp3$/i, ''); /* v178: per-story English audio */ let b = u.split('/').pop().replace(/\.(mp3|mp4|m4a|wav)$/i, ''); if (b.length < 8) b = u.split('/').slice(-3).join('_').replace(/\.(mp3|mp4|m4a|wav)$/i, ''); /*v3tx*/ return b.replace(/[^A-Za-z0-9_-]/g, '_'); } catch (e) { return ''; }
@@ -4235,7 +4235,7 @@ async function txLoad(key) {
     try { const b = new Uint8Array(await (await fetch('/tx/z/' + key + '.json.gz')).arrayBuffer()); const txt = (b[0] === 0x1f && b[1] === 0x8b) ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b); return JSON.parse(txt); } catch (e) { return null; } }
   try { return await (await fetch('/tx/' + key + '.json')).json(); } catch (e) { return null; }
 }
-// v195 (Eli 12:55 "it's not typed up, I can't see what he is talking"): while a bulletin has no word-by-word text yet, show this part's headline + first line and Kol Mevaser's written news from the same hour
+// v195 (the user 12:55 "it's not typed up, I can't see what he is talking"): while a bulletin has no word-by-word text yet, show this part's headline + first line and Kol Mevaser's written news from the same hour
 function kmWritten(i) { try {
   if (!kmTx && !kmWritten._lt) { kmWritten._lt = 1; kmTxLoad().then(() => { if (npItem === i) npRender(); }).catch(() => {}); }
   if (!bulPaper && !kmWritten._ld) { kmWritten._ld = 1; bulPaperLoad().then(() => { if (npItem === i) npRender(); }); }
@@ -4260,12 +4260,12 @@ function npRender() {
   if (npEl.hidden) return;
   const i = npItem || {};
   const im0 = (i.s === 'km' && /^data:image\/svg/.test(i.im || '')) ? '' : (i.im || OGIMG[i.u] || (readItem && readItem.u === i.u && readItem.im) || ''); const pim = (typeof personImgUrl === 'function' && personImgUrl(i.s)) || ''; const kmE = i.s === 'km' ? ((bulPaper || {})[txKeyOf(i.a || aud.currentSrc || '')] || {}) : {}; let kmP0 = i.s === 'km' ? (kmE.im || (/^data:image\/svg/.test(i.im || '') ? '' : i.im) || '') : '';
-  if (i.s === 'km' && !kmP0) { try { const bd = +(i._bd || i.d) || 0; const kl = kmBulList().find((x) => Math.abs(+x.d - bd) < 1000); if (kl) kmP0 = bulArt(kl).url || ''; } catch (e) {} } /* v199 (Eli 2:24 PM): no photo of this part's own story → the bulletin's lead-story photo */ const kmP = /yiddish24/i.test(kmP0) ? '' : kmP0;
-  const img0 = i.s === 'km' ? (showImg ? kmP : '') : (showImg && im0 && (SRC(i.s).img !== false || i._og || OGIMG[i.u]) ? im0 : (showImg && pim ? pim : (showImg && i._pic) || '/icons/icon-512.png')); // v196 (Eli 1:34 PM): a Kol Mevaser recording = its story's real photo, else no picture (no symbol)
+  if (i.s === 'km' && !kmP0) { try { const bd = +(i._bd || i.d) || 0; const kl = kmBulList().find((x) => Math.abs(+x.d - bd) < 1000); if (kl) kmP0 = bulArt(kl).url || ''; } catch (e) {} } /* v199 (the user 2:24 PM): no photo of this part's own story → the bulletin's lead-story photo */ const kmP = /yiddish24/i.test(kmP0) ? '' : kmP0;
+  const img0 = i.s === 'km' ? (showImg ? kmP : '') : (showImg && im0 && (SRC(i.s).img !== false || i._og || OGIMG[i.u]) ? im0 : (showImg && pim ? pim : (showImg && i._pic) || '/icons/icon-512.png')); // v196 (the user 1:34 PM): a Kol Mevaser recording = its story's real photo, else no picture (no symbol)
   const img = /yiddish24/i.test(img0 || '') ? '' : img0; // v197: never a Yiddish24 picture
   try { let cr = document.getElementById('npcr'); if (!cr) { cr = document.createElement('small'); cr.id = 'npcr'; cr.className = 'npcr'; $('#nppic .npov').appendChild(cr); } const crE = i.s === 'km' && img ? (Object.values(bulPaper || {}).find((e) => e && e.im === kmP) || {}) : {}; cr.textContent = (img && i.s === 'km' && crE.ps) ? '📷 ' + crE.ps : ''; } catch (e) {} // v197: the photo's news site, credited
   if (i.s === 'km' && !bulPaper && !npRender._bl) { npRender._bl = 1; bulPaperLoad().then(() => npRender()).catch(() => {}); }
-  $('#nppic').classList.toggle('noimg', !img); if (!img) $('#npimg').removeAttribute('src'); // v184 (Eli 12:12 AM: the app's own logo as the story picture): the story's list picture / topic photo before the logo
+  $('#nppic').classList.toggle('noimg', !img); if (!img) $('#npimg').removeAttribute('src'); // v184 (the user 12:12 AM: the app's own logo as the story picture): the story's list picture / topic photo before the logo
   if (img) $('#npimg').src = img; $('#nppic').classList.toggle('art', !!img && img.startsWith('/icons'));
   $('#nphl').textContent = (opt.txBig && npTx && npTx.headline) ? npTx.headline : ($('#atitle').textContent || i.T || i.t || '');
   $('#npsrc').textContent = $('#atitle').textContent || '';
@@ -4314,7 +4314,7 @@ $('#aclose').addEventListener('click', () => { npOpen = false; npRender(); });
 // ---------- boot ----------
 applyLang(); applyOpts(); applyMode(); applyTheme();
 loadNewsYi().then(() => { if (newsYi && (route[0] === 'c' || route[0] === 'h')) render(true); }); setInterval(() => loadNewsYi(), 10 * 60e3);
-// v96 (Eli 7:09/7:11 "the app keeps closing" — Android drops the page while he's out, and it came back on home): remember where he was and come back exactly there
+// v96 (the user 7:09/7:11 "the app keeps closing" — Android drops the page while he's out, and it came back on home): remember where he was and come back exactly there
 const RESUME = (() => { const r = store.get('resume', null); return r && r.t && Date.now() - r.t < 8 * 3600e3 ? r : null; })();
 const slimItem = (i) => { if (!i) return null; const o = {}; ['s', 'u', 't', 'T', 'd', 'im', 'na', 'a', 'h', 'sum', 'mv', 'vu', 'km', '_og'].forEach((k) => { if (i[k] !== undefined && i[k] !== null && i[k] !== '') o[k] = i[k]; }); if (typeof i.x === 'string') o.x = i.x.slice(0, 4000); return o; };
 function saveResume() {
@@ -4338,10 +4338,10 @@ if (false && RESUME && RESUME.h && RESUME.h !== '#/' && RESUME.h !== '#' && (!lo
 if (RESUME && RESUME.a && RESUME.a.i && RESUME.a.i.a) setTimeout(() => { // the bar comes back where it was; one tap continues (the phone may not let it start by itself)
   try { if (aud.getAttribute('src')) return; const keepAuto = opt.autoplay; opt.autoplay = !!RESUME.a.pl; playAudio(RESUME.a.i, RESUME.a.at || -0, (RESUME.a.q || []).filter((x) => x && x.a)); opt.autoplay = keepAuto; } catch (e) {}
 }, 900);
-// v112 (Eli 8:30 PM): every fresh open of the app starts on the home page — never the last screen. A quiet reload inside the same session (our auto-update) keeps its place.
-try { if (location.hash && location.hash !== '#/') history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) {} // v116 (Eli 8:49): EVERY load — reload, refresh, reopen — starts on home
+// v112 (the user 8:30 PM): every fresh open of the app starts on the home page — never the last screen. A quiet reload inside the same session (our auto-update) keeps its place.
+try { if (location.hash && location.hash !== '#/') history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) {} // v116 (the user 8:49): EVERY load — reload, refresh, reopen — starts on home
 window.addEventListener('hashchange', () => store.set('lastroute', location.hash.replace(/^#\/?/, '')));
-// v117 (Eli 8:54 PM "why is it opening to the last thing where I was"): on his phone, going back into the app is usually a RESUME of the live page (or a back-forward restore), not a load. After 20 s away it goes home — unless something is playing (audio, music, Kol Mevaser, a video or picture-in-picture), then it stays as it was.
+// v117 (the user 8:54 PM "why is it opening to the last thing where I was"): on his phone, going back into the app is usually a RESUME of the live page (or a back-forward restore), not a load. After 20 s away it goes home — unless something is playing (audio, music, Kol Mevaser, a video or picture-in-picture), then it stays as it was.
 function anyPlaying() {
   try {
     if (document.getElementById('mapov')) return true; // v213: the map is open over the app (maybe driving) — never reload under it
@@ -4416,7 +4416,7 @@ if ('serviceWorker' in navigator) { // v108: an installed app gets the new versi
   navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((r) => { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && r) r.update().catch(() => {}); }); }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { try { if (hadCtl && aud.paused && !document.getElementById('mapov') && Date.now() - (+sessionStorage.getItem('swrl') || 0) > 30000) { sessionStorage.setItem('swrl', String(Date.now())); location.reload(); } /* v116: a new version takes over at once whenever nothing is playing */ } catch (e) {} });
 }
-// v57 (Eli 4:50 "make everything like the music"): the boxes news / int / vid / tor open the browse module (site/browse/) — music-style home, people, search
+// v57 (the user 4:50 "make everything like the music"): the boxes news / int / vid / tor open the browse module (site/browse/) — music-style home, people, search
 var HUB_API = { news: ['news'], int: ['history', 'video', 'interview', 'pod'], ivid: ['video', 'interview', 'pod'], vid: ['video', 'interview', 'pod'], tor: ['torah'], sip: ['history', 'torah', 'pod'], sim: ['news', 'video', 'interview'] };
 var browseMod = null;
 function loadBrowse() {
@@ -4451,7 +4451,7 @@ function browseCtx(hub) {
     isVid: (i) => isVid(i), ago: (d) => ago(d), mmss: (x) => mmss(x),
     catCard: (i) => catCard(i, isVid(i), !isVid(i) && i.a),
     simchas: (force) => getSimchas(force), simDay: (r) => simDayWord(r),
-    sceneVids: async (force) => { // v86 (Eli 6:32 "random videos from the scenes"): Yiddish24's scene clips (flash news category 311) + "Zemel on the scene", newest first, streamed in-app
+    sceneVids: async (force) => { // v86 (the user 6:32 "random videos from the scenes"): Yiddish24's scene clips (flash news category 311) + "Zemel on the scene", newest first, streamed in-app
       const ks = ['y24n311']; /* v158: Zeml (y24v267) out of the news */ await Promise.all(ks.map(async (k) => { if (force || !srcData[k] || Date.now() - srcData[k].at > 5 * 60e3) { try { const j = await (await fetch('/api/s/' + k)).json(); srcData[k] = { items: j.items || [], at: Date.now(), more: !!j.more, p: 0 }; } catch (e) {} } }));
       const seen = new Set();
       return ks.flatMap((k) => ((srcData[k] || {}).items || []).map((x) => ({ ...x, vu: x.vu || x.mv, T: String(x.t || '').replace(/^\s*ווידיאו:\s*/, '') || 'ווידעא פון דארט' })))
@@ -4475,7 +4475,7 @@ function openBrowse(hub, parts) {
   loadBrowse().then((B) => { if (route[0] === 'b' && route[1] === hub) B.route(parts, browseCtx(hub)); }).catch(() => { if (route[0] === 'b') location.replace('#/h/' + hub); });
 }
 
-// v56 (Eli 4:45): a news card with no picture gets the article's own picture (heimish sites only; secular/translated news keeps the drawn category card)
+// v56 (the user 4:45): a news card with no picture gets the article's own picture (heimish sites only; secular/translated news keeps the drawn category card)
 var OGIMG = {}; try { OGIMG = JSON.parse(sessionStorage.getItem('kh_og') || '{}'); } catch (e) {}
 var OGOK = /^https:\/\/(www\.)?(theyeshivaworld\.com|thelakewoodscoop\.com|monseyscoop\.com|matzav\.com|bechatzros\.com|yiddish24\.com|kolmevaser\.com)\//;
 var ogBusy = 0; var ogQ = [];
@@ -4494,7 +4494,7 @@ var ogT = 0;
 function ogScan() { clearTimeout(ogT); ogT = setTimeout(() => { if (!showImg) return; view.querySelectorAll('.th[data-og]:not([data-ogq])').forEach((th) => { const r = th.getBoundingClientRect(); if (r.top > innerHeight * 3) return; th.setAttribute('data-ogq', '1'); ogQ.push(th.dataset.og); }); if (route[0] === 'read' && readItem && !readItem.im && OGOK.test(readItem.u || '') && !(readItem.u in OGIMG)) ogQ.push(readItem.u); else if (route[0] === 'read' && readItem && OGIMG[readItem.u]) ogApply(readItem.u, OGIMG[readItem.u]); ogPump(); }, 250); }
 new MutationObserver(ogScan).observe(view, { childList: true, subtree: true }); window.addEventListener('scroll', ogScan, { passive: true });
 
-// ---------- v54: important numbers (tap to call) + phone books (Eli 4:37) ----------
+// ---------- v54: important numbers (tap to call) + phone books (the user 4:37) ----------
 var NUMS = null; var BOOKS = null; var numPlace = store.get('numplace', 'wburg');
 function loadNums() { if (NUMS) return Promise.resolve(NUMS); return fetch('/data/numbers.json?v=' + APPV).then((r) => r.json()).then((j) => (NUMS = j)).catch(() => (NUMS = { cats: [], places: [], items: [] })); }
 function loadBooks() { if (BOOKS) return Promise.resolve(BOOKS); return fetch('/data/phonebooks.json?v=' + APPV).then((r) => r.json()).then((j) => (BOOKS = j)).catch(() => (BOOKS = { books: [] })); }
@@ -4605,7 +4605,7 @@ function enReadShow() {
 window.addEventListener('hashchange', () => { enReadStop(); setTimeout(enReadShow, 60); });
 setTimeout(enReadShow, 800);
 
-// v66 (Eli 5:20 "the player at the bottom like in music"): the audio bar is a music-style mini player — picture, title, ▶, ✕ on one row with a thin progress line; tap it for the full now-playing screen (all the buttons are there)
+// v66 (the user 5:20 "the player at the bottom like in music"): the audio bar is a music-style mini player — picture, title, ▶, ✕ on one row with a thin progress line; tap it for the full now-playing screen (all the buttons are there)
 (function () {
   const a = $('#audio'); if (!a || document.getElementById('athumb')) return;
   const im = document.createElement('img'); im.id = 'athumb'; im.alt = ''; a.insertBefore(im, a.firstChild);
@@ -4615,7 +4615,7 @@ setTimeout(enReadShow, 800);
   a.querySelector('.ameta').addEventListener('click', openNp); im.addEventListener('click', openNp);
 })();
 
-// v76: a number is never dialled by one tap — first a confirm sheet (Eli 5:43 PM: "not safe, I could press it by mistake")
+// v76: a number is never dialled by one tap — first a confirm sheet (the user 5:43 PM: "not safe, I could press it by mistake")
 function confirmCall(num, name) {
   const old = document.getElementById('callconf'); if (old) old.remove();
   const d = document.createElement('div'); d.id = 'callconf'; d.className = 'callconf'; d.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
@@ -4634,7 +4634,7 @@ document.addEventListener('click', (e) => {
 }, true);
 
 
-// v77 (Eli 5:41 PM "the Torah, the Chumash, the Gemara — actual books"): 📚 ספרים box, music-style home — a shelf per category, every sefer opens inside the app
+// v77 (the user 5:41 PM "the Torah, the Chumash, the Gemara — actual books"): 📚 ספרים box, music-style home — a shelf per category, every sefer opens inside the app
 var SEF_SHELVES = [
   ['chumash', '📜 חומש מיט רש״י', 'Chumash with Rashi', '#7a4b2a', [['Genesis', 'בראשית'], ['Exodus', 'שמות'], ['Leviticus', 'ויקרא'], ['Numbers', 'במדבר'], ['Deuteronomy', 'דברים']]],
   ['tehillim', '🕊️ תהלים', 'Tehillim', '#2f5d8a', [['Psalms', 'תהלים'], ['Psalms 119', 'קאפיטל קי״ט'], ['Psalms 1', 'ספר ראשון'], ['Psalms 42', 'ספר שני'], ['Psalms 73', 'ספר שלישי'], ['Psalms 90', 'ספר רביעי'], ['Psalms 107', 'ספר חמישי']]],
@@ -4666,7 +4666,7 @@ async function renderSefHome() {
     <div class="sfh-sh"><div class="sfh-h">📅 ${L('היינט', 'Today')}</div><div class="sfh-row">${today}</div></div>
     ${tsBoxes()/*tursa3*/}
     ${sefCatHome()}
-    ${''/* v248torah (Eli Nov 8 8:36 PM 'combine the old Torah with the new, doubles in garbage'): the old v77 shelves + the extra תפילה shelf are gone — the same seforim are in 📚 אלע ספרים above, the tefillos in 📖 תורה → 🙏 תפילה */}
+    ${''/* v248torah (the user Nov 8 8:36 PM 'combine the old Torah with the new, doubles in garbage'): the old v77 shelves + the extra תפילה shelf are gone — the same seforim are in 📚 אלע ספרים above, the tefillos in 📖 תורה → 🙏 תפילה */}
     <button class="pbtn wide" data-sfopen="" style="margin:14px 0">📚 ${L('די גאנצע לייברערי', 'The whole library')} ›</button>
     ${''}<p class="foot">${L('דער טעקסט קומט פון ספריא (sefaria.org), מען לערנט גלייך אין די אפ', 'Texts from Sefaria, read inside the app')}</p></div>`;
   if (route[1] === 'q') { const inp = view.querySelector('#sfhq input'); if (inp) setTimeout(() => inp.focus(), 60); }
@@ -4692,11 +4692,11 @@ view.addEventListener('click', (e) => {
       v.insertAdjacentHTML('beforeend', '<p class="srow" style="text-align:center"><button class="chip" id="frout">' + L('ארויסגיין פון די אפ', 'Sign out') + '</button></p>');
       document.getElementById('frout').onclick = () => { if (confirm(L('ארויסגיין? מען דארף נאכדעם נאכאמאל אריינלייגן אימעיל און קאד.', 'Sign out?'))) location.href = '/auth/logout'; };
     }, 400));
-    // v214 (Eli Nov 4 12:59/1:11 PM 'it disappeared'): the דיין ask-circle shows on the friends copy too (Eli's own copy)
+    // v214 (the user Nov 4 12:59/1:11 PM 'it disappeared'): the דיין ask-circle shows on the friends copy too (the user's own copy)
   }
   const TORAH = ['sf', 'sef', 'daf', 'siddur', 'chok', 'torah', 'shas'];
   const isTorah = () => { const r = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean); return TORAH.includes(r[0]) || (r[0] === 'c' && r[1] === 'torah') || ((r[0] === 'h' || r[0] === 'b') && r[1] === 'tor') || (r[0] === 's' && typeof TORAH_SRC !== 'undefined' && TORAH_SRC.some((x) => x[0] === r[1])) || r[0] === 'chu'; };
-  const ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 7.6C8.4 4.3 9.9 2.8 12 2.8s3.6 1.5 3.6 4.8z" fill="currentColor"/><path d="M4.6 8.4c0-.9 3.3-1.2 7.4-1.2s7.4.3 7.4 1.2-3.3 1.1-7.4 1.1-7.4-.2-7.4-1.1z" fill="currentColor"/><path d="M8.9 9.7c-.3 1.2-.3 2.4.1 3.5M15.1 9.7c.3 1.2.3 2.4-.1 3.5"/><path d="M9 13.1c-.1 3.3 1 6 3 7.5 2-1.5 3.1-4.2 3-7.5-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="M10.7 15.3c.1 1.4.5 2.6 1.3 3.5.8-.9 1.2-2.1 1.3-3.5"/><path d="M7.9 9.8c-.8 1-.9 2.3-.3 3.3.5.8-.2 1.5-.8 1.1M16.1 9.8c.8 1 .9 2.3.3 3.3-.5.8.2 1.5.8 1.1"/><path d="M3.8 22.4c.7-2.6 2.6-4.1 5.3-4.6M20.2 22.4c-.7-2.6-2.6-4.1-5.3-4.6"/></svg>'; // v128 (Eli 10:15 PM): a heimish rov — hat, beard, peyos; no face details
+  const ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 7.6C8.4 4.3 9.9 2.8 12 2.8s3.6 1.5 3.6 4.8z" fill="currentColor"/><path d="M4.6 8.4c0-.9 3.3-1.2 7.4-1.2s7.4.3 7.4 1.2-3.3 1.1-7.4 1.1-7.4-.2-7.4-1.1z" fill="currentColor"/><path d="M8.9 9.7c-.3 1.2-.3 2.4.1 3.5M15.1 9.7c.3 1.2.3 2.4-.1 3.5"/><path d="M9 13.1c-.1 3.3 1 6 3 7.5 2-1.5 3.1-4.2 3-7.5-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="M10.7 15.3c.1 1.4.5 2.6 1.3 3.5.8-.9 1.2-2.1 1.3-3.5"/><path d="M7.9 9.8c-.8 1-.9 2.3-.3 3.3.5.8-.2 1.5-.8 1.1M16.1 9.8c.8 1 .9 2.3.3 3.3-.5.8.2 1.5.8 1.1"/><path d="M3.8 22.4c.7-2.6 2.6-4.1 5.3-4.6M20.2 22.4c-.7-2.6-2.6-4.1-5.3-4.6"/></svg>'; // v128 (the user 10:15 PM): a heimish rov — hat, beard, peyos; no face details
   const css = document.createElement('style');
   css.textContent = '#tabask{position:fixed;right:10px;bottom:78px;z-index:10000;width:58px;height:58px;opacity:.92;border-radius:50%;border:1.5px solid #e2b860;background:rgba(30,20,72,.58);color:#ffd77a;box-shadow:0 6px 18px rgba(10,5,40,.4),0 0 12px -4px rgba(255,210,120,.5);display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#tabask[hidden]{display:none}html.dark #tabask{background:rgba(30,34,48,.94);color:#cfd8ff;border-color:rgba(255,255,255,.15)}' +
     'body.hasask #view{padding-bottom:112px}body.hasask #view>*:last-child{margin-bottom:24px}#tabask svg{width:34px;height:34px;stroke-width:1.4}#tabasks{position:fixed;inset:0;z-index:10001;background:rgba(10,14,30,.42);display:flex;align-items:flex-end}#tabasks[hidden]{display:none}#tabasks .sh{width:100%;background:#fff;color:#141a2e;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.18)}#tabasks .ctx{font-size:12.5px;color:#5b6275;margin:2px 0 10px}#tabasks textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border:1px solid #d6d9e2;border-radius:12px;resize:vertical;box-sizing:border-box}#tabasks .bb{display:flex;gap:8px;margin-top:10px}#tabasks .bb button{flex:1;padding:12px;border-radius:12px;font:inherit;font-weight:700;border:1px solid #d6d9e2;background:#fff;color:#141a2e}#tabasks .bb .snd{background:#1f3a8a;color:#fff;border-color:#1f3a8a}html.dark #tabasks .sh{background:#1c2030;color:#eef}html.dark #tabasks textarea{background:#11141f;color:#eef;border-color:#333a50}';
@@ -4743,7 +4743,7 @@ view.addEventListener('click', (e) => {
   fetch('/data/img_bad.json?t=' + Math.floor(Date.now() / 600e3)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && Array.isArray(j.bad)) { BAD = new Set(j.bad); scan(document.body); } }).catch(() => {});
   new MutationObserver((ms) => { if (!BAD.size) return; ms.forEach((m) => { if (m.type === 'attributes') scan(m.target.parentNode); else m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.tagName === 'IMG') scan(n.parentNode); else scan(n); } }); }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
 })();
-// v213 (Eli Nov 4 7:16 AM "one small box for the music what I'm hearing on the app"): the map opens OVER the app instead of leaving it, so what plays keeps
+// v213 (the user Nov 4 7:16 AM "one small box for the music what I'm hearing on the app"): the map opens OVER the app instead of leaving it, so what plays keeps
 // playing while he drives, and the map's 🎵 box controls it through SHTETL_NP. Back (the map's › or the phone's back) closes it; while driving, back is ignored.
 function openMap() {
   let f = document.getElementById('mapov'); if (f) { f.hidden = false; return; }
@@ -4760,7 +4760,7 @@ window.closeMapOverlay = function (fromPop) {
 window.addEventListener('popstate', () => { const f = document.getElementById('mapov'); if (!f) return;
   try { const w = f.contentWindow; if (w && w.TRV && w.TRV.driving && w.TRV.driving()) { history.pushState({ mapov: 1 }, '', location.href); return; } } catch (e) {}
   window.closeMapOverlay(true); });
-// ===== v239 (Eli Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim"): 📚 אלע ספרים — category → sefer → the sefer's own perek/daf grid (Sefaria, loaded per perek/daf, kept in the phone); instant search by name =====
+// ===== v239 (the user Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim"): 📚 אלע ספרים — category → sefer → the sefer's own perek/daf grid (Sefaria, loaded per perek/daf, kept in the phone); instant search by name =====
 var SEFCAT = [
   ["chumash", "📜", "חומש מיט רש״י", "Chumash with Rashi", "#7a4b2a", [["","",[["Genesis","בראשית"],["Exodus","שמות"],["Leviticus","ויקרא"],["Numbers","במדבר"],["Deuteronomy","דברים"]]]], 1, "חומש תורה רש\"י רשי פרשה"],
   ["mefarshim", "✒️", "מפרשים אויף חומש", "Commentaries on Chumash", "#6b4a2f", [["רש״י","Rashi",[["Rashi on Genesis","בראשית"],["Rashi on Exodus","שמות"],["Rashi on Leviticus","ויקרא"],["Rashi on Numbers","במדבר"],["Rashi on Deuteronomy","דברים"]]],["רמב״ן","Ramban",[["Ramban on Genesis","בראשית"],["Ramban on Exodus","שמות"],["Ramban on Leviticus","ויקרא"],["Ramban on Numbers","במדבר"],["Ramban on Deuteronomy","דברים"]]],["אור החיים","Ohr Hachaim",[["Or HaChaim on Genesis","בראשית"],["Or HaChaim on Exodus","שמות"],["Or HaChaim on Leviticus","ויקרא"],["Or HaChaim on Numbers","במדבר"],["Or HaChaim on Deuteronomy","דברים"]]],["כלי יקר","Kli Yakar",[["Kli Yakar on Genesis","בראשית"],["Kli Yakar on Exodus","שמות"],["Kli Yakar on Leviticus","ויקרא"],["Kli Yakar on Numbers","במדבר"],["Kli Yakar on Deuteronomy","דברים"]]],["ספורנו","Sforno",[["Sforno on Genesis","בראשית"],["Sforno on Exodus","שמות"],["Sforno on Leviticus","ויקרא"],["Sforno on Numbers","במדבר"],["Sforno on Deuteronomy","דברים"]]]], 0, "מפרשים רמב\"ן רמבן אור החיים כלי יקר ספורנו"],
@@ -4833,7 +4833,7 @@ view.addEventListener('click', (e) => { if (route[0] !== 'sef') return; const t 
 .sdend{width:100%;text-align:center;padding:10px;margin:4px 0;border-radius:12px;background:rgba(0,128,0,.07);color:#2d5a2d;font-weight:700}
 html.dark .sfc-t,html.dark .sfc-r{background:#1f1f1f;border-color:#333}html.dark .sfc-t b,html.dark .sfc-n b{color:#eee}
 `; document.head.appendChild(st); })();
-// tursa3 (Eli Nov 10 1:31 PM: "make it two different seforim … each one should have an option for Yiddish, regular, and צורת הדף — three options for both … two separate boxes, one for the טור and one for the שולחן ערוך"):
+// tursa3 (the user Nov 10 1:31 PM: "make it two different seforim … each one should have an option for Yiddish, regular, and צורת הדף — three options for both … two separate boxes, one for the טור and one for the שולחן ערוך"):
 // two big boxes, each with its 4 חלקים and its own 3 ways to learn (remembered per sefer in kh_sefpv3 = {tur, sa}; the siman page shows the same 3 big buttons).
 const TSB = [['tur', '📘', 'טור', 'Tur', 'מיט בית יוסף, ב״ח, דרכי משה, פרישה און דרישה', 'with Beis Yosef, Bach, Darkhei Moshe, Prisha, Drisha', '#2f4f7a', [['Tur, Orach Chayim', 'אורח חיים', 'Orach Chayim'], ['Tur, Yoreh Deah', 'יורה דעה', 'Yoreh De\'ah'], ['Tur, Even HaEzer', 'אבן העזר', 'Even HaEzer'], ['Tur, Choshen Mishpat', 'חושן משפט', 'Choshen Mishpat']]],
   ['sa', '📗', 'שולחן ערוך (מחבר)', 'Shulchan Aruch (Mechaber)', 'מחבר און רמ״א, מיט די נושאי כלים', 'Mechaber and Rema, with the nosei keilim', '#3d6b46', [['Shulchan Arukh, Orach Chayim', 'אורח חיים', 'Orach Chayim'], ["Shulchan Arukh, Yoreh De'ah", 'יורה דעה', 'Yoreh De\'ah'], ['Shulchan Arukh, Even HaEzer', 'אבן העזר', 'Even HaEzer'], ['Shulchan Arukh, Choshen Mishpat', 'חושן משפט', 'Choshen Mishpat']]]];
@@ -4889,11 +4889,11 @@ window.SHTETL_NP = {
 };
 })();
 
-// v166 (Eli 1:42 PM "how many people are on the app, which boxes are active"): anonymous use counts for the owner page (/owner). Sends only a random
+// v166 (the user 1:42 PM "how many people are on the app, which boxes are active"): anonymous use counts for the owner page (/owner). Sends only a random
 // device number made here, the box name and the site — no name, no location, no tracker. One beacon on each open/resume and on each box change.
 const ST_DEV = (() => { try { let d = localStorage.getItem('stdev'); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9]/g, '').slice(0, 32); localStorage.setItem('stdev', d); } return d; } catch (e) { return ''; } })();
 let stLast = ''; let stLastAt = 0;
-// v182 (Eli Nov 2 11:34 PM "the most information I can", owner page only): on each OPEN beacon also the screen size, the phone's language, installed
+// v182 (the user Nov 2 11:34 PM "the most information I can", owner page only): on each OPEN beacon also the screen size, the phone's language, installed
 // app or browser, the site that sent them (referrer host only) and the phone model the browser itself reports (Chrome's own model hint). Still no
 // name, no contacts, no location request, no tracker; the stats number stays random.
 let stModel = ''; try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).then((v) => { stModel = String((v && v.model) || '').slice(0, 30); }).catch(() => {}); } catch (e) {}

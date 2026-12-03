@@ -42,7 +42,7 @@
 .kn-clip{margin:12px 0}.kn-clip video{width:100%;max-width:100%;aspect-ratio:16/9;border-radius:14px;background:#111;display:block}.kn-clip small{display:block;margin-top:4px;font-size:12px;color:#6b6380}
 .kn-pin2{font-size:22px!important;opacity:.9}
 
-/* v235 (Eli Nov 7 9:07 PM): a Rav's real name after his title, in small letters (never under 12px, readable at 320px) */
+/* v235 (the user Nov 7 9:07 PM): a Rav's real name after his title, in small letters (never under 12px, readable at 320px) */
 .rn{font-size:max(.8em,12px);font-weight:400;opacity:.85;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
 .kn-art h2 .rn{font-size:max(.62em,13px)}
 .kn-row b .rn,.kn-nav .rn,.kn-tags .rn{font-size:max(.85em,12px)}

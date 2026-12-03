@@ -1,4 +1,4 @@
-/* seforim/tzpage.js — שטעטל v274: a printed-page view (📜 צורת הדף) for חומש מיט רש״י and for שולחן ערוך (Eli, voice note Nov 9 8:31 AM:
+/* seforim/tzpage.js — שטעטל v274: a printed-page view (📜 צורת הדף) for חומש מיט רש״י and for שולחן ערוך (the user, voice note Nov 9 8:31 AM:
  * "then we also need to do the tzuras hadaf by Chumash Rashi … and by the Shulchan Aruch"). The same look as the Gemara page (v272): Taamey Frank CLM
  * for the square letters, Noto Rashi Hebrew for Rashi script, no boxes, thin lines, more air, pan and zoom (down to 40%) with a corner map of the page,
  * a 🔍 קלאר stacked view one tap away (remembered), and the אידיש טייטש button on every piece (the same /api/yt/ask + /api/yt the Gemara mefarshim use).
@@ -262,7 +262,7 @@
   }
 
 
-  // ---------- v275sa: the שולחן ערוך page set like a printed page (Eli Nov 9 9:55 AM, a photo of a printed טור page: "the שלחן ערוך should be that layout") ----------
+  // ---------- v275sa: the שולחן ערוך page set like a printed page (the user Nov 9 9:55 AM, a photo of a printed טור page: "the שלחן ערוך should be that layout") ----------
   // the מחבר + רמ״א in a block in the middle on top, the two main nosei keilim in tall columns on its two sides that wrap around under it, באר הגולה in the narrow outer margin,
   // then the others below across the page in two columns. Every piece runs on from page to page like a printed sefer; a note never comes before its letter in the text.
   var SAP = { OC: ['taz', 'ma'], YD: ['shach', 'taz'], EH: ['chm', 'bs'], CM: ['sma', 'shach'] }; // [right column, left column]
@@ -270,7 +270,7 @@
   var SABD = { OC: ['mb', 'bhl', 'bh', 'st', 'mhs', 'ea', 'az', 'gra'], CM: ['kh', 'nh', 'nb', 'taz', 'ur', 'tu', 'pt', 'bh', 'gra'] };
   var SAPR = {}; // a pair of pieces side by side at the foot of the page (טור: פרישה | דרישה)
 
-  // v275tur (Eli Nov 9 9:58 AM "Yes add it"): the טור with its own nosei keilim, set like his photo of a printed טור page
+  // v275tur (the user Nov 9 9:58 AM "Yes add it"): the טור with its own nosei keilim, set like his photo of a printed טור page
   [['T_OC', 'Orach Chayim', 'אורח חיים'], ['T_YD', 'Yoreh Deah', 'יורה דעה'], ['T_EH', 'Even HaEzer', 'אבן העזר'], ['T_CM', 'Choshen Mishpat', 'חושן משפט']].forEach(function (q) {
     var e = q[1];
     SA[q[0]] = { en: e, he: q[2], main: 'Tur, ' + e + ' {s}', bk: 'טור', noSl: 1, two: ['by', 'bach'], mg: '', L: [
@@ -278,7 +278,7 @@
       ['dm', 'דרכי משה', 'Darkhei Moshe', 'Darkhei Moshe, ' + e + ' {s}', 'mk'], ['pr', 'פרישה', 'Prisha', 'Prisha, ' + e + ' {s}', 'mk'], ['dr', 'דרישה', 'Drisha', 'Drisha, ' + e + ' {s}', 'mk']] };
     SAP[q[0]] = ['by', 'bach']; SABD[q[0]] = ['dm']; SAPR[q[0]] = ['pr', 'dr'];
   });
-  /*tursa*/ (function () { // tursa (Eli Nov 10 11:39 AM: "איין ספר פאר טור און איין ספר פאר מחבר, ביידע האבן מפרשים"): more of the printed nosei keilim that Sefaria has free (all Public Domain, the Lemberg editions);
+  /*tursa*/ (function () { // tursa (the user Nov 10 11:39 AM: "איין ספר פאר טור און איין ספר פאר מחבר, ביידע האבן מפרשים"): more of the printed nosei keilim that Sefaria has free (all Public Domain, the Lemberg editions);
     // they have no letters in the text, so 'ln' puts each comment at the se'if Sefaria's own links point it to. Nothing of the טור goes on the שולחן ערוך page and nothing of the שולחן ערוך on the טור page.
     var oc = 'on Shulchan Arukh, Orach Chayim {s}', yd = "on Shulchan Arukh, Yoreh De'ah {s}", eh = 'on Shulchan Arukh, Even HaEzer {s}', cm = 'on Shulchan Arukh, Choshen Mishpat {s}';
     var ADD = { OC: [['ye', 'יד אפרים', '', 'Yad Ephraim ' + oc, 'ln'], ['rae', 'רבי עקיבא איגר', '', 'Rabbi Akiva Eiger ' + oc, 'ln'], ['dmr', 'דגול מרבבה', '', 'Dagul MeRevava ' + oc, 'ln'], ['cs', 'חתם סופר', '', 'Chatam Sofer ' + oc, 'ln'],
@@ -741,7 +741,7 @@
     load();
     return { el: box, get zoom() { return Z; }, get pages() { return P.length; } };
   }
-  /*tursa3*/ // tursa3 (Eli Nov 10 1:31 PM: "three options for both — Yiddish, regular, and צורת הדף — two separate boxes, one for the טור and one for the שולחן ערוך"):
+  /*tursa3*/ // tursa3 (the user Nov 10 1:31 PM: "three options for both — Yiddish, regular, and צורת הדף — two separate boxes, one for the טור and one for the שולחן ערוך"):
   // the 🗣 אידיש view of one siman of the טור or the שולחן ערוך: every se'if (piece) in Taamey Frank, the רמ״א in Rashi letters, and right under it its Yiddish taytsh.
   // The taytsh is the SAME one the 📜 page's "אידיש טייטש" button makes (same server, same key mf.sas<n>.<SA_OC|TUR_OC…>.<siman>a, same text sent), so one made here is ready there too.
   // Made only for the se'ifim that come on the screen (one by one as one scrolls), kept on the server. The text is Sefaria's only.

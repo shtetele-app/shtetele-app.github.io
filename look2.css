@@ -185,7 +185,7 @@ body.hasbg .it.news { background: color-mix(in srgb, var(--bg) 70%, transparent)
 .view .items .it:nth-child(6n+3) { --g1: #148a08; --g2: #0a4d04; } .view .items .it:nth-child(6n+4) { --g1: #ba5d07; --g2: #6b3504; }
 .view .items .it:nth-child(6n+5) { --g1: #0d73ec; --g2: #07428a; } .view .items .it:nth-child(6n+6) { --g1: #e8115b; --g2: #8e0b39; }
 
-/* ---------- v5 (Eli 4:29): opened items as full-screen sheets, like the music now-playing ---------- */
+/* ---------- v5 (the user 4:29): opened items as full-screen sheets, like the music now-playing ---------- */
 body.sheet .top { border-radius: 18px 18px 0 0; margin-top: 6px; position: sticky; top: 0; min-height: 52px; border-bottom: 0; }
 body.sheet .top::before { content: ''; position: absolute; top: 5px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
 body.sheet .brand { display: none; }
@@ -412,7 +412,7 @@ body.boxmode .bx-tabs{display:none}
 .simtx b .simside+.simside::before{content:"– ";opacity:.6}
 .simtx b .simsub{display:block;font-weight:400;font-size:13.5px;opacity:.78;line-height:1.35}
 
-/* v104 (Eli 7:47 "only boxes, cleanest, most simple"): home = one even grid of big boxes, icon + one short word */
+/* v104 (the user 7:47 "only boxes, cleanest, most simple"): home = one even grid of big boxes, icon + one short word */
 .hgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 0 8px; }
 .hubbox.hb2 { min-height: 112px; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 12px 6px; border-radius: 14px; grid-column: auto; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .hubbox.hb2 .hi { position: static; transform: none; width: auto; height: auto; font-size: 2.5rem; line-height: 1; filter: none; }
@@ -505,7 +505,7 @@ body.r-bul .view { padding-top: 0 !important; padding-bottom: 24px !important; }
 .bp-th:has(> i) { display: none; }
 .nc-p:has(> i:only-child) { background: linear-gradient(160deg, #3b3f46, #1d2026); }
 
-/* ===== v115 (Eli 8:27 + 8:29 PM): grown-up and elegant, but COLORFUL — deep jewel tones, thin gold lines, serif headings (a fine sefarim catalog, not a kids' app) ===== */
+/* ===== v115 (the user 8:27 + 8:29 PM): grown-up and elegant, but COLORFUL — deep jewel tones, thin gold lines, serif headings (a fine sefarim catalog, not a kids' app) ===== */
 @font-face { font-family: 'ShtetlSerif'; src: url(/fonts/frank-700.woff2) format('woff2'); font-weight: 700 900; font-display: swap; }
 @font-face { font-family: 'ShtetlSerif'; src: url(/fonts/frank-400.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
 :root { --gold: #c9a24a; --gold2: #e6c97a; --accent: #b8913a; }

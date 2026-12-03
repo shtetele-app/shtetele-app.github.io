@@ -1,4 +1,4 @@
-/* v167 (Eli 1:53 PM Nov 2): the app is CLOSED on Shabbos and Yom Tov — from candle-lighting (18 min before shkiah, Williamsburg) until motzei
+/* v167 (the user 1:53 PM Nov 2): the app is CLOSED on Shabbos and Yom Tov — from candle-lighting (18 min before shkiah, Williamsburg) until motzei
    at 72 min after shkiah (the Satmar / Rabbeinu Tam time). Yom Tov: Rosh Hashana 2 days, Yom Kippur, Sukkos 1–2, Shmini Atzeres + Simchas Torah,
    Pesach 1–2 and 7–8, Shavuos 2 days. Chol Hamoed, Chanukah, Purim, Tisha B'Av stay open. Computed here (Hebrew calendar of the phone's own
    Intl + the NOAA sunset formula) — no network needed. A test clock: ?shabnow=2026-11-06T16:20 (New York time). */

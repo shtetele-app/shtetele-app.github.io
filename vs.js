@@ -1,4 +1,4 @@
-/* vs.js v236 — Shtetele search helper (Eli, Nov 7 2026: "anywhere where there's a search button, I want to be able to search it by text or by voice note, in Yiddish and English").
+/* vs.js v236 — Shtetele search helper (the user, Nov 7 2026: "anywhere where there's a search button, I want to be able to search it by text or by voice note, in Yiddish and English").
    1) VS.fold / VS.hit / VS.alt: one loose matcher for every search box — with or without nekudos, ײ/יי, װ/וו, ױ/וי, ײַ, final letters (ם/מ…), quotes/geresh (רמ"א = רמא),
       plus Yiddish<->English pairs taken from the app's own data (vs_pairs.json: place names, people, shuls, songs, recipes, history tags …) and the map's sound-skeleton for names (ווייס ~ Weiss).
    2) A 🎤 button beside every search box: Yiddish = our own free server (open Yiddish Whisper model, shtetl-stt), English = the phone's built-in speech (or the same server). */
@@ -110,7 +110,7 @@
     '@media (prefers-color-scheme:dark){.vs-sheet{background:#1f1f1f;color:#eee}.vs-s{color:#bbb}.vs-lg button{background:#2a2a2a;color:#eee;border-color:#555}.vs-row button{background:#333;color:#eee}.vs-big{background:#22324a}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  function lang() { var l = localStorage.getItem('vs_lang2'); if (l === 'en' || l === 'yi') return l; return 'en'; } // v237: English is the default (Eli); the toggle choice is remembered
+  function lang() { var l = localStorage.getItem('vs_lang2'); if (l === 'en' || l === 'yi') return l; return 'en'; } // v237: English is the default (the user); the toggle choice is remembered
   var T = {
     yi: { title: '🎤 זוכן מיטן קול', listen: 'הערט זיך צו…', say: 'זאגט וואס איר זוכט', work: 'שרייבט עס אויס…', done: '✓ פארטיג', cancel: 'צוריק', again: 'נאכאמאל', start: 'לאמיר אנהייבן', notnow: 'נישט יעצט',
       ask: 'רעדט אריין וואס איר זוכט — אויף אידיש אדער ענגליש. דער טעלעפאן וועט פרעגן צו ניצן דעם מייק — דריקט „Allow“. מען הערט נאר ווען איר דריקט 🎤.',

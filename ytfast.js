@@ -1,4 +1,4 @@
-/* ytfast.js — taytsh v2 (Eli, Nov 10 2:56 PM: "I shouldn't have to wait a minute for it to download; it should already be downloaded, automatically").
+/* ytfast.js — taytsh v2 (the user, Nov 10 2:56 PM: "I shouldn't have to wait a minute for it to download; it should already be downloaded, automatically").
    1) Every finished taytsh the app gets (/api/yt?ref=…, any sefer) is kept on the phone (CacheStorage "yt-v2", only the new v2 taytsh), so the next open is instant, even offline.
    2) When a page opens, the taytsh of THIS page and the NEXT pages is fetched quietly in one request (/api/yt/many) and kept, so paging forward never waits.
       Pages: the 🗣 אידיש view of טור / שולחן ערוך (TzPage.taytsh calls YtFast.sa), the Gemara's אידיש טייטש (TypedDaf.taytsh calls YtFast.gm),

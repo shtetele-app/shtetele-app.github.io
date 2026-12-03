@@ -130,7 +130,7 @@ function spellL(w, lang) {
   return finals(out).replace(/\uE000/g, 'פ');   // yi6map: a p-sound stays פ at the end (לופ, שאפ), f is ף
 }
 
-/* yi6map (Eli Nov 11 2026 11:01 AM "look on all streets on the map if it's good … every single street"): */
+/* yi6map (the user Nov 11 2026 11:01 AM "look on all streets on the map if it's good … every single street"): */
 function enPre6(w) {   // a silent e at the end: lane -> לעין, bike -> בייק, grove -> גראוו; place -> פלעיס, service -> סערוויס, ridge -> רידזש
   if (/^[^aeiouy]+y$/.test(w)) return w.slice(0, -1) + 'igh';   // my, dry -> מיי, דריי
   if (/^[^aeiouy]+o$/.test(w) && w.length <= 3) return w + 'w';   // go, no -> גאו, נאו
@@ -142,7 +142,7 @@ function enPre6(w) {   // a silent e at the end: lane -> לעין, bike -> בי�
   return w;
 }
 
-/* ---- yi6map word lists (Eli Nov 11 2026: every street name the way heimish people write it) ---- */
+/* ---- yi6map word lists (the user Nov 11 2026: every street name the way heimish people write it) ---- */
 var DIR6 = { n: 'נארט', s: 'סאוט', e: 'איסט', w: 'וועסט', ne: 'נארט-איסט', nw: 'נארט-וועסט', se: 'סאוט-איסט', sw: 'סאוט-וועסט' };
 delete WORDS.e; delete WORDS.w; delete WORDS.n; delete WORDS.s;   // Avenue N / Avenue S / Avenue W are letters, not directions
 var ACRW6 = { inn: 1, zoo: 1, spa: 1, gym: 1, pub: 1, bar: 1, gap: 1, ice: 1, oak: 1, elm: 1, ivy: 1, kfc: 0, jcc: 0 };
@@ -171,7 +171,7 @@ var HENOT7 = /המרכז הרפואי|בית החולים|בית הספר|בית
 function heFix7(s) { s = String(s || ''); for (var i = 0; i < HEFIX7.length; i++) s = s.replace(HEFIX7[i][0], HEFIX7[i][1]); return s.replace(/\s+/g, ' ').trim(); }
 var UNFIN6 = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 var cache = Object.create(null);
-var CAFE201 = /^(cafe|café|caffe|caffè|cafés|cafes|cafeteria|cafetería|cafétéria|kaffee|kaffeehaus|kafe|kafé|kawiarnia|kávéház|kávézó|kavárna|kaviareň|kavarna|koffiehuis|cafenea|cafeneaua|кафе|кофейня|καφέ)$/;   // v201 (Eli): a cafe is called רעסטאראן
+var CAFE201 = /^(cafe|café|caffe|caffè|cafés|cafes|cafeteria|cafetería|cafétéria|kaffee|kaffeehaus|kafe|kafé|kawiarnia|kávéház|kávézó|kavárna|kaviareň|kavarna|koffiehuis|cafenea|cafeneaua|кафе|кофейня|καφέ)$/;   // v201 (the user): a cafe is called רעסטאראן
 function word(p, lang, pos, cnt) {
   var lw = p.toLowerCase().replace(/[’'`]/g, '');
   if (CAFE201.test(lw)) return 'רעסטאראן';

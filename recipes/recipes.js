@@ -1,5 +1,5 @@
-/* v241 cook (Eli Nov 8 2026 11:39 AM): 👨‍🍳 the cook in the app, ❤️ favorites, dish categories, search filters, ×½/×2/×3, recipe → shopping list, 🔠 bigger text. */
-/* שטעטעלע קאכבוך — v216 (Eli Nov 4 6:44 PM – 10:25 PM): a full, ORGANIZED kosher recipe book.
+/* v241 cook (the user Nov 8 2026 11:39 AM): 👨‍🍳 the cook in the app, ❤️ favorites, dish categories, search filters, ×½/×2/×3, recipe → shopping list, 🔠 bigger text. */
+/* שטעטעלע קאכבוך — v216 (the user Nov 4 6:44 PM – 10:25 PM): a full, ORGANIZED kosher recipe book.
    Boxes: פליישיגס · מילכיגס · פארעוו · פסח · יום טוב (general + one sub-box per Yom Tov); inside each: קאכן / באקן, by day & meal.
    Recipe page: big picture (computer-made pictures are labeled), servings scaling, spicy toggle, step timers with alarm, English listen (male voice),
    real ratings only (1–5 from app users; nothing shown until someone rated), "ask the cook" (WhatsApp to Tab), add to the meal plan.

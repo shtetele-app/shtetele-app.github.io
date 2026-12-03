@@ -1,4 +1,4 @@
-/* v214 signs.js — Eli Nov 4 9:40 AM: show traffic lights 🚦, stop signs 🛑, red-light and speed cameras 📷 on the map, warn before a camera,
+/* v214 signs.js — the user Nov 4 9:40 AM: show traffic lights 🚦, stop signs 🛑, red-light and speed cameras 📷 on the map, warn before a camera,
    count lights/stops in the ETA, keep them for no-service. Real data only: OpenStreetMap nodes highway=traffic_signals / highway=stop / highway=speed_camera
    and enforcement relations (type=enforcement, device members). Where nobody mapped a camera, the app cannot know it. */
 (function () {

@@ -28,7 +28,7 @@
 .wk-tip { text-align: center; color: var(--ink3); font-size: .74rem; margin: 8px 0 0; }
 .wk-chips .chip { white-space: nowrap; flex: 0 0 auto; }
 
-/* ===== v121 (Eli 8:55 + 8:57 PM): LIGHT, modern, high-end — no emojis (thin-line icons), refined saturated colors, soft layered shadows, fine gold hairlines ===== */
+/* ===== v121 (the user 8:55 + 8:57 PM): LIGHT, modern, high-end — no emojis (thin-line icons), refined saturated colors, soft layered shadows, fine gold hairlines ===== */
 body:not(.dark) {
   --bg: #f4f2ee; --card: #ffffff; --card2: #f8f6f2; --chip: #ebe8e2; --chipon: #1d2740; --chipink: #ffffff;
   --ink: #15151c; --ink2: #4f4d57; --ink3: #7c7a84; --line: #e3dfd6; --gold: #b8913a; --gold2: #d9b866;

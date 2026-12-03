@@ -1,18 +1,18 @@
-/* v238 (Eli Nov 8 2026 2:34 PM voice "every five years ... the other history ... technology ... everything should be everything"): world_* and tech_* sections, period tiles count 📜/🌍/⚙️, period page grouped, 📅 back-to-period button. */
-/* v237 (Eli Nov 8 2026 12:22 PM voice): history by five-year periods (know/p, know/p/<id>; home toggle 📅 every 5 years | 📚 chapters, five-year is the default), long stories (subheads, step lists, spread pictures, reading time), 🩺 first aid section (911/Hatzolah banner, big steps), 🔬 science group. */
-/* v235 (Eli Nov 7 9:07 PM "every time you talk about a Rabbi write also his name in small"): a "(ר' …)" / "(R' …)" name after a Rav's title shows small (RN).
-   v231 (Eli Nov 7 7:05–7:10 PM): new history — ~120 stories in Rabbi Berel Wein's way, Bayis Rishon to right after the war; the galus journey map (know/j); imgs[1] now shown; videos only once cleared; Hebrew-letter years in Yiddish.
-   שטעטעלע וויסן — v216 (Eli Nov 4 1:33, 1:39, 4:07 PM): history from the first Beis HaMikdash to today, how things work, science.
+/* v238 (the user Nov 8 2026 2:34 PM voice "every five years ... the other history ... technology ... everything should be everything"): world_* and tech_* sections, period tiles count 📜/🌍/⚙️, period page grouped, 📅 back-to-period button. */
+/* v237 (the user Nov 8 2026 12:22 PM voice): history by five-year periods (know/p, know/p/<id>; home toggle 📅 every 5 years | 📚 chapters, five-year is the default), long stories (subheads, step lists, spread pictures, reading time), 🩺 first aid section (911/Hatzolah banner, big steps), 🔬 science group. */
+/* v235 (the user Nov 7 9:07 PM "every time you talk about a Rabbi write also his name in small"): a "(ר' …)" / "(R' …)" name after a Rav's title shows small (RN).
+   v231 (the user Nov 7 7:05–7:10 PM): new history — ~120 stories in Rabbi Berel Wein's way, Bayis Rishon to right after the war; the galus journey map (know/j); imgs[1] now shown; videos only once cleared; Hebrew-letter years in Yiddish.
+   שטעטעלע וויסן — v216 (the user Nov 4 1:33, 1:39, 4:07 PM): history from the first Beis HaMikdash to today, how things work, science.
    Every article in Yiddish (text only) and English (text + male English listen button). Real pictures (free-licensed, checked), a little map of where it happened, sources. */
 (function () {
   const BASE = '/know/'; let C = null, D = null, loading = null;
   const yi = () => C.lang !== 'en'; const E = (s) => C.esc(String(s == null ? '' : s));
   const T = (x) => (yi() ? x.yi : x.en) || x.en || x.yi;
-  // v235 RN: Eli 9:07 PM Nov 7 — a Rav's real name, written in the text as "(ר' שמואל דוד אונגאר)" right after his title, shows in small letters
+  // v235 RN: the user 9:07 PM Nov 7 — a Rav's real name, written in the text as "(ר' שמואל דוד אונגאר)" right after his title, shows in small letters
   const RNX = /\(((?:ר'|רבי|רבינו|רב|הרב|R'|Rabbeinu|Rabbi|Rav|Reb) [^()<>,;:0-9]{1,40})\)/g;
   const RN = (v) => { const t = String(v == null ? '' : v); let o = '', i = 0; t.replace(RNX, (m, n, at) => { o += E(t.slice(i, at)).replace(/\s+$/, '') + ' <small class="rn">(' + E(n) + ')</small>'; i = at + m.length; return m; }); return o + E(t.slice(i)); };
   const ST = (v) => String(v == null ? '' : v).replace(RNX, '').replace(/\s{2,}/g, ' ').replace(/\s+([:,.?!])/g, '$1').trim();
-  function applyEdits(j, x) { // v231: Eli's own changes from the boss editor (server-side, /api/know/edits) — replace / delete / add / reorder
+  function applyEdits(j, x) { // v231: the user's own changes from the boss editor (server-side, /api/know/edits) — replace / delete / add / reorder
     if (!x || !x.v) return; const secs = {}; (j.sections || []).forEach((s) => { secs[s.id] = s; });
     const ed = x.edits || {}; (j.sections || []).forEach((s) => { s.boxes = s.boxes.filter((b) => !(ed[b.id] && ed[b.id].deleted)).map((b) => (ed[b.id] && !ed[b.id].deleted && ed[b.id].yi ? ed[b.id] : b)); });
     (x.added || []).forEach((a) => { const s = secs[a.sec]; if (!s || !a.story || !a.story.id || !a.story.yi) return; if (s.boxes.some((b) => b.id === a.story.id)) return; const k = a.after ? s.boxes.findIndex((b) => b.id === a.after) : -1; s.boxes.splice(k + 1, 0, a.story); });
@@ -53,7 +53,7 @@
     return `<div class="kn-map"><div class="kn-tiles" style="transform:translate(calc(50% - ${256 + px}px), calc(80px - ${256 + py}px))">${h}</div>${pins}<small>${P.map((q) => E(yi() ? q.name_yi || q.yi : q.name_en || q.en || q.yi)).join(' · ')} · © OpenStreetMap</small></div>`;
   }
 
-  // v237 (Eli Nov 8 12:22 PM "divide it more like every five years ... much more long stories ... first aid ... much more science"):
+  // v237 (the user Nov 8 12:22 PM "divide it more like every five years ... much more long stories ... first aid ... much more science"):
   // BODY: '## ' subheads, '1. ' step lists, '⚠️ ' warnings, '[[img:N]]' picture markers; long stories spread their pictures; RT = reading time.
   const RT = (t) => { const w = (t.body || []).join(' ').split(/\s+/).filter(Boolean).length; if (w < 120) return ''; const m = Math.max(1, Math.round(w / (yi() ? 160 : 200))); return `<span class="kn-rt">⏱️ ${m} ${yi() ? (m === 1 ? 'מינוט' : 'מינוט') + ' צו לייענען' : 'min read'} · ${w.toLocaleString('en-US')} ${yi() ? 'ווערטער' : 'words'}</span>`; };
   function BODY(b, t, imgs, cap) {
@@ -151,7 +151,7 @@
     }).catch(() => { $('knjmap').innerHTML = `<p class="kn-note">${yi() ? 'די מעפ האט זיך נישט געלאדן' : 'The map did not load'}</p>`; });
   }
 
-  // v231 (Eli 7:30 PM Nov 7): pick a year, a name or a place — the history explorer (know/x/<mode>/<value>)
+  // v231 (the user 7:30 PM Nov 7): pick a year, a name or a place — the history explorer (know/x/<mode>/<value>)
   const GEM = (y) => { y = +y; if (!(y > 0)) return ''; const th = Math.floor(y / 1000), r = y % 1000; const U = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], TN = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], HN = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'];
     let s = HN[Math.floor(r / 100)]; const t = r % 100; s += t === 15 ? 'טו' : t === 16 ? 'טז' : TN[Math.floor(t / 10)] + U[t % 10];
     const F = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' }; if (s.length > 1 && F[s.slice(-1)]) s = s.slice(0, -1) + F[s.slice(-1)];

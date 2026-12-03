@@ -1,4 +1,4 @@
-/* tzline.js — שטעטל v276w (v276v + even line setting, margins filled, page height as printed: dev_tzline/s5/README.md) / v276v (page set by the measured Romm Vilna rules, dev_tzline/s4/RULES.md) / v276l: the Gemara page with the SAME LINES as the printed Vilna daf (Eli 9:17 AM Nov 9: "the lines must be the same lines like Oz Vehadar, Rashi in the same place").
+/* tzline.js — שטעטל v276w (v276v + even line setting, margins filled, page height as printed: dev_tzline/s5/README.md) / v276v (page set by the measured Romm Vilna rules, dev_tzline/s4/RULES.md) / v276l: the Gemara page with the SAME LINES as the printed Vilna daf (the user 9:17 AM Nov 9: "the lines must be the same lines like Oz Vehadar, Rashi in the same place").
  * Text with the printed line breaks: HebrewBooks' typed Shas (one line per printed Vilna line, Gemara / Rashi / Tosafos), per amud via our own /api/tzl
  * (which asks talmud.dev and keeps only the Hebrew). Each printed line is ONE line here: never wrapped, fitted into its column (word spacing, or
  * a slight squeeze), so the page has the Vilna shape — Rashi on the inner side, Tosafos on the outer side, the Gemara in the middle.
@@ -35,7 +35,7 @@
     return out.map(function (l) { var n = l.filter(function (r) { return r.t.replace(/\s+/g, ''); }); if (n.length) { n[0].t = n[0].t.replace(/^\s+/, ''); n[n.length - 1].t = n[n.length - 1].t.replace(/\s+$/, ''); } return n; })
       .filter(function (l) { return l.length; });
   }
-  // v276m (Eli 12:11 PM: "just on the side, add all mefarshim what Oz Vehadar added"): the marks of the side pieces (מסורת הש״ס, עין משפט, [א] *א ‹א›) set into the printed
+  // v276m (the user 12:11 PM: "just on the side, add all mefarshim what Oz Vehadar added"): the marks of the side pieces (מסורת הש״ס, עין משפט, [א] *א ‹א›) set into the printed
   // lines at the same words as in Sefaria's text — each mark is found by the words next to it; a mark whose words are not found is left out (never a guess)
   var FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
   function nw(w) { return String(w).replace(/[^\u05D0-\u05EA]/g, '').replace(/[ךםןףץ]/g, function (c) { return FIN[c]; }); }
@@ -108,12 +108,12 @@
   function med(a, lo, hi, dv) { var b = a.filter(function (x) { return x >= lo && x <= hi; }).sort(function (x, y) { return x - y; }); return b.length ? b[b.length >> 1] : dv; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function runs(l) { return l.map(function (r) { return r.c === 'k' ? r.h : r.c ? '<span class="q' + r.c + '">' + esc(r.t) + '</span>' : esc(r.t); }).join(''); } // v276m: classes q*, a mark run (k) is its own html
-  // v276v (Eli 1:51/1:55 PM Nov 9: "rebuild, make it very exact like the Vilna page … find the rules"): the page is set by the measured rules of the Romm Vilna page
+  // v276v (the user 1:51/1:55 PM Nov 9: "rebuild, make it very exact like the Vilna page … find the rules"): the page is set by the measured rules of the Romm Vilna page
   // (dev_tzline/s4/RULES.md). All sizes are parts of T, the width of the three main columns (Tosafos + Gemara + Rashi), measured on the Sefaria Romm scans:
   // narrow Rashi / Tosafos .266 T, narrow Gemara .415 T, the gutters between them .0265 T, the two half columns over / under the Gemara (T - .029 T) / 2;
   // inner margin (מסורת הש״ס …) .079 T, outer margin (עין משפט …) .137 T, margin gutters .011 T; line pitch: Rashi / Tosafos .026 T, Gemara .0295 T, margin notes .0185 T.
   var GEO = { cw: 0.266, gw: 0.415, hg: 0.029, mi: 0.079, mo: 0.137, mg: 0.011, pc: 0.026, pg: 0.0295, pm: 0.0185, hd: 0.052 };
-  try { window.TZ_MM = 0; } catch (e) {} // v276v (Eli 1:52 PM "take away the glass"): no small page picture in the corner of the Gemara page
+  try { window.TZ_MM = 0; } catch (e) {} // v276v (the user 1:52 PM "take away the glass"): no small page picture in the corner of the Gemara page
   var css0 = false;
   function css() {
     if (css0) return; css0 = true; var s = document.createElement('style'); s.id = 'tzl-css';
@@ -140,7 +140,7 @@
     if (M) try { side(pg, D, a, M); } catch (e) { a.sideErr = String(e); }
     return a; }
   function side(pg, D, a, M) { // v276w: the margins of the Romm page: inner (beside Rashi) .079 T — מסורת הש״ס, תורה אור, גליון הש״ס …; outer (beside Tosafos) .137 T — עין משפט נר מצוה, רבינו חננאל / רבינו נסים גאון …
-    // v276w (Eli 4:15 PM Nov 9 "fix a few things": nothing pushed under the page that the page can hold; the page as tall as the print):
+    // v276w (the user 4:15 PM Nov 9 "fix a few things": nothing pushed under the page that the page can hold; the page as tall as the print):
     // 1) the print's own pieces go where the print has them; what the margins cannot hold runs on at the foot (as printed) — that sets the page height;
     // 2) the Oz Vehadar pieces fill every free place left in either margin (split at a word when only part fits) and the rest of the foot; only what is left goes in its chip under the page.
     var inner = D.amud === 'b' ? 'left' : 'right', outer = inner === 'right' ? 'left' : 'right', T = a.PW, k = a.k;
@@ -299,7 +299,7 @@
       var W = e.x1 - e.x0;
       if (e.k === 'd') { html += '<div class="dr" style="left:' + e.x0.toFixed(1) + 'px;width:' + W.toFixed(1) + 'px;top:' + e.y.toFixed(1) + 'px;font-size:' + e.fs.toFixed(1) + 'px">' + runs(e.l) + '</div>'; return; }
       var fz = e.k === 'g' ? FG * kg : FC * kc, n = e.n, last = e === lastOf(e, out), sc = 1, ws = 0;
-      // v276w (Eli 4:15 PM "fix a few things"): every printed line set evenly, as in print — the same word space all down a column (its median), the line's own
+      // v276w (the user 4:15 PM "fix a few things"): every printed line set evenly, as in print — the same word space all down a column (its median), the line's own
       // difference taken by a slight horizontal scale of the letters (0.93–1.05, a little more for a short line); a line that is longer is squeezed (never wrapped)
       if (n && !last && e.w > 0.62 * W) { var s1 = W / (e.w + n * EXS[e.col] * fz); s1 = Math.max(0.9, Math.min(1.1, s1)); ws = (W / s1 - e.w) / n;
         if (ws > 0.3 * fz) { ws = 0.3 * fz; s1 = Math.min(1.12, W / (e.w + n * ws)); }

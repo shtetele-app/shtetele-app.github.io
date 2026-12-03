@@ -393,7 +393,7 @@ body.v203 .chip.pchip#alrchip.on { background: #e8590c; color: #fff }
 .dsw button.on i { outline: 3px solid #f2a33c; outline-offset: 2px }
 .dsw small { font-size: 12px; font-weight: 700 }
 
-/* ================= v205 (Nov 3 2026, Eli's voice notes 8:44/8:53/8:54 PM) ================= */
+/* ================= v205 (Nov 3 2026, the user's voice notes 8:44/8:53/8:54 PM) ================= */
 /* start screen: two boxes */
 .start { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 14px; padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)); background: radial-gradient(120% 80% at 80% 0%, #1b2a6b 0%, #0b1030 55%, #05071a 100%); color: #fff; overflow: auto; transition: opacity .25s, transform .25s }
 .start[hidden] { display: none }
@@ -532,7 +532,7 @@ body.dmini .dwarn { right: 8px; top: calc(60px + env(safe-area-inset-top)) }
 .sab { border: 1.5px solid #ffd38a !important; background: rgba(255,211,138,.16) !important }
 #results .phsec ~ .empty, #results .phsec ~ .gsearch { display: none }
 
-/* v207 (Eli Nov 3 11:23 PM): 🗺️ box = ONLY the map — the category row, זמנים and רייזע live in 🧳 רייזע */
+/* v207 (the user Nov 3 11:23 PM): 🗺️ box = ONLY the map — the category row, זמנים and רייזע live in 🧳 רייזע */
 body.mapo #chips, body.mapo #trip, body.mapo #zmb { display: none !important }
 .sset { margin-inline-start: auto; width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; font-size: 20px; flex: none }
 .fab.rep { font-size: 20px; line-height: 1 }
@@ -574,7 +574,7 @@ html.en #back2, html.en .sback { transform: scaleX(-1) }
 html.en #dside small, html.en #deta + small, html.en .dside small { font-size: 9.5px; letter-spacing: -.2px }
 html.en .stx small, html.en .tripnote { text-align: left }
 
-/* ===== v213 (Eli Nov 4 7:10–7:16 AM): driving screen — ⚙️ settings button, sound button with 3 modes, GPS button, toll count, 15-min check time, 🎵 mini player; settings panel; night look ===== */
+/* ===== v213 (the user Nov 4 7:10–7:16 AM): driving screen — ⚙️ settings button, sound button with 3 modes, GPS button, toll count, 15-min check time, 🎵 mini player; settings panel; night look ===== */
 .dtools .dbtn.dvox { flex-direction: column; gap: 0; line-height: 1 } .dbtn.dvox .vi { font-size: 16px } .dbtn.dvox small { font-size: 8.5px; font-weight: 800; color: #4a4560; margin-top: 1px }
 .dtools .dbtn.dsetb { font-size: 19px }
 #drive .dbtn.gps { width: 54px; height: 54px; flex-direction: column; gap: 0; background: #fff; color: #3b5bff; box-shadow: 0 0 0 3px #3b5bff inset, 0 4px 14px rgba(5,7,26,.3); animation: gpsP 1.6s ease-in-out infinite }
@@ -707,7 +707,7 @@ body.night .yvl { background: #1a1f45; border-color: #2c3266 } body.night .yvp, 
 body.night #drive .dsv small.dtr.est { color: #9db8e0 }
 .rsrc { font-size: 10px; line-height: 1.25; color: #8a86a0; margin: -4px 0 8px; overflow-wrap: anywhere }
 
-/* v237t travel hub — "like Expedia" (Eli Nov 8 2026 12:22 AM). Scoped to .xhub only. */
+/* v237t travel hub — "like Expedia" (the user Nov 8 2026 12:22 AM). Scoped to .xhub only. */
 #sheet:has(.xhub){background:#f4f2f9}
 #sbody .xhub{direction:rtl;text-align:right;color:#1d1747}
 #sbody .xhub.en{direction:ltr;text-align:left}
@@ -774,14 +774,14 @@ body.night #drive .dsv small.dtr.est { color: #9db8e0 }
 #sbody .xhub > .near + .near{margin-top:10px}
 #sbody .xhub .xdist{margin-top:10px;width:100%;background:#fff;border:0;box-shadow:0 2px 8px rgba(29,23,71,.08)}
 
-/* v238n travel hub = a clean full-screen page (Eli Nov 8 2026 12:44 AM: "take away the background"). Only while the hub (.xhub) is in the sheet. */
+/* v238n travel hub = a clean full-screen page (the user Nov 8 2026 12:44 AM: "take away the background"). Only while the hub (.xhub) is in the sheet. */
 #sheet:not([hidden]):has(.xhub){top:0;bottom:0;left:0;right:0;width:auto;height:auto;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;animation:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:#f4f2f9;padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom))}
 #sheet:not([hidden]):has(.xhub)::before{display:none}
 body:has(#sheet:not([hidden]) .xhub){overflow:hidden}
 body:has(#sheet:not([hidden]) .xhub) #top,body:has(#sheet:not([hidden]) .xhub) #bbar,body:has(#sheet:not([hidden]) .xhub) #fabs{visibility:hidden}
 #sheet:not([hidden]):has(.xhub) #sclose{background:#fff;color:#1d1747;border:0;box-shadow:0 2px 10px rgba(29,23,71,.18)}
 
-/* v239l travel hub: everything under the search card = a clean simple LIST (Eli Nov 8 2026 9:08 AM: "supposed to be a list"). Only inside .xhub. */
+/* v239l travel hub: everything under the search card = a clean simple LIST (the user Nov 8 2026 9:08 AM: "supposed to be a list"). Only inside .xhub. */
 #sbody .xhub .xsec{font-size:14px;font-weight:700;color:#6b6585;margin:18px 6px 6px}
 #sbody .xhub .xrec,#sbody .xhub .xcats,#sbody .xhub .near .nbs{display:block;gap:0;background:#fff;border:1px solid #e7e4ef;border-radius:14px;overflow:hidden;box-shadow:none}
 #sbody .xhub .xrec button,#sbody .xhub .xcats .xc,#sbody .xhub .xtab,#sbody .xhub .near .nbs .nb,#sbody .xhub .xdist{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-width:0;min-height:56px;margin:0;padding:9px 14px;box-sizing:border-box;background:#fff;border:0;border-bottom:1px solid #eceaf2;border-radius:0;box-shadow:none;color:#1d1747;font:inherit;font-size:16px;font-weight:800;line-height:1.25;text-align:start;position:relative;overflow:visible;transform:none;flex:none}
@@ -815,7 +815,7 @@ body:has(#sheet:not([hidden]) .xhub) #top,body:has(#sheet:not([hidden]) .xhub) #
 #sbody .xhub > .near + .near .nbs{border-top:0;border-top-left-radius:0;border-top-right-radius:0}
 #sbody .xhub .xdist{border:1px solid #e7e4ef;border-top:0;border-radius:0 0 14px 14px;font-weight:800}
 
-/* v307rz רייזע list page (Eli Nov 9 2026 9:19 PM: "it has to be a list, not a map"). Only while .rzpg is in the sheet: full screen, no map behind. */
+/* v307rz רייזע list page (the user Nov 9 2026 9:19 PM: "it has to be a list, not a map"). Only while .rzpg is in the sheet: full screen, no map behind. */
 #sheet:not([hidden]):has(.rzpg){top:0;bottom:0;left:0;right:0;width:auto;height:auto;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;animation:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
 #sheet:not([hidden]):has(.rzpg)::before{display:none}
 body:has(#sheet:not([hidden]) .rzpg){overflow:hidden}

@@ -112,7 +112,7 @@
   function home(force) {
     var my = ++seq; reg = [];
     var body = shell('home');
-    if (C.hub === 'sim' && C.simchas) { // v66 (Eli 5:26): simchas are their own box — today's, organized by kind
+    if (C.hub === 'sim' && C.simchas) { // v66 (the user 5:26): simchas are their own box — today's, organized by kind
       body.innerHTML = shelf('🎉 ' + L('שמחות היינט', "Today's simchas"), skel(3, 'small'), '');
       Promise.resolve(C.simchas(!!force)).then(function (r) {
         if (my !== seq || !r) return; reg = [];
@@ -130,7 +130,7 @@
       return;
     }
     var isNews = C.hub === 'news' && C.bulletins && C.lang === 'yi';
-    // v89 (Eli 6:36 "more seder"): on top ONE merged list of the latest news, in our own short Yiddish (headline + 1–2 lines), one checked picture each
+    // v89 (the user 6:36 "more seder"): on top ONE merged list of the latest news, in our own short Yiddish (headline + 1–2 lines), one checked picture each
     var topHTML = function () {
       if (!topN || !topN.length) return '';
       var rows = topN.map(function (i, n) { var pic = i.im ? '<img loading="lazy" alt="" src="' + esc(i.im) + '" onerror="this.remove()">' : ''; return '<button class="bx-tn' + (n >= 12 ? ' bx-tnx' : '') + '" data-i="' + R(i, topN) + '"><span class="bx-tnp">' + art({ s: i.s, u: '', T: i.T, im: '' }, 'thumb') + pic + '</span><span class="bx-tnt"><b dir="rtl">' + esc(i.T) + '</b><span dir="rtl">' + esc(i.sum || '') + '</span><small dir="auto">' + meta(i) + '</small></span></button>'; }).join('');
@@ -144,13 +144,13 @@
     if (isNews) Promise.resolve(C.bulletins()).then(function (x) { if (my !== seq || !x) return; bulH = x; var w = body.querySelector('.bx-bulw'); if (w) w.innerHTML = kmHead(); });
     (isNews && C.topNews ? Promise.resolve(C.topNews(!!force)).then(function (v) { if (v && v.length) topN = v; }).catch(function () {}).then(function () { return getFeed(force); }) : getFeed(force)).then(function (items) {
       if (my !== seq) return; reg = [];
-      if (C.hub === 'tor' || C.hub === 'vid' || C.hub === 'int') { // v107 (Eli 7:58 / 8:01 "like the music"): 🆕 row of the newest on top, then ONE box per speaker / show — tap a box = all of his, newest first
+      if (C.hub === 'tor' || C.hub === 'vid' || C.hub === 'int') { // v107 (the user 7:58 / 8:01 "like the music"): 🆕 row of the newest on top, then ONE box per speaker / show — tap a box = all of his, newest first
         var ppl0 = people(items);
         body.innerHTML = (items.length ? shelf('🆕 ' + L('נייע', 'New'), items.slice(0, 14).map(function (i) { return heroCard(i, items); }).join(''), '', 'bx-hero bx-new') : '<p class="bx-empty">' + L('נאך נישטא קיין זאך — דריקט ↻', 'Nothing yet — tap ↻') + '</p>') +
           (ppl0.length ? '<section class="bx-sh"><div class="bx-shh"><h2>' + esc(L(tabWord()[0], tabWord()[1])) + ' <small class="bx-n">' + ppl0.length + '</small></h2></div><div class="bx-grid bx-pbox">' + ppl0.map(personBtn).join('') + '</div></section>' : '');
         return;
       }
-      var h = isNews ? '<div class="bx-bulw">' + kmHead() + '</div><div class="bx-topw">' + topHTML() + '</div>' : ''; // v104 (Eli 7:47): Kol Mevaser on top, then ONE merged list, then the sources — nothing else
+      var h = isNews ? '<div class="bx-bulw">' + kmHead() + '</div><div class="bx-topw">' + topHTML() + '</div>' : ''; // v104 (the user 7:47): Kol Mevaser on top, then ONE merged list, then the sources — nothing else
       var top = items.slice(0, 14);
       if (!(isNews && topN && topN.length)) h += top.length ? shelf(L('נייסטע', 'Newest'), top.map(function (i) { return heroCard(i, items); }).join(''), '', 'bx-hero bx-new') : '<p class="bx-empty">' + L('נאך נישטא קיין זאך — דריקט ↻', 'Nothing yet — tap ↻') + '</p>';
       var tl = tileList(), groups = [], g = null;
@@ -161,7 +161,7 @@
       if (isNews && topN && topN.length) { body.innerHTML = h + pplHTML; return; } // v104: news box = Kol Mevaser + one list + the sources (no mixed shelves)
       // news: the quick boxes (all news / rebbishe / local …) come right after the newest, then the sites
       if (C.hub === 'news' && groups.length) { var f0 = groups.shift(); h += shelf(esc(f0.h), f0.tiles.map(tileCard).join(''), '', 'bx-tiles'); }
-      // v66 (Eli 5:11): today's simchas — their own organized section in the news box, never mixed into the news
+      // v66 (the user 5:11): today's simchas — their own organized section in the news box, never mixed into the news
       var simG = null; groups = groups.filter(function (x) { if (x.tiles.some(function (t) { return /^go:simchas/.test(t.t); })) { simG = x; return false; } return true; });
       if (C.hub === 'news' && simG && C.simchas && !isNews) h += '<section class="bx-sh bx-sim"><div class="bx-shh"><h2 dir="auto">🎉 ' + L('שמחות היינט', "Today's simchas") + '</h2><button class="bx-more" data-h="#/simchas">' + L('אלע', 'All') + ' ›</button></div><div class="bx-simk"></div><div class="bx-scroll">' + skel(3, 'small') + '</div></section>';
       var mine = null; try { mine = C.mine ? C.mine() : null; } catch (e) {}

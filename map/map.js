@@ -126,7 +126,7 @@ function glEngine(onReady, onFail) {
     setCar: function (lon, lat, hd, html) { if (lon == null) { if (this._car) { this._car.remove(); this._car = null; this._carH = ''; } this.unfix(1); return; }
       if (!this._car) { var el = document.createElement('div'); el.className = 'carm'; this._car = new maplibregl.Marker({ element: el, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat([lon, lat]).addTo(map); }
       if (html && html !== this._carH) { this._car.getElement().innerHTML = html; this._carH = html; } this._car.setLngLat([lon, lat]); if (hd != null && isFinite(hd)) this._car.setRotation(hd);
-      /* v214 (Eli 9:29 AM: "the arrow is moving, only the map… make sure it stays stable"): while following, the car is a FIXED picture on the screen and only the map moves under it */
+      /* v214 (the user 9:29 AM: "the arrow is moving, only the map… make sure it stays stable"): while following, the car is a FIXED picture on the screen and only the map moves under it */
       this._car.getElement().style.visibility = this._dfix ? 'hidden' : ''; if (this._dfix) this._fixShow(); },
     _fixShow: function () { if (!this._carH) return; var f = this._fix; if (!f) { f = this._fix = document.createElement('div'); f.className = 'carfix'; f.setAttribute('aria-hidden', 'true'); map.getContainer().appendChild(f); }
       if (f._h !== this._carH) { f.innerHTML = this._carH; f._h = this._carH; } if (this._fixY) f.style.top = this._fixY + 'px'; f.style.display = ''; },
@@ -140,7 +140,7 @@ function glEngine(onReady, onFail) {
       ['sat_w', 'sat_us'].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }); },
     setGTraf: function (g) { /* v208: traffic from our own drivers' GPS speeds */ if (!map.getSource('gtraf')) { if (!g) return; var bl = map.getLayer('route-line') ? 'route-line' : undefined; map.addSource('gtraf', { type: 'geojson', data: g }); map.addLayer({ id: 'gtraf', type: 'line', source: 'gtraf', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 15, 7], 'line-opacity': 0.8 } }, bl); return; } map.getSource('gtraf').setData(g || fc([])); },
     setTraffic: function (g) { if (!map.getSource('traf')) { if (!g) return; var bl = map.getLayer('route-line') ? 'route-line' : undefined; map.addSource('traf', { type: 'geojson', data: g }); map.addLayer({ id: 'traf', type: 'line', source: 'traf', filter: ['!=', ['geometry-type'], 'Point'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 6], 'line-opacity': 0.85 } }, bl);
-      /* v221 (Eli Nov 6 1:06 AM, worldwide traffic): accidents / jams / roadworks / closures and sensor speeds as dots; tap = what it is */
+      /* v221 (the user Nov 6 1:06 AM, worldwide traffic): accidents / jams / roadworks / closures and sensor speeds as dots; tap = what it is */
       map.addLayer({ id: 'traf-pt', type: 'circle', source: 'traf', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, ['coalesce', ['get', 'r0'], 2.5], 12, ['coalesce', ['get', 'r1'], 7]], 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 12, 1.5], 'circle-opacity': 0.92 } }, bl);
       map.on('click', 'traf-pt', function (e) { var f = e.features && e.features[0]; if (!f || !f.properties.t) return; new maplibregl.Popup({ closeButton: true, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setText(f.properties.t).addTo(map); });
       return; } map.getSource('traf').setData(g || fc([])); },
@@ -184,12 +184,12 @@ function glEngine(onReady, onFail) {
       map.on('click', 'yi-' + z, function (e) { if (e.features && e.features[0]) openName(e.features[0].properties.id); });
     });
     map.addSource('route', { type: 'geojson', data: fc([]) });
-    /* v215 (Eli Nov 4 10:41 AM): the part already driven is light, the part still ahead is dark */
+    /* v215 (the user Nov 4 10:41 AM): the part already driven is light, the part still ahead is dark */
     map.addSource('route-done', { type: 'geojson', data: fc([]) });
     map.addLayer({ id: 'route-done', type: 'line', source: 'route-done', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#9a92c4', 'line-width': 5, 'line-opacity': 0.45 } }); /* faded (also in the night look, which inverts the map's colours) */
     map.addLayer({ id: 'route-case', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#f2c96e', 'line-width': 10 } });
     map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#24127a', 'line-width': 6 } });
-    /* v215 (Eli Nov 4 10:41 AM): one-way streets get small arrows in the driving direction (OpenStreetMap oneway tag, from the map tiles themselves) */
+    /* v215 (the user Nov 4 10:41 AM): one-way streets get small arrows in the driving direction (OpenStreetMap oneway tag, from the map tiles themselves) */
     try { var oc = document.createElement('canvas'); oc.width = 40; oc.height = 24; var ox = oc.getContext('2d'); ox.fillStyle = 'rgba(70,64,110,.85)'; ox.beginPath(); ox.moveTo(4, 9); ox.lineTo(24, 9); ox.lineTo(24, 3); ox.lineTo(37, 12); ox.lineTo(24, 21); ox.lineTo(24, 15); ox.lineTo(4, 15); ox.closePath(); ox.fill();
       map.addImage('ow-arrow', ox.getImageData(0, 0, 40, 24), { pixelRatio: 2 });
       map.addLayer({ id: 'oneway', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 15, filter: ['all', ['in', ['get', 'oneway'], ['literal', [1, -1]]], ['!', ['in', ['get', 'class'], ['literal', ['path', 'track', 'rail', 'transit', 'ferry']]]]],
@@ -332,7 +332,7 @@ function startEngine() {
   } else leafletEngine(engineReady);
 }
 function catList() { return Object.keys(CAT).filter(function (c) { return activeCats[c]; }); }
-var PLAIN = false; /* v207 (Eli 11:23 PM): the 🗺️ box = ONLY a map (no category pins); the 🧳 box brings them back */
+var PLAIN = false; /* v207 (the user 11:23 PM): the 🗺️ box = ONLY a map (no category pins); the 🧳 box brings them back */
 function applyCats() {
   if (E) E.setPlaces(PLAIN ? [] : visiblePlaces(), activeCats);
   store.set('cats', activeCats); updateWorld(); updateHint(); fdots();
@@ -460,7 +460,7 @@ function inView(p) { var b = E.bounds(); return p.lon >= b.w && p.lon <= b.e && 
 function updateHint() {
   if (!E) return;
   var h = $('hint'), z = E.zoom();
-  h.hidden = true; return;   /* v200.1 (Eli 3:5x PM "why is that coming up?"): no hint banners over the map */
+  h.hidden = true; return;   /* v200.1 (the user 3:5x PM "why is that coming up?"): no hint banners over the map */
 }
 
 
@@ -483,7 +483,7 @@ function canonHech(s) {
 }
 var hechFilter = store.get('hech', '');
 function inRadius(p) { return !distF || dist(distF.lat, distF.lon, p.lat, p.lon) * 0.621371 <= distF.r; }
-/* v206 (Eli 8:44 PM): mikvaos split men's / women's — ONLY where the source says so (the name built from the source carries מענער / ווייבער); everything else stays 'not stated' */
+/* v206 (the user 8:44 PM): mikvaos split men's / women's — ONLY where the source says so (the name built from the source carries מענער / ווייבער); everything else stays 'not stated' */
 var MKF = store.get('mkf', '');
 function mkG(p) { var n = String(p.n || ''); return /מענער/.test(n) ? 'm' : /ווייבער/.test(n) ? 'w' : 'u'; }
 function visiblePlaces() {
@@ -1252,7 +1252,7 @@ function fmtDur(s) {
 function fmtDist(m) { var mi = m / 1609.34; return mi < 0.2 ? Math.round(m * 3.281 / 10) * 10 + ' פיס' : (mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString('en-US')) + ' מייל'; }
 function hhmm(iso) { var d = new Date(iso); if (isNaN(d)) return ''; var h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m; }
 var TRM = { SUBWAY: '🚇', METRO: '🚇', BUS: '🚌', COACH: '🚌', RAIL: '🚆', REGIONAL_RAIL: '🚆', REGIONAL_FAST_RAIL: '🚆', LONG_DISTANCE: '🚄', HIGHSPEED_RAIL: '🚄', NIGHT_RAIL: '🚆', TRAM: '🚋', FERRY: '⛴️', WALK: '🚶', AIRPLANE: '✈️', FUNICULAR: '🚡', AERIAL_LIFT: '🚡', OTHER: '🚍' };
-function cafeYi(s) { return String(s || '').replace(/(^|[\s\-־"'])(בית[\s\-־]קפה|קפה|קאַפע|קאפע|קאַפֿע|קאפֿע)(?=$|[\s\-־,."'])/g, '$1רעסטאראן'); }   // v201 (Eli): "קאפע" -> רעסטאראן
+function cafeYi(s) { return String(s || '').replace(/(^|[\s\-־"'])(בית[\s\-־]קפה|קפה|קאַפע|קאפע|קאַפֿע|קאפֿע)(?=$|[\s\-־,."'])/g, '$1רעסטאראן'); }   // v201 (the user): "קאפע" -> רעסטאראן
 function pnm(p) { if (!p) return ''; if (window.MAPEN) return p.n || p.ny || ''; if (p._yn == null) p._yn = cafeYi(p.ny || (p.n ? yiTxt(p.n, p.lat, p.lon) : '')); return p._yn; }
 function yiTxt(s, lat, lon) { s = String(s || ''); if (window.MAPEN) return s; if (!/[A-Za-z\u00c0-\u024f\u0400-\u04ff\u0370-\u03ff]/.test(s) || !window.YiStreets) return s; try { return (lat != null ? YiStreets.trAt(s, lat, lon) : YiStreets.tr(s, 'en')) || s; } catch (e) { return s; } }
 function legGmaps(a, b, mode, at) {
@@ -1475,7 +1475,7 @@ function openTripList() {
   h += '<div class="btns"><button class="btn go" type="button" data-tnew="1">➕ נייע רייזע</button><button class="btn light" type="button" data-timp="1">📂 עפענען א רייזע פון א פייל</button></div>';
   openSheet(h);
 }
-/* v307rz רייזע = a LIST of my trips, full screen, no map (Eli Nov 9 2026 9:19 PM: "it has to be a list, not a map" · "name is רייזע") */
+/* v307rz רייזע = a LIST of my trips, full screen, no map (the user Nov 9 2026 9:19 PM: "it has to be a list, not a map" · "name is רייזע") */
 function rzShown() { return trips.filter(function (t) { return (t.stops && t.stops.length) || !(t.name === 'מיין רייזע' || /^רייזע \d+$/.test(t.name || '')) || t.rz; }); }
 function rzSub(t) {
   var n = (t.stops || []).length;
@@ -1512,7 +1512,7 @@ $('sbody').addEventListener('click', function (e) {
 });
 /* /v307rz */
 
-/* v310rz2 (Eli Nov 9 2026 10:28 PM "it's going again to the map — it has to be a list"): what took him to the map was the trip page: tapping a stop's row closed the list and flew the map to it. Now a stop's row stays in the list (it opens a small line: 🗺️ on the map / 🚗 drive); the map comes only from a button that says מעפ. */
+/* v310rz2 (the user Nov 9 2026 10:28 PM "it's going again to the map — it has to be a list"): what took him to the map was the trip page: tapping a stop's row closed the list and flew the map to it. Now a stop's row stays in the list (it opens a small line: 🗺️ on the map / 🚗 drive); the map comes only from a button that says מעפ. */
 (function () {
   var fix = false;
   if (!Array.isArray(trips)) { trips = []; fix = true; }
@@ -1670,7 +1670,7 @@ var pendingHash = null;
 window.addEventListener('hashchange', readHash);
 
 
-/* ---------- v201: ⭐ מיינע ליסטעס — named lists of places Eli wants to go to; saved only on this phone ---------- */
+/* ---------- v201: ⭐ מיינע ליסטעס — named lists of places the user wants to go to; saved only on this phone ---------- */
 var lists = store.get('lists', null);
 if (!Array.isArray(lists)) { lists = [{ id: 'l1', name: 'ערטער וואו איך וויל גיין', items: [] }]; store.set('lists', lists); }
 function saveLists() { store.set('lists', lists); drawSaved(); }
@@ -1817,7 +1817,7 @@ function openShomrim() {
     openSheet(h);
   }).catch(function () { toast('מ\'קען נישט לאדן די נומערן יעצט'); });
 }
-/* v200.1: Eli 3:28 PM — he meant the shomer of a Beis HaChaim, not Shomrim; the list is off the map */
+/* v200.1: the user 3:28 PM — he meant the shomer of a Beis HaChaim, not Shomrim; the list is off the map */
 
 function setTopH() { var t = $('top'); if (t) document.documentElement.style.setProperty('--toph', t.offsetHeight + 'px'); }
 setTopH(); window.addEventListener('resize', setTopH);

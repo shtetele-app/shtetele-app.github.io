@@ -45,7 +45,7 @@
       }).then(function (j) { clearTimeout(tm); res(j); }, function (e) { clearTimeout(tm); if (e && e.status === undefined && e.net === undefined) e.net = true; rej(e); });
     });
   }
-  /* v239 (Eli Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim") — a perek / daf / book index, once opened, is kept in the phone (Cache Storage, newest 800 kept) — opens again at once and without internet */
+  /* v239 (the user Nov 8 3:50 PM voice: "by the Torah, it should also be all seforim") — a perek / daf / book index, once opened, is kept in the phone (Cache Storage, newest 800 kept) — opens again at once and without internet */
   var SC = 'kh-sefaria-v1', SCMAX = 800, SCTTL = { t: 180 * DAY, s: 14 * DAY, i: 14 * DAY }, scN = 0;
   function scKind(url) { return /\/api\/v3\/texts\//.test(url) ? 't' : /\/api\/shape\//.test(url) ? 's' : /\/api\/v2\/index\//.test(url) ? 'i' : /\/api\/name\/[^?]*\?limit=0$/.test(url) ? 'n' : ''; } SCTTL.n = 30 * DAY; /*v275fx*/ // offline: the name lookup of an opened sefer is kept too (QA274)
   function scTrim() { if (++scN % 25) return; caches.open(SC).then(function (c) { return c.keys().then(function (ks) { for (var i = 0; i < ks.length - SCMAX; i++) c.delete(ks[i]); }); }).catch(function () {}); }
@@ -490,23 +490,23 @@
     var tools = '<div class="sf-tools">' +
       (tanakhBook ? '<button class="sf-tb' + (!noTaam ? ' on' : '') + '" data-tg="taam">' + esc(this.t('taam')) + '</button>' : '') +
       (tanakhBook ? '<button class="sf-tb' + (v.rashi ? ' on' : '') + '" data-tg="rashi">' + esc(this.t('rashi')) + '</button>' : '') + '</div>';
-    // v241 (Eli Nov 8 3:56 PM): Gemara text and its tzuras hadaf in one screen — a טעקסט / צורת הדף switch on every amud
+    // v241 (the user Nov 8 3:56 PM): Gemara text and its tzuras hadaf in one screen — a טעקסט / צורת הדף switch on every amud
     var tzM = null;
     if (!this.o.compact && window.GemaraDaf && cats.indexOf('Bavli') >= 0) {
       var tzm = /(\d+)([ab])$/.exec(d.sectionRef || d.ref || v.ref || ''), tzMas = d.indexTitle || d.book;
       if (tzm && window.GemaraDaf.inRange(tzMas, +tzm[1], tzm[2])) tzM = { m: tzMas, d: +tzm[1], a: tzm[2] };
     }
-    var tzP = null; /*v274cs*/ if (!tzM && !this.o.compact && window.TZP_OFF !== 1) { var tzT = d.indexTitle || d.book || '', tzC = parseInt((d.sections || [])[0], 10); // v274 (Eli Nov 9 8:31 AM "the tzuras hadaf by Chumash Rashi … and by the Shulchan Aruch")
+    var tzP = null; /*v274cs*/ if (!tzM && !this.o.compact && window.TZP_OFF !== 1) { var tzT = d.indexTitle || d.book || '', tzC = parseInt((d.sections || [])[0], 10); // v274 (the user Nov 9 8:31 AM "the tzuras hadaf by Chumash Rashi … and by the Shulchan Aruch")
       var tzSA = { 'Shulchan Arukh, Orach Chayim': 'OC', "Shulchan Arukh, Yoreh De'ah": 'YD', 'Shulchan Arukh, Even HaEzer': 'EH', 'Shulchan Arukh, Choshen Mishpat': 'CM' };
       if (tzC && isTorah) tzP = { k: 'ch', b: tzT, p: tzC, v: parseInt((d.sections || [])[1], 10) || 1 }; else if (tzC && tzSA[tzT]) tzP = { k: 'sa', c: tzSA[tzT], s: tzC }; /*v275tur*/ else if (tzC && tzT === 'Tur') { var tzTu = { 'Tur, Orach Chayim': 'T_OC', 'Tur, Yoreh Deah': 'T_YD', "Tur, Yoreh De'ah": 'T_YD', 'Tur, Even HaEzer': 'T_EH', 'Tur, Choshen Mishpat': 'T_CM' }[d.book]; if (tzTu) tzP = { k: 'sa', c: tzTu, s: tzC }; } /*v275tur*/ } /*v274cs*/
-    // v244 (Eli Nov 8 5:36 PM "three options when I go into Gemara: Gemara, Tzuras HaDaf, and Yiddish taytsh"): גמרא / צורת הדף (typed) / אידיש טייטש
+    // v244 (the user Nov 8 5:36 PM "three options when I go into Gemara: Gemara, Tzuras HaDaf, and Yiddish taytsh"): גמרא / צורת הדף (typed) / אידיש טייטש
     var pvk = tzM ? ls('kh_sefpv', 't') : 't'; if (pvk !== 'p' && !(pvk === 'y' && window.TypedDaf)) pvk = 't';
     var pv = pvk === 'p', yv = pvk === 'y', yi_ = this.yi();
     var pvB = function (k, ic, y, e) { return '<button class="sf-pvb' + (pvk === k ? ' on' : '') + '" data-pv="' + k + '"><span class="ic">' + ic + '</span>' + (yi_ ? y : e) + '</button>'; };
     var pvBar = tzM ? '<div class="sf-pv sf-pv3">' + pvB('t', '📖', 'גמרא', 'Gemara') + pvB('p', '📜', 'צורת הדף', 'Page view') + (window.TypedDaf ? pvB('y', '🗣', 'אידיש טייטש', 'Yiddish') : '') + '</div><div class="sf-page"' + (pv ? '' : ' style="display:none"') + '></div><div class="sf-yt" style="font-size:' + Math.round(fs * 0.86) + 'px' + (yv ? '' : ';display:none') + '"></div>' : '';
     if (tzP) { /*v274cs*/ pvk = ls('kh_sefpv2', 't') === 'p' ? 'p' : 't'; pv = pvk === 'p'; yv = false;
       pvBar = '<div class="sf-pv">' + pvB('t', '📖', 'טעקסט', 'Text') + pvB('p', '📜', 'צורת הדף', 'Page view') + '</div><div class="sf-page"' + (pv ? '' : ' style="display:none"') + '></div>'; } /*v274cs*/
-    /*tursa3*/ var tsK = tzP && tzP.k === 'sa' ? (/^T_/.test(tzP.c) ? 'tur' : 'sa') : '', tsX = null; // tursa3 (Eli Nov 10 1:31 PM "three options for both"): 🗣 אידיש / 📄 רעגולער / 📜 צורת הדף on every siman of the טור and of the שולחן ערוך
+    /*tursa3*/ var tsK = tzP && tzP.k === 'sa' ? (/^T_/.test(tzP.c) ? 'tur' : 'sa') : '', tsX = null; // tursa3 (the user Nov 10 1:31 PM "three options for both"): 🗣 אידיש / 📄 רעגולער / 📜 צורת הדף on every siman of the טור and of the שולחן ערוך
     if (tsK) { var tsM = ls('kh_sefpv3', {}) || {}; pvk = v.pv || tsM[tsK] || (ls('kh_sefpv2', 't') === 'p' ? 'p' : 't'); if (!/^[ytp]$/.test(pvk)) pvk = 't'; if (v.pv) { tsM[tsK] = pvk; lss('kh_sefpv3', tsM); delete v.pv; }
       pv = pvk === 'p'; yv = pvk === 'y'; var tsC = tzP.c.replace(/^T_/, ''), tsCh = { OC: 'אורח חיים', YD: 'יורה דעה', EH: 'אבן העזר', CM: 'חושן משפט' }[tsC] || '';
       tsX = tsK === 'sa' ? { OC: 'Tur, Orach Chayim', YD: 'Tur, Yoreh Deah', EH: 'Tur, Even HaEzer', CM: 'Tur, Choshen Mishpat' }[tsC] : { OC: 'Shulchan Arukh, Orach Chayim', YD: "Shulchan Arukh, Yoreh De'ah", EH: 'Shulchan Arukh, Even HaEzer', CM: 'Shulchan Arukh, Choshen Mishpat' }[tsC];
@@ -664,7 +664,7 @@
     }
     function setv(v) { v = Math.max(1, Math.min(100, Math.round(v))); lss('kh_ascroll', v); paint(); }
     function tapText(e) {
-      return; // v5: words never react to a tap (Eli 4:27) — only the real buttons do
+      return; // v5: words never react to a tap (the user 4:27) — only the real buttons do
       if (!ui || !ui.classList.contains('sf-as-open')) return;
       if (e.target.closest('button, a, input, select, textarea, label, .sf-as, [data-go], [data-nav]')) return;
       on ? pause() : play();

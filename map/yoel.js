@@ -1,5 +1,5 @@
 /* v227 yoel.js — spoken directions in YIDDISH with Yoel's recorded clips (YiddishLabs voice, gps_pack + gps_pack_v2).
-   Eli Nov 6 2:34 PM ("still English"): the Yiddish map must never speak English. When no clip fits a moment, we stay quiet and the
+   the user Nov 6 2:34 PM ("still English"): the Yiddish map must never speak English. When no clip fits a moment, we stay quiet and the
    text on the screen still shows it. Clips live in /map/voice/<id>.mp3 (list: /map/voice/clips.json).
    YV.step(s) -> clip ids for one route step; YV.dist(km, us) -> the "in X" clip (US units only; Yoel has no metric or number clips). */
 (function () {
@@ -45,7 +45,7 @@
   }
   /* "in X" — only the US distances Yoel recorded; metric gets no distance clip (the action clip alone is still said near the turn) */
   function dist(k, us) { if (!us) return null; for (var i = DIST_US.length - 1; i >= 0; i--) if (Math.abs(k - DIST_US[i][0]) <= DIST_US[i][0] * 0.25 + 0.03) return DIST_US[i][1]; return null; }
-  /* v227 (Eli 3:27 PM: Yoel's voice page goes INSIDE the map): ⚙️ settings -> "🎧 all of Yoel's phrases" — ▶ plays one, ⬇ downloads it */
+  /* v227 (the user 3:27 PM: Yoel's voice page goes INSIDE the map): ⚙️ settings -> "🎧 all of Yoel's phrases" — ▶ plays one, ⬇ downloads it */
   var GR = [['sentence', 'זאצן'], ['distance', 'ווי ווייט'], ['action', 'טורנס'], ['destination', 'אנקומען'], ['warning', 'ווארנינגס']], LIST = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fill(box) { if (!box) return; var draw = function (J) { var C = (J && J.clips) || {}, h = '';

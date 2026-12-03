@@ -1,4 +1,4 @@
-/* v213 drive2.js — Eli Nov 4 7:16 AM: "one small box for the music what I'm hearing on the app". A small 🎵 player on the driving screen: title, ▶/⏸, ⏭.
+/* v213 drive2.js — the user Nov 4 7:16 AM: "one small box for the music what I'm hearing on the app". A small 🎵 player on the driving screen: title, ▶/⏸, ⏭.
    When the map is opened from the app it sits over the app (same page), so the app's own player keeps playing and this box controls it.
    Opened on its own (/map/ directly) it continues the last thing the app played, when that is a plain audio file (YouTube songs can only play inside the app). */
 (function () {

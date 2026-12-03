@@ -1,5 +1,5 @@
-/* v232 wtraffic.js — the world traffic layer INSIDE Shtetele's own map (Eli 3:27 PM Nov 6 2026: "not a different website").
-   v232 (Eli 6:53 PM Nov 7 2026: no commercial traffic provider): government feeds only. The commercial road colours, incident dots,
+/* v232 wtraffic.js — the world traffic layer INSIDE Shtetele's own map (the user 3:27 PM Nov 6 2026: "not a different website").
+   v232 (the user 6:53 PM Nov 7 2026: no commercial traffic provider): government feeds only. The commercial road colours, incident dots,
    their attribution and their tap-a-road lookups are removed; nothing is requested from any commercial traffic service.
    What stays: the world coverage colours (zoom < 6), the small source bar, "no live traffic here", and tap-a-road speed where a
    government feed gives one (NYC DOT speed lines drawn by travel.js); elsewhere a tap shows nothing. The gov layers stay in travel.js.

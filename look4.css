@@ -1,4 +1,4 @@
-/* v131 — design B3 (Eli 10:43 PM Nov 2026: picked B3; the name שטעטעלע in GOLD). Luminous navy→plum→magenta→gold background,
+/* v131 — design B3 (the user 10:43 PM Nov 2026: picked B3; the name שטעטעלע in GOLD). Luminous navy→plum→magenta→gold background,
    glass header + bottom bar with gold, thin gold frames on abstract-painted home tiles, cream glass panels behind inner-page text. Light mode only (dark mode unchanged). */
 html { background: #2b1d5e; }
 body:not(.dark) { --bg: #fbf7ef; --card: #ffffff; --card2: #f4eee2; --gold: #f2c96e; --gold2: #c8963d; --hdr: rgba(30,20,72,.42); background: #2b1d5e !important; }
@@ -62,7 +62,7 @@ body:not(.dark) #bxhead :is(h1, h2, b, .bxh-t) { color: #fff !important; text-sh
 body.r-home:not(.dark) .brand { flex-wrap: wrap; row-gap: 0; align-content: center; }
 body.r-home:not(.dark) #hdate { display: block; flex-basis: 100%; margin-inline-start: 44px; margin-top: -3px; font-size: 11.5px; font-weight: 600; color: #f6d892; letter-spacing: .2px; text-shadow: 0 1px 6px rgba(10,5,40,.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* v134 (Eli 11:01/11:03 PM): inner pages — modern, elegant, clean, matching the B3 home. One font (Heebo 400/700), ivory cards, navy pills with gold text for headers,
+/* v134 (the user 11:01/11:03 PM): inner pages — modern, elegant, clean, matching the B3 home. One font (Heebo 400/700), ivory cards, navy pills with gold text for headers,
    every button/chip/tab = a pill with a thin gold edge (selected = navy with gold text), Maps = gold-outline pill, muted small lines, no heavy dividers. Light mode only. */
 @font-face { font-family: 'B3Heebo'; src: url(/fonts/heebo-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'B3Heebo'; src: url(/fonts/heebo-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
@@ -174,7 +174,7 @@ body.hv-b:not(.dark) #view .nbx .nb-kmt .nb-rus, body.hv-b:not(.dark) #view .nbx
 .kmtxpg .kmtxf p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; color: #333; }
 body.dark .kmtxpg { background: #1f1a10; } body.dark .kmtxpg .kmtxf b { color: #f3e7c9; } body.dark .kmtxpg .kmtxf p { color: #ddd; }
 
-/* v142 (Eli 1:10 AM): the roundup as a Kol Mevaser-style bulletin — numbered short headlines with their time, tap opens; 🎧 הערן */
+/* v142 (the user 1:10 AM): the roundup as a Kol Mevaser-style bulletin — numbered short headlines with their time, tap opens; 🎧 הערן */
 .rubox .ru-hw { margin: 0 2px 8px; }
 .rubox .ru-hear { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; background: linear-gradient(180deg, #ffe39a, #e9b949); color: #1d1747; font-weight: 700; font-size: 15px; font-family: 'B3Heebo', 'Heebo', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .rubox .ru-hear small { font-weight: 400; font-size: 12px; opacity: .8; }
@@ -188,7 +188,7 @@ body.dark .kmtxpg { background: #1f1a10; } body.dark .kmtxpg .kmtxf b { color: #
 .rubox .ru-k .ru-body { padding: 0 30px 10px 0; }
 .rubox .ru-l[dir=ltr] .ru-k .ru-body { padding: 0 0 10px 30px; }
 
-/* v142 (Eli 1:13 AM): videos by kind */
+/* v142 (the user 1:13 AM): videos by kind */
 .vdx { padding: 6px 10px 90px; }
 .vd-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
 .vd-tabs::-webkit-scrollbar { display: none; }
@@ -215,7 +215,7 @@ body.dark .kmtxpg { background: #1f1a10; } body.dark .kmtxpg .kmtxf b { color: #
 .na-sub { font-size: 12px; color: #6b6585; margin: -4px 2px 8px; }
 .nb-allt { grid-column: 1 / -1; }
 
-/* v142 (Eli 1:30 AM, like the Kol Mevaser app): news page = categories row + sections with sideways-swipe rows */
+/* v142 (the user 1:30 AM, like the Kol Mevaser app): news page = categories row + sections with sideways-swipe rows */
 #view .nbx2 { padding-bottom: 90px; }
 #view .nbx2 .nbs-h { display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 6px; }
 #view .nbx2 .nbs-h b { font-size: 17px; font-family: 'F-frank', 'Frank Ruhl Libre', serif; color: #2b1d5e; }
@@ -248,7 +248,7 @@ body.dark #view .nbx2 .nbc b { color: #f3ecda; }
 #view .nbx2 .nbc-t .nbc-tx b { padding: 0; color: #fff; font-size: 13px; }
 #view .nbx2 .nbc-t .nbc-a { color: #e9dcbc; }
 
-/* v144 (Eli 7:28 AM Nov 2): the news page = one column of separate boxes, news only */
+/* v144 (the user 7:28 AM Nov 2): the news page = one column of separate boxes, news only */
 #view .nbx3 { display: flex; flex-direction: column; gap: 12px; padding: 10px 10px 90px; }
 #view .nbx3 .nb3 { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(30,20,80,.12); overflow: hidden; border: 1px solid rgba(80,60,160,.12); }
 body.dark #view .nbx3 .nb3 { background: #211a48; border-color: rgba(255,255,255,.08); }
@@ -310,7 +310,7 @@ body.dark .vp-more { background: #2a2258; color: #f3ecda; }
 .vdc-p > i { display: flex; align-items: center; justify-content: center; height: 100%; font-style: normal; font-size: 28px; }
 .vp-len { position: absolute; inset: auto auto 6px 6px; background: rgba(0,0,0,.65); color: #fff; font-size: 10.5px; padding: 1px 5px; border-radius: 6px; direction: ltr; }
 
-/* v144b (Eli 7:57 AM Nov 2 "the news page exactly like the music page"): even grid of closed square tiles, music-card style */
+/* v144b (the user 7:57 AM Nov 2 "the news page exactly like the music page"): even grid of closed square tiles, music-card style */
 #view .nbx4 { padding: 10px 12px 96px; }
 #view .nb4-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 #view .nb4 { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: start; min-width: 0; }
@@ -325,7 +325,7 @@ body.dark #view .nb4 > small { color: #b9b0d8; }
 #view .nb4-ic, #view .nb4-ic svg { color: #fff; stroke: #fff; }
 #view .nb4-ic svg { width: 60px; height: 60px; }
 
-/* v146 (Eli 8:00 AM Nov 2 "videos like the CDs page"): people as an even grid of closed album-cover tiles */
+/* v146 (the user 8:00 AM Nov 2 "videos like the CDs page"): people as an even grid of closed album-cover tiles */
 #view .vp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 #view .vp-list .vpp { flex-direction: column; align-items: stretch; gap: 6px; padding: 0; background: none; box-shadow: none; border-radius: 0; min-height: 0; min-width: 0; }
 #view .vp-list .vpp-p { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
@@ -403,7 +403,7 @@ body.r-read .art { padding-bottom: 64px; }
 .iv-chips .chip { white-space: nowrap; text-decoration: none; }
 .iv-chips .chip.on { background: var(--acc, #1b3347); color: #fff; }
 
-/* v166: Videos page total + 🎵 music button (Eli 12:58 PM / 1:24 PM) */
+/* v166: Videos page total + 🎵 music button (the user 12:58 PM / 1:24 PM) */
 .vp-total { text-align: center; font-size: 20px; font-weight: 800; margin: 6px 2px 8px; padding: 10px 8px; border-radius: 14px; background: linear-gradient(135deg,#3a2a8a,#1d1452); color: #fff; }
 .vp-total b { color: #ffd34d; }
 .vp-mus { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 8px; padding: 10px 12px; border: 0; border-radius: 14px; background: linear-gradient(135deg,#c2185b,#6a1b9a); color: #fff; text-align: right; cursor: pointer; }
@@ -416,10 +416,10 @@ body.r-read .art { padding-bottom: 64px; }
 .vd-tab small { opacity: .75; font-size: 11px; }
 .vp-mus small, .vp-mus b { color: #fff !important; }
 
-/* v171 (Eli 3:26 PM "modern art, the painting"): the map tile gets its own painting like the other tiles */
+/* v171 (the user 3:26 PM "modern art, the painting"): the map tile gets its own painting like the other tiles */
 .hubbox.hb2[data-hub=map] { --img: url(/img/b3/map.webp); }
-/* v221 (Eli Nov 6 12:17 AM "the recipe book box needs a painting and also וויסן"): their own paintings */
-.hubbox.hb2[data-hub=rec] { --img: url(/img/b3/rec2.webp); } .hubbox.hb2[data-hub=know] { --img: url(/img/b3/know2.webp); } /* v229 (Eli Nov 6 4:10 PM "these two boxes, you put a different design"): abstract paintings from the same generator as the other tiles (design_mock/v6/abstract.py) */
+/* v221 (the user Nov 6 12:17 AM "the recipe book box needs a painting and also וויסן"): their own paintings */
+.hubbox.hb2[data-hub=rec] { --img: url(/img/b3/rec2.webp); } .hubbox.hb2[data-hub=know] { --img: url(/img/b3/know2.webp); } /* v229 (the user Nov 6 4:10 PM "these two boxes, you put a different design"): abstract paintings from the same generator as the other tiles (design_mock/v6/abstract.py) */
 /* v175 karaoke: the sentence being said, tappable */
 #bptx .son, #nptx .son { background: rgba(255, 196, 0, .22); border-radius: 4px; }
 #bptx [data-s], #nptx [data-s] { cursor: pointer; }

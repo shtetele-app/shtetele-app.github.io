@@ -1,7 +1,7 @@
-/* v214 offline.js — Eli Nov 4 7:34 AM: "make sure it should work with GPS. Not with service, with GPS… like a real GPS system".
+/* v214 offline.js — the user Nov 4 7:34 AM: "make sure it should work with GPS. Not with service, with GPS… like a real GPS system".
    GPS itself needs no service (watchPosition, high accuracy). At trip start the route, every turn and the map tiles along the way are saved on the phone,
    so turns, voice and speed keep going with no service; when service comes back the route is checked again. A small sign shows "GPS ✓" / "no service — offline route".
-   ⚙️ "⬇️ Download" saves any area on the screen (anywhere on earth, up to ~150 MB) or the 5 boroughs + Kiryas Joel/Monroe (about 100 MB, measured Nov 4), with lights/stop signs/cameras. Eli 10:01 AM: "anywhere on earth". */
+   ⚙️ "⬇️ Download" saves any area on the screen (anywhere on earth, up to ~150 MB) or the 5 boroughs + Kiryas Joel/Monroe (about 100 MB, measured Nov 4), with lights/stop signs/cameras. the user 10:01 AM: "anywhere on earth". */
 (function () {
   var EN = !!window.MAPEN, $ = function (id) { return document.getElementById(id); };
   var TJ = 'https://tiles.openfreemap.org/planet', tmpl = null, ST = { bad: 0, badAt: 0, fixAt: 0, acc: null };

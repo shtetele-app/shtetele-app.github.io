@@ -1,4 +1,4 @@
-/* v234: drive time with traffic anywhere (live / usual / estimate) — see addTraffic. v227: traffic time (NYC DOT sensors, live or usual). v213 route.js — Eli Nov 4 7:13 AM: route by what he picks in ⚙️ (fastest / shortest / avoid traffic where we can, avoid tolls, avoid highways,
+/* v234: drive time with traffic anywhere (live / usual / estimate) — see addTraffic. v227: traffic time (NYC DOT sensors, live or usual). v213 route.js — the user Nov 4 7:13 AM: route by what he picks in ⚙️ (fastest / shortest / avoid traffic where we can, avoid tolls, avoid highways,
    car / motorcycle / bus / truck / commercial / bike / walking, truck height-weight-length) and count the tolls on the way.
    Router: the public Valhalla server of FOSSGIS (OpenStreetMap data, light use, ≥1 s between requests). If it fails: the old OSRM servers (no options there).
    No Google/Waze data. "Avoid traffic" = steer around jams that OUR drivers' GPS and 🚩 reports show right now. */
@@ -78,7 +78,7 @@
       var r = mk(j.routes[0]); r.alt = j.routes[1] ? mk(j.routes[1]) : null; return r; });
   }
 
-  /* v227 (Eli Nov 6 2:34 PM: "it's supposed to take 40 minutes" — it said 18): the route servers we use (Valhalla, OSRM) have NO traffic, so their time is a
+  /* v227 (the user Nov 6 2:34 PM: "it's supposed to take 40 minutes" — it said 18): the route servers we use (Valhalla, OSRM) have NO traffic, so their time is a
      drive on empty roads. TomTom is not used here: its terms (2.1) leave out "Navigation Functionality" (turn-by-turn) without a separate written deal.
      What we DO have, free and open: NYC DOT's speed sensors on the city's highways (NYC Open Data i4gi-tjb9) —
        live  = the sensor's reading from the last 20 minutes,
@@ -129,7 +129,7 @@
     });
     return { segs: out, P: P };
   }
-  /* v234 (Eli Nov 7 2026 7:11 PM: "from anywhere on earth how long the way takes with the traffic"; Williamsburg -> Boro Park is ~40 min at busy times).
+  /* v234 (the user Nov 7 2026 7:11 PM: "from anywhere on earth how long the way takes with the traffic"; Williamsburg -> Boro Park is ~40 min at busy times).
      Every piece of the route gets the best number we really have, in this order:
        LIVE  = a government road sensor read in the last 20 minutes: NYC DOT (as v227) + shtetl-traffic's /api/spd (NL NDW, Singapore LTA, France DIR,
                Hong Kong TD, Finland Digitraffic, Victoria DTP) — all free open data that allows reuse;

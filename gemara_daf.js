@@ -57,13 +57,13 @@
     ["Middot", "מדות", "Me'ilah etc", "34a", "37b"],
     ["Niddah", "נדה", "Nidah", "2a", "73a"]];
   var BY = {}; SHAS.forEach(function (r) { BY[r[0]] = r; });
-  // v244 (Eli Nov 8 5:34 PM "I don't want it to look like a picture … type it up"): צורת הדף and ⛶ גרויס show the TYPED daf (tzdaf_typed.js). false = the old scan picture again.
+  // v244 (the user Nov 8 5:34 PM "I don't want it to look like a picture … type it up"): צורת הדף and ⛶ גרויס show the TYPED daf (tzdaf_typed.js). false = the old scan picture again.
   var TYPED = true;
   var SRC = 'https://www.dafyomi.org/edafnew/';
   function idx(ref) { var d = parseInt(ref, 10), a = /b$/.test(ref) ? 1 : 0; return d * 2 + a; }
   function ref2(i) { return { daf: i >> 1, amud: (i & 1) ? 'b' : 'a' }; }
   function inRange(m, daf, amud) { var r = BY[m]; if (!r) return false; var i = daf * 2 + (amud === 'b' ? 1 : 0); return i >= idx(r[3]) && i <= idx(r[4]); }
-  // v241 (Eli Nov 8 3:56 PM "a more updated version"): the clear Romm Vilna page from Sefaria (1530 px, public domain) first; the old e-daf scan only where Sefaria has none
+  // v241 (the user Nov 8 3:56 PM "a more updated version"): the clear Romm Vilna page from Sefaria (1530 px, public domain) first; the old e-daf scan only where Sefaria has none
   var SEF = 'https://manuscripts.sefaria.org/vilna-romm/';
   var NOSEF = { Shekalim: 1, Kinnim: 1, Middot: 1, Niddah: 1 };
   // these few Sefaria scans are 4000+ px / 2-3 MB: the phone gets them made smaller (1600 px) by the free wsrv.nl image cache; the full scan is next in line
@@ -221,7 +221,7 @@
     return { close: function () { close(); }, go: go, el: el, get pos() { return { m: pos.m, daf: pos.daf, amud: pos.amud }; } };
   }
 
-  // v241 (Eli Nov 8 3:56 PM "put it in one box … zoom in"): the page inside the Gemara screen itself — pinch, double-tap, − / +, one finger scrolls on
+  // v241 (the user Nov 8 3:56 PM "put it in one box … zoom in"): the page inside the Gemara screen itself — pinch, double-tap, − / +, one finger scrolls on
   var ICSS = '.sf-pv{display:flex;gap:6px;margin:8px 0;direction:rtl}.sf-pvb{flex:1;min-width:0;height:42px;border:1px solid #d9d2c3;background:#fff;border-radius:12px;font:700 15px Heebo,Assistant,system-ui,sans-serif;color:#1d2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sf-pvb.on{background:#1f3a68;border-color:#1f3a68;color:#fff}' +
     '.gdi{direction:rtl}.gdi-bar{display:flex;align-items:center;gap:5px;margin:0 0 6px;min-width:0;max-width:100%}.gdi-b{flex:0 0 auto;border:1px solid #d9d2c3;background:#fff;border-radius:10px;min-width:42px;height:42px;font:700 17px Heebo,sans-serif;color:#1d2433;padding:0 8px}.gdi-b.w{font-size:14px}.gdi-b:active{background:#f0ebe0}' +
     '.gdi-z{min-width:46px;text-align:center;font:600 13px Heebo,sans-serif;color:#555}.gdi-sp{flex:1;min-width:0}' +
