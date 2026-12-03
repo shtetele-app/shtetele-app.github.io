@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 353;
+const APPV = 354;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -4825,9 +4825,13 @@ view.addEventListener('input', (e) => { if (route[0] !== 'sef' || !e.target.clos
 view.addEventListener('submit', (e) => { if (e.target.id !== 'sfcq') return; e.preventDefault(); const q = (e.target.querySelector('input').value || '').trim(); const h = q ? sefCatFind(q).find((x) => x[0] === 'b') : null; if (h) { if (h[2][6]) { try { localStorage.setItem('kh_sefrashi', 'true'); } catch (er) {} } go('sf/' + encodeURIComponent(h[1][0])); } else if (q) go('sf/' + encodeURIComponent('?' + q)); });
 view.addEventListener('click', (e) => { if (route[0] !== 'sef') return; const t = e.target.closest('[data-sfcat]'); if (t) go('sef/c/' + t.dataset.sfcat); });
 (function () { if (document.getElementById('sfc-css')) return; const st = document.createElement('style'); st.id = 'sfc-css'; st.textContent = `
-.sfc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
-.sfc-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:10px 10px 9px;border-radius:14px;border:1px solid rgba(0,0,0,.08);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);text-align:start;min-width:0;cursor:pointer}
-.sfc-t b{font-size:15px;line-height:1.25;color:#222;overflow-wrap:anywhere}.sfc-t small{font-size:12px;color:#666}.sfc-i{font-size:20px;line-height:1}
+.sfc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 8px}
+.sfc-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;min-height:108px;padding:16px 14px 12px;border:0;border-radius:6px 14px 14px 6px;background:linear-gradient(to left,rgba(0,0,0,.30) 0,rgba(0,0,0,.30) 10px,transparent 10px),linear-gradient(155deg,color-mix(in srgb,var(--c) 88%,#fff),color-mix(in srgb,var(--c) 58%,#000));box-shadow:0 5px 12px rgba(20,10,0,.30);text-align:start;min-width:0;cursor:pointer;overflow:hidden}
+.sfc-t::after{content:'';position:absolute;top:6px;bottom:6px;left:6px;right:15px;border:1.2px solid rgba(242,206,120,.55);border-radius:4px 10px 10px 4px;pointer-events:none}
+.sfc-t:active{transform:scale(.98)}
+.sfc-t b{font-family:"Frank Ruhl Libre","David",serif;font-size:18px;line-height:1.25;color:#f8ecc6;text-shadow:0 1px 3px rgba(0,0,0,.5);overflow-wrap:anywhere}
+.sfc-t small{font-size:12px;color:rgba(248,236,198,.85)}
+.sfc-i{position:absolute;top:10px;inset-inline-start:12px;font-size:26px;line-height:1;filter:sepia(1) saturate(3) brightness(1.1);opacity:.9}
 .sfc-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
 .sfc-r{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fff;text-align:start;width:100%;min-width:0;cursor:pointer}
 .sfc-n{display:flex;flex-direction:column;min-width:0}.sfc-n b{font-size:17px;line-height:1.3;color:#222;overflow-wrap:anywhere}.sfc-n small{font-size:12px;color:#777;overflow-wrap:anywhere}
@@ -4841,7 +4845,7 @@ view.addEventListener('click', (e) => { if (route[0] !== 'sef') return; const t 
 .sfc-page .foot{margin-top:16px}
 .sfc-title{font-size:20px;font-weight:800;margin:2px 2px 8px}.sfc-title small{font-size:13px;color:#777;font-weight:400}
 .sdend{width:100%;text-align:center;padding:10px;margin:4px 0;border-radius:12px;background:rgba(0,128,0,.07);color:#2d5a2d;font-weight:700}
-html.dark .sfc-t,html.dark .sfc-r{background:#1f1f1f;border-color:#333}html.dark .sfc-t b,html.dark .sfc-n b{color:#eee}
+html.dark .sfc-r{background:#1f1f1f;border-color:#333}html.dark .sfc-n b{color:#eee}html.dark .sfc-t{box-shadow:0 5px 12px rgba(0,0,0,.6)}
 `; document.head.appendChild(st); })();
 // tursa3 (the user Nov 10 1:31 PM: "make it two different seforim … each one should have an option for Yiddish, regular, and צורת הדף — three options for both … two separate boxes, one for the טור and one for the שולחן ערוך"):
 // two big boxes, each with its 4 חלקים and its own 3 ways to learn (remembered per sefer in kh_sefpv3 = {tur, sa}; the siman page shows the same 3 big buttons).
