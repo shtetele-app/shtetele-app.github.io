@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 366;
+const APPV = 367;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -4982,3 +4982,34 @@ function stBox() { const h = location.hash.replace(/^#\/?/, '').split('/').filte
 setTimeout(() => { stSend('open'); stLast = ''; stSend(stBox()); }, 1500);
 window.addEventListener('hashchange', () => setTimeout(() => stSend(stBox()), 300));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { stLast = ''; stSend('open'); stLast = ''; stSend(stBox()); } });
+
+
+// v367 (the user Dec 3 11:10 AM): live refresh — while a page is open, poll the data behind it every 60s and re-render only when it actually changed (ETag compare, so a quiet page never flickers)
+(function () {
+  const WATCH = [
+    [/^#\/b\/news/, ['/api/c/news']],
+    [/^#\/b\/upd/, ['/api/c/news']],
+    [/^#\/km/, ['/data/km_text.json', '/data/km_newsaud.json']],
+    [/^#\/lev/, ['/data/levayos.json']],
+    [/^#\/bul/, ['/data/bul_paper.json']],
+    [/^#\/simchas/, ['/data/simchas.json']],
+    [/^#\/b\/vid/, ['/data/videos.json']],
+    [/^#\/?$/, ['/data/news_top.json', '/api/c/news']],
+  ];
+  const sig = {};
+  async function tag(u) { try { const r = await fetch(u, { method: 'HEAD', cache: 'no-cache' }); return (r.headers.get('etag') || r.headers.get('last-modified') || ''); } catch (e) { return null; } }
+  async function tick() {
+    if (document.visibilityState !== 'visible') return;
+    const h = location.hash || '#/';
+    for (const w of WATCH) {
+      if (!w[0].test(h)) continue;
+      let changed = false;
+      for (const u of w[1]) { const e = await tag(u); if (e === null) continue; if (!(u in sig)) sig[u] = e; else if (sig[u] !== e) { sig[u] = e; changed = true; } }
+      if (changed) { try { render(true); } catch (x) {} }
+      break;
+    }
+  }
+  window.addEventListener('hashchange', () => setTimeout(tick, 2000));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(tick, 800); });
+  setInterval(tick, 60e3);
+})();

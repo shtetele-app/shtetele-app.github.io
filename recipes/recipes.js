@@ -53,7 +53,7 @@
     const meals = (D.meals || []).map((m) => `<button class="chip" data-rgo="m/${m.id}">${E(yi() ? m.yi : m.en)}</button>`).join('');
     const picks = list((r) => r.tab_pick).slice(0, 12);
     const dishes = DISH.map(([id, ic, y, e]) => { const n = list((r) => r.dish === id).length; return n ? `<button class="chip" data-rgo="k/${id}">${ic} ${E(yi() ? y : e)} <small>${n}</small></button>` : ''; }).join('');
-    C.view.innerHTML = `<div class="rc">${bar()}<button class="rc-cookbig" data-rgo="cook"><i>👨‍🍳</i><span><b>${yi() ? 'פרעגט דעם קעכער' : 'Ask the cook'}</b><small>${yi() ? 'וואס צו מאכן, אנשטאט וואס, ווי לאנג, פאר וויפיל מענטשן' : 'what to make, substitutes, how long, how many people'}</small></span></button><div class="rc-boxes">${boxes}</div>
+    C.view.innerHTML = `<div class="rc">${bar()}<button class="rc-cookbig" data-rgo="cook"><i>👨‍🍳</i><span><b>${yi() ? 'פרעגט דעם קעכער' : 'Ask the cook'}</b><small>${yi() ? 'וואס צו מאכן, אנשטאט וואס, ווי לאנג, פאר וויפיל מענטשן' : 'what to make, substitutes, how long, how many people'}</small></span></button>${menuHtml()}<div class="rc-boxes">${boxes}</div>
       <h3 class="rc-h">${yi() ? 'לויט מאכל' : 'By dish'}</h3><div class="chips">${dishes}</div>
       <button class="rc-big" data-rgo="q/">📖 ${yi() ? 'אלע רעצעפטן' : 'All recipes'} (${list().length}) · ${yi() ? 'זוכן און פילטערן' : 'search & filter'}</button>
       <h3 class="rc-h">${yi() ? 'לויט טאג' : 'By day'}</h3><div class="chips">${days}</div>
@@ -61,6 +61,25 @@
       <div class="rc-two"><button class="rc-big" data-rgo="plan">📅 ${yi() ? 'מאלצייט פלאן (שבת / יום טוב)' : 'Meal plan (Shabbos / Yom Tov)'}</button><button class="rc-big" data-rgo="shop">🛒 ${yi() ? 'שאפינג ליסט' : 'Shopping list'}</button></div>
       <h3 class="rc-h">⭐ ${yi() ? 'Tab׳ס אויסגעקליבענע' : "Tab's picks"}</h3>${grid(picks)}
       <p class="rc-note">${yi() ? 'אלע רעצעפטן זענען כשר: קיין פלייש מיט מילך. ⭐ שטערן קומען נאר פון לייענער וואס האבן עס געמאכט. 🖥️ = בילד געמאכט מיט קאמפיוטער.' : 'All recipes are kosher: never meat with milk. ⭐ ratings come only from readers who made it. 🖥️ = computer-made picture.'}</p></div>`;
+  }
+  // v367 daily menu (the user Dec 3 11:10 AM): every day its own menu from the recipes we have; Shabbos menu on Fri/Sat
+  function dailyMenu() {
+    const now = new Date(); const day = now.getDay();
+    const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+    const seed = now.getFullYear() * 1000 + doy;
+    const pick = (meal, off) => { const rs = list((r) => (r.meals || []).includes(meal)); return rs.length ? rs[(seed * 7 + off * 13) % rs.length] : null; };
+    const slots = day === 5 ? [['breakfast', 0], ['friday_night', 1], ['shabbos_day', 2], ['shalosh_seudos', 3]]
+      : day === 6 ? [['shabbos_day', 0], ['shalosh_seudos', 1], ['melave_malka', 2]]
+      : [['breakfast', 0], ['lunch', 1], ['supper', 2]];
+    const out = []; const seen = new Set();
+    for (const [m, off] of slots) { let r = pick(m, off); let n = 0; while (r && seen.has(r.id) && n < 6) { n++; r = pick(m, off + n); } if (r && !seen.has(r.id)) { seen.add(r.id); out.push([m, r]); } }
+    return out;
+  }
+  function menuHtml() {
+    const ms = dailyMenu(); if (!ms.length) return '';
+    const shab = new Date().getDay() >= 5;
+    return `<h3 class="rc-h">🍽️ ${shab ? (yi() ? 'תפריט פאר שבת' : 'Shabbos menu') : (yi() ? 'תפריט פון היינט' : "Today's menu")}</h3><div class="rc-menu">` +
+      ms.map(([m, r]) => `<div class="rc-mrow"><span class="rc-mname">${E(lbl('meals', m))}</span><button class="rc-mdish" data-rec="${E(r.id)}"><span class="rc-mimg${r.img ? '' : ' none'}" style="${imgBg(r)}">${noPic(r)}</span><span><b>${E(T(r).title)}</b><small>⏱ ${mins(r.time_total_min)}</small></span></button></div>`).join('') + '</div>';
   }
   function typeTabs(cur, base) { return `<div class="rc-tabs">${[['', yi() ? 'אלעס' : 'All'], ['cooking', '🍳 ' + lbl('types', 'cooking')], ['baking', '🧁 ' + lbl('types', 'baking')]].map(([k, n]) => `<button class="${(cur || '') === k ? 'on' : ''}" data-rgo="${base}${k ? '/' + k : ''}">${E(n)}</button>`).join('')}</div>`; }
   function pBox(box, type) {
