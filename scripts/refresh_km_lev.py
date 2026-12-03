@@ -100,7 +100,16 @@ FEEDS = {
 }
 LEV = re.compile(r'\blevayas?\b|\blevayahs?\b|\bkevurah\b|\bkevura\b|\bpetirah?\b|passed away|passing of|\bniftar\b|\bnichum\b|\bshivahs?\b|נפטר|נפטרה|לוויה|לוויית|כבורה|שבעה|אבלים', re.I)
 NAME = re.compile(r'(?:petira|petirah|passing|levaya|levayah) of\s+([^;,–—]{3,80})', re.I)
-HONOR = re.compile(r'z"?l\b|ztz"?l|ע"ה|ז"ל|זצ"ל|נ"י', re.I)
+HONOR = re.compile(r'z"?l\b|ztz"?l|ע"ה|ז"ל|זצ"ל', re.I)  # kept for reference; never sufficient alone
+
+# Ambiguous records stay out: a title that also reads as a simcha, birth, anniversary or
+# remembrance is never a levaya. The title must carry a real passing signal on its own.
+BAD = re.compile(r"mazel? tov|simcha|baby|newborn|\bborn\b|birth|welcomes?|\bbris\b|engage|vort\b|wedding|chasun|bar mitzvah|bas mitzvah|yahrzeit|yartzeit|anniversary|years since|remembering|in memory|siyum|dedicat|\bhonou?r|מזל טוב|שמחה|נולד|ברית|חתונה|בן זכר|יאהרצייט|יארצייט", re.I)
+
+def is_levaya(title, desc=''):
+    t = title or ''
+    if BAD.search(t) or BAD.search(desc or ''): return False
+    return bool(LEV.search(t))
 
 def hash_id(u):
     h = 0
@@ -111,7 +120,10 @@ try:
     cur = json.load(open('data/levayos.json'))
 except Exception:
     cur = {'updated': 0, 'date': '', 'items': [], 'credit': ''}
-items = {i.get('source_url') or i['id']: i for i in cur.get('items', [])}
+# re-check what is already stored with the same rule, so earlier mistakes drop out
+items = {i.get('source_url') or i['id']: i for i in cur.get('items', [])
+         if i.get('kind') != 'news' or is_levaya(i.get('name', ''), i.get('summary', ''))
+         or (i.get('source_url') and is_levaya(i['source_url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '), i.get('summary', '')))}
 new_n = 0
 feeds_ok = 0
 for sid, u in FEEDS.items():
@@ -131,7 +143,7 @@ for sid, u in FEEDS.items():
                     gm = lambda tag: (re.search(r'<%s>(.*?)</%s>' % (tag, tag), b, re.S) or [None, ''])[1]
                     t2 = clean(re.sub(r'</?\w[^>]*>', '', gm('title')), 300)
                     l2 = gm('link').strip()
-                    if t2 and l2 and (LEV.search(t2) or HONOR.search(t2)):
+                    if t2 and l2 and is_levaya(t2):
                         items[l2] = {'id': hash_id(l2), 'kind': 'news', 'name': (NAME.search(t2).group(1).strip() if NAME.search(t2) else t2),
                                      'name_en': '', 'female': False, 'title': '', 'father': '', 'age': None,
                                      'town': '', 'town_en': '', 'big': False,
@@ -147,7 +159,7 @@ for sid, u in FEEDS.items():
             if not t or not link: continue
             x = clean(it.findtext('description'), 600)
             # title must carry the signal; a description-only mention of a passing is just news
-            if not (LEV.search(t) or HONOR.search(t)): continue
+            if not is_levaya(t, x): continue
             try: ts = int(email.utils.parsedate_to_datetime(it.findtext('pubDate')).timestamp() * 1000)
             except Exception: ts = NOW
             nm = NAME.search(t)
