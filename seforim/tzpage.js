@@ -505,7 +505,7 @@
     }
     function fail() { if (!alive()) return; if (window.__ytGone) { say(''); return; } window.__ytGone = 1; say('<div class="tzy-w">דער אידישער טייטש איז יעצט נישט פארהאן.</div>'); var nt = box.querySelector('.yt-note'); if (nt) nt.textContent = 'דער אידישער טייטש איז יעצט נישט פארהאן — דער טעקסט איז דא צו לייענען.'; }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-    function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
+    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); poll();
   }
 
@@ -793,7 +793,7 @@
         }
         function fail() { if (!alive()) return; say('<div class="tzy-w">דער אידישער טייטש איז יעצט נישט פארהאן.</div>'); }
         function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-        function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
+        function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
         if (!src[0]) { say(''); return; } say('<div class="tzy-w">⏳ …</div>'); poll();
       }
       if ('IntersectionObserver' in window) {

@@ -1,0 +1,30 @@
+name: taytsh
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: taytsh
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: make taytsh
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 scripts/yt_make.py --max-requests 40
+      - name: commit
+        run: |
+          git config user.name "shtetele-app"
+          git config user.email "do50ia@mail.instinct.com"
+          git pull --rebase origin main || true
+          git add yt data/yt_state.json
+          if git diff --cached --quiet; then echo "no new taytsh"; else git commit -m "taytsh: new yiddish translations"; git push; fi

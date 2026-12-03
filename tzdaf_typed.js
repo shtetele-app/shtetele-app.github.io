@@ -600,7 +600,7 @@
     }
     function fail() { if (!alive()) return; say('דער אידישער טייטש איז יעצט נישט פארהאן.'); }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-    function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
+    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); ask();
   }
   function ytAuto(op, D, onSize, force) { var b = op.querySelector('.tzm-yb'); if (!b) return; var on = force; try { on = on || localStorage.getItem('kh_tzyt') === '1'; } catch (e) {} if (on) ytOn(b, D, onSize, true); }
@@ -870,11 +870,11 @@
     }
     function poll(lk) {
       if (!alive()) return;
-      fetch('/api/yt?ref=' + encodeURIComponent(key) + (tries ? '' : '&ask=1'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
         if (!alive()) return; tries++;
         if (j && j.st === 'done' && j.segs) {
           bodyEl.innerHTML = draw(lk, j);
-          try { var nx = window.GemaraDaf && window.GemaraDaf.step(m, daf, amud, 1); if (nx && nx.m === m) fetch('/api/yt?ref=' + encodeURIComponent(m.replace(/ /g, '_') + '.' + nx.daf + nx.amud) + '&ask=1', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+          try { var nx = window.GemaraDaf && window.GemaraDaf.step(m, daf, amud, 1); if (nx && nx.m === m) fetch('/yt/' + encodeURIComponent(m.replace(/ /g, '_') + '.' + nx.daf + nx.amud) + '.json', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
           return;
         }
         if (j && j.st === 'err') { bodyEl.innerHTML = '<div class="yt-wait">דער טייטש פאר דעם עמוד איז נישט ארויסגעקומען. די גמרא איז אונטן.</div>' + draw(lk, null); return; }

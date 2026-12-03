@@ -66,7 +66,7 @@
     }
     function fail() { if (!alive()) return; say(esc(w.fail)); }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('/api/yt/ask', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-    function poll() { if (!alive()) return; fetch('/api/yt?ref=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
+    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
     function machine() { if (!src.length) { say(esc(w.none)); return; } say('⏳ …'); poll(); }
     if (en && opt.sef) {
       say('⏳ …');
