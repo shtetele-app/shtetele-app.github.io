@@ -594,7 +594,7 @@
     function got(j) {
       if (!alive()) return;
       if (j && j.st === 'done' && j.segs) { draw(j); return; }
-      if (j && j.st === 'err') { say('דער טייטש פאר דעם איז נישט ארויסגעקומען.'); return; }
+      if (j && j.st === 'err') { say('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.'); return; }
       if (j && j.st === 'need') { ask(); return; }
       say(j && j.st === 'sleep' ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.');
       var dt = Date.now() - t0; setTimeout(poll, j && j.st === 'sleep' ? 30000 : (dt < 300000 ? 4000 : 20000));

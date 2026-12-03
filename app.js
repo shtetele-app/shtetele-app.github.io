@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 357;
+const APPV = 358;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -4649,21 +4649,22 @@ var TEH_DAY = [0, [1, 9], [10, 17], [18, 22], [23, 28], [29, 34], [35, 38], [39,
 function hebDayNum() { try { return +new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric' }).format(new Date()); } catch (e) { return 1; } }
 var SEF_HE = {}; SEF_SHELVES.forEach((sh) => sh[4].forEach((b) => { SEF_HE[b[0]] = b[1]; }));
 function sefCard(ref, title, sub, col, extra) { return `<button class="sfh-card" data-sfopen="${esc(ref)}"${extra || ''} style="--c:${col}"><span class="sfh-cov"><b dir="rtl">${esc(title)}</b></span>${sub ? `<small dir="auto">${esc(sub)}</small>` : ''}</button>`; }
+function sefMini(ref, title, sub, col, extra) { return `<button class="sfh-mini" data-sfopen="${esc(ref)}"${extra || ''} style="--c:${col}"><i></i><b dir="rtl">${esc(title)}</b>${sub ? `<small dir="auto">${esc(sub)}</small>` : ''}</button>`; } /*v358: compact rows on the sef home top (the user Dec 3 8:54 AM: not large covers)*/
 async function renderSefHome() {
   if (!SEF_SHELVES || !TEH_DAY) { setTimeout(() => { if (route[0] === 'sef') renderSefHome(); }, 0); return; }
   setHead(L('ספרים', 'Seforim'));
   const recent = store.get('sefrecent', null) || (() => { try { return JSON.parse(localStorage.getItem('kh_sefrecent') || '[]'); } catch (e) { return []; } })();
   const hd = hebDayNum(); const td = TEH_DAY[hd] || TEH_DAY[1];
   const dref = dafData && dafData.ref ? dafData.ref : '';
-  const today = sefCard('chumash', L('פרשת השבוע', 'This week\'s parsha'), L('חומש מיט רש״י', 'with Rashi'), '#7a4b2a', ' data-rashi="1"') +
+  const today = sefMini('chumash', L('פרשת השבוע', 'This week\'s parsha'), L('חומש מיט רש״י', 'with Rashi'), '#7a4b2a', ' data-rashi="1"') +
     ''/*ndy*/ +
-    sefCard('Psalms ' + td[0], L('תהלים פון היינט', "Today's Tehillim"), hd === 25 ? 'קי״ט א–צ״ו' : hd === 26 ? 'קי״ט צ״ז–קע״ו' : L('קאפיטל ', 'Ch. ') + td[0] + '–' + td[1], '#2f5d8a') +
-    sefCard('Pirkei Avot', L('פרקי אבות', 'Pirkei Avos'), '', '#2f6b6b');
+    sefMini('Psalms ' + td[0], L('תהלים פון היינט', "Today's Tehillim"), hd === 25 ? 'קי״ט א–צ״ו' : hd === 26 ? 'קי״ט צ״ז–קע״ו' : L('קאפיטל ', 'Ch. ') + td[0] + '–' + td[1], '#2f5d8a') +
+    sefMini('Pirkei Avot', L('פרקי אבות', 'Pirkei Avos'), '', '#2f6b6b');
   const rec = (recent || []).filter((x) => x && x.ref).slice(0, 8);
   view.innerHTML = `<div class="sfh">
-    <form class="sfh-search" id="sfhq"><input type="search" dir="auto" placeholder="${L('🔎 זוכט א ספר אדער א פסוק… (למשל: ברכות ב׳)', '🔎 Find a sefer or a passuk… (e.g. Berakhot 2a)')}"><button type="submit">${L('זוכן', 'Go')}</button></form><div id="sfcatres"></div>
-    ${rec.length ? `<div class="sfh-sh"><div class="sfh-h">⏱️ ${L('ווייטער לערנען', 'Continue learning')}</div><div class="sfh-row">${rec.map((x) => sefCard(x.ref, SEF_HE[x.book] || x.he || x.book || x.ref, x.he && SEF_HE[x.book] ? x.he : '', '#555')).join('')}</div></div>` : ''}
-    <div class="sfh-sh"><div class="sfh-h">📅 ${L('היינט', 'Today')}</div><div class="sfh-row">${today}</div></div>
+    <form class="sfh-search" id="sfhq"><input type="search" dir="auto" placeholder="${L('🔎 זוכט א ספר אדער א פסוק…', '🔎 Find a sefer or a passuk…')}"><button type="submit">${L('זוכן', 'Go')}</button></form><div id="sfcatres"></div>
+    ${rec.length ? `<div class="sfh-sh"><div class="sfh-h">⏱️ ${L('ווייטער לערנען', 'Continue learning')}</div><div class="sfh-list">${rec.map((x) => sefMini(x.ref, SEF_HE[x.book] || x.he || x.book || x.ref, x.he && SEF_HE[x.book] ? x.he : '', '#555')).join('')}</div></div>` : ''}
+    <div class="sfh-sh"><div class="sfh-h">📅 ${L('היינט', 'Today')}</div><div class="sfh-list">${today}</div></div>
     ${tsBoxes()/*tursa3*/}
     ${sefCatHome()}
     ${''/* v248torah (the user Nov 8 8:36 PM 'combine the old Torah with the new, doubles in garbage'): the old v77 shelves + the extra תפילה shelf are gone — the same seforim are in 📚 אלע ספרים above, the tefillos in 📖 תורה → 🙏 תפילה */}

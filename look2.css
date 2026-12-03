@@ -542,3 +542,11 @@ body.r-bul .view { padding-top: 0 !important; padding-bottom: 24px !important; }
 /* v194: ⏮ / ⏭ bulletin parts — only in the big player, only when there is a part to go to */
 #aprev[hidden], #anext[hidden] { display: none !important; }
 body:not(.npopen) .audio #aprev, body:not(.npopen) .audio #anext { display: none; }
+
+/* v358: compact mini rows on the sef home top (continue learning + today) */
+.sfh-list{display:flex;flex-direction:column;gap:8px}
+.sfh-mini{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-radius:12px;border:1.2px solid #d6c39a;background:#fffdf6;color:#221a0e;font-family:inherit;font-size:16px;font-weight:700;text-align:start;cursor:pointer;box-shadow:0 2px 6px rgba(60,35,5,.10)}
+.sfh-mini i{flex:0 0 6px;align-self:stretch;border-radius:3px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000))}
+.sfh-mini b{flex:1;font-family:"Frank Ruhl Libre","David",serif;font-size:17px;line-height:1.2}
+.sfh-mini small{flex:0 1 auto;font-size:12.5px;opacity:.65;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+body.dark .sfh-mini{background:#1e2228;color:#eee;border-color:#3a4049}

@@ -498,7 +498,7 @@
     function got(j) {
       if (!alive()) return;
       if (j && j.st === 'done' && j.segs) { draw(j); return; }
-      if (j && j.st === 'err') { say('דער טייטש פאר דעם האט נישט געארבעט.'); return; }
+      if (j && j.st === 'err') { say('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.'); return; }
       if (j && j.st === 'need') { ask(); return; }
       say(j && j.st === 'sleep' ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.');
       setTimeout(poll, j && j.st === 'sleep' ? 30000 : (Date.now() - t0 < 300000 ? 4000 : 20000));
@@ -787,7 +787,7 @@
           if (j && j.st === 'done' && j.segs) {
             say((j.segs || []).filter(Boolean).map(function (y) { return (y.tt && y.tt.length ? '<div class="yt-yi">' + y.tt.map(function (q) { return '<span class="w"><b>' + esc(q[0]) + '</b> ' + esc(q[1]) + '</span>'; }).join(y && y.w > 1 ? ' ' : ' · ') /*v2tt*/ + '</div>' : '') + (y.p ? '<div class="yt-pt">' + esc(y.p) + '</div>' : ''); }).join('') || '<div class="tzy-w">נישטא קיין טייטש.</div>');
             return; }
-          if (j && j.st === 'err') { say('<div class="tzy-w">דער טייטש פאר דעם האט נישט געארבעט.</div>'); return; }
+          if (j && j.st === 'err') { say('<div class="tzy-w">דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.</div>'); return; }
           if (j && j.st === 'need') { ask(); return; }
           var sl = j && j.st === 'sleep';
           say('<div class="tzy-w">' + (sl ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.') + '</div>');
