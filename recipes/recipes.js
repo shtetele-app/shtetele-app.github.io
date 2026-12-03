@@ -67,7 +67,7 @@
     const now = new Date(); const day = now.getDay();
     const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
     const seed = now.getFullYear() * 1000 + doy;
-    const pick = (meal, off) => { const rs = list((r) => (r.meals || []).includes(meal)); return rs.length ? rs[(seed * 7 + off * 13) % rs.length] : null; };
+    const pick = (meal, off) => { let rs = list((r) => (r.meals || []).includes(meal) && r.img); if (!rs.length) rs = list((r) => (r.meals || []).includes(meal)); return rs.length ? rs[(seed * 7 + off * 13) % rs.length] : null; };
     const slots = day === 5 ? [['breakfast', 0], ['friday_night', 1], ['shabbos_day', 2], ['shalosh_seudos', 3]]
       : day === 6 ? [['shabbos_day', 0], ['shalosh_seudos', 1], ['melave_malka', 2]]
       : [['breakfast', 0], ['lunch', 1], ['supper', 2]];

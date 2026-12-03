@@ -1,0 +1,23 @@
+name: refresh-videos
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-videos
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: python3 scripts/refresh_videos.py
+      - run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add data/videos.json data/ahblick_videos.json data/music_fresh.json
+          git diff --cached --quiet || (git commit -m "videos + music videos refresh" && git pull -q --rebase && git push)

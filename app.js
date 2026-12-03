@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 367;
+const APPV = 368;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
