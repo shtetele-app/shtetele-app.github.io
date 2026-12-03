@@ -524,7 +524,7 @@ async function renderLev() {
   }
   const lvT = (x) => (lang === 'en' ? (x.town_en || x.town) : x.town) || L('אנדערע', 'Other'); const lvN = {}; it.forEach((x) => { const t = lvT(x); lvN[t] = (lvN[t] || 0) + 1; }); if (LEVA && !lvN[LEVA]) LEVA = ''; const lvO = L('אנדערע', 'Other'); const lvK = Object.keys(lvN).sort((a, b) => (a === lvO) - (b === lvO) || lvN[b] - lvN[a]); const lvChips = lvK.length > 1 ? '<div class="chips simachips">' + `<button class="chip" data-leva=""${!LEVA ? ' aria-pressed="true"' : ''}>📍 ${L('אלע ערטער', 'All areas')} <b>${it.length}</b></button>` + lvK.map((t) => `<button class="chip" data-leva="${esc(t)}"${LEVA === t ? ' aria-pressed="true"' : ''}>${esc(t)} <b>${lvN[t]}</b></button>`).join('') + '</div>' : ''; const itS = LEVA ? it.filter((x) => lvT(x) === LEVA) : it; /*v336ar: town chips on levayos, only towns that have one*/
   view.innerHTML = `<div class="xbox">${tabs}${lvChips}${itS.length ? itS.map((x) => `<div class="xcard lev"><div class="xn" dir="rtl">${esc(x.name)}${x.age ? ` <small>(${esc(x.age)})</small>` : ''}</div>${x.title ? `<div class="xs" dir="rtl">${esc(x.title)}</div>` : ''}${x.town ? `<div class="xs">📍 ${esc(x.town)}</div>` : ''}
-    ${row('🕯️ ' + L('לוויה', 'Levaya'), [x.levaya && x.levaya.date, x.levaya && x.levaya.time, x.levaya && x.levaya.place].filter(Boolean).join(' · '))}${row('⚱ ' + L('קבורה', 'Kevura'), x.kevura)}
+    ${row('🕯️ ' + L('לוויה', 'Levaya'), [x.levaya && x.levaya.date, x.levaya && x.levaya.time, x.levaya && x.levaya.place].filter(Boolean).join(' · '))}${row('⚱ ' + L('קבורה', 'Kevura'), typeof x.kevura === 'object' && x.kevura ? [x.kevura.date, x.kevura.time, x.kevura.place, x.kevura.addr].filter(Boolean).join(' · ') : x.kevura)} /*v363fix: kevura is an object — it printed [object Object]*/
     ${shivaTxt(x) ? row('🏠 ' + L('שבעה', 'Shiva'), shivaTxt(x)) : ''}
     ${x.summary ? `<p class="xp" dir="rtl">${esc(x.summary)}</p>` : ''}<div class="xm">${L('מקור', 'Source')}: ${esc(x.source || '')}</div></div>`).join('') : `<p class="empty">${L('יעצט קיין לוויות נישט', 'No levayos right now')}</p>`}</div>`;
 }
@@ -603,7 +603,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 363;
+const APPV = 364;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
