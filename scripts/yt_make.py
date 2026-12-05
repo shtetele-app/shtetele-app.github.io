@@ -143,7 +143,7 @@ def gen_siman(book_ref, key_prefix, siman):
     # keeps array alignment simple); skip keys already on disk
     tr, model = llm(SYSTEM_SA, items)
     if not tr:
-        print('  FAILED siman', book_ref, siman); return 0
+        print('  FAILED siman', book_ref, siman); return -1
     n = 0
     for k, s in zip(keys, tr):
         if write_key(k, [s]): n += 1
@@ -162,7 +162,7 @@ def gen_amud(masekhet, daf, amud):
         return 0
     tr, model = llm(SYSTEM_GM, items)
     if not tr:
-        print('  FAILED amud', masekhet, daf, amud); return 0
+        print('  FAILED amud', masekhet, daf, amud); return -1
     if write_key(key, tr):
         print('  amud %s %d%s: %d segs (%s)' % (masekhet, daf, amud, len(tr), model.split('/')[0]))
     return 1
@@ -226,44 +226,78 @@ def gen_siddur_part(gid, part_idx):
 def main():
     if not KEY:
         print('OPENROUTER_API_KEY missing'); sys.exit(1)
-    max_req = int(sys.argv[sys.argv.index('--max-requests') + 1]) if '--max-requests' in sys.argv else 40
+    argv = sys.argv
+    max_req = int(argv[argv.index('--max-requests') + 1]) if '--max-requests' in argv else 40
+    # own time budget, well under the workflow timeout, so a slow/quota-dead run
+    # still exits cleanly and commits whatever it made instead of being killed
+    max_min = float(argv[argv.index('--max-minutes') + 1]) if '--max-minutes' in argv else 25
+    t0 = time.time()
+    def time_up():
+        return (time.time() - t0) > max_min * 60
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     sa_next = state.get('sa_oc', 1)
     tur_next = state.get('tur_oc', 1)
     used = 0
+    fails = 0  # consecutive failed translations (quota/rate limited): stop early
+    def give_up():
+        return time_up() or fails >= 2
     # 1) daf yomi: today + next two days
     try:
         for mas, daf, am in todays_daf():
-            if used >= 3: break
-            if gen_amud(mas, daf, am): used += 1
+            if used >= 3 or give_up(): break
+            try:
+                r = gen_amud(mas, daf, am)
+            except Exception as e:
+                print('  amud err %s %d%s: %s' % (mas, daf, am, str(e)[:80])); r = -1
+            if r == 1: used += 1; fails = 0
+            elif r == -1: fails += 1
     except Exception as e:
         print('daf yomi lookup failed:', str(e)[:100])
     # 2) SA OC simanim
-    while used < max_req and sa_next <= 697:
-        r = gen_siman('Shulchan Arukh, Orach Chayim', 'SA_OC', sa_next)
-        sa_next += 1
-        if r: used += 1; time.sleep(2)
+    while used < max_req and sa_next <= 697 and not give_up():
+        try:
+            r = gen_siman('Shulchan Arukh, Orach Chayim', 'SA_OC', sa_next)
+        except Exception as e:
+            # fetch error: keep sa_next so the next run retries this siman
+            print('  siman err SA_OC %d: %s' % (sa_next, str(e)[:80])); fails += 1; break
+        if r == -1:
+            fails += 1  # keep sa_next: retry this siman next run
+        else:
+            sa_next += 1
+            if r: used += 1; fails = 0; time.sleep(2)
     # 3) Tur OC simanim
-    while used < max_req and tur_next <= 697:
-        r = gen_siman('Tur, Orach Chayim', 'TUR_OC', tur_next)
-        tur_next += 1
-        if r: used += 1; time.sleep(2)
+    while used < max_req and tur_next <= 697 and not give_up():
+        try:
+            r = gen_siman('Tur, Orach Chayim', 'TUR_OC', tur_next)
+        except Exception as e:
+            print('  siman err TUR_OC %d: %s' % (tur_next, str(e)[:80])); fails += 1; break
+        if r == -1:
+            fails += 1
+        else:
+            tur_next += 1
+            if r: used += 1; fails = 0; time.sleep(2)
     # 4) siddur tefillos, most-read first (v360: the user Dec 3 9:03 AM)
     sid = state.get('sid', {'g': 0, 'p': 0})
-    while used < max_req and sid['g'] < len(SIDDUR_ORDER):
+    while used < max_req and sid['g'] < len(SIDDUR_ORDER) and not give_up():
         gid = SIDDUR_ORDER[sid['g']]
-        r, ok = gen_siddur_part(gid, sid['p'])
+        try:
+            r, ok = gen_siddur_part(gid, sid['p'])
+        except Exception as e:
+            print('  siddur err %s %d: %s' % (gid, sid['p'], str(e)[:80])); fails += 1; break
         if not ok:
+            fails += 1
             break
         sid['p'] += 1
         if r:
-            used += 1; time.sleep(2)
+            used += 1; fails = 0; time.sleep(2)
         pth = os.path.join(ROOT, 'siddur', gid + '.json')
         nparts = len((json.load(open(pth)).get('parts') or [])) if os.path.exists(pth) else 0
         if sid['p'] >= nparts:
             sid = {'g': sid['g'] + 1, 'p': 0}
     json.dump({'sa_oc': sa_next, 'tur_oc': tur_next, 'sid': sid}, open(STATE, 'w'))
-    print('done. requests used:', used, 'next SA_OC:', sa_next, 'TUR_OC:', tur_next, 'sid:', sid)
+    why = 'time budget' if time_up() else ('early stop after failures' if fails >= 2 else 'work done')
+    print('done. requests used:', used, 'next SA_OC:', sa_next, 'TUR_OC:', tur_next, 'sid:', sid,
+          '(%s, %.0fm)' % (why, (time.time() - t0) / 60))
 
 if __name__ == '__main__':
     main()

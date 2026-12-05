@@ -11,7 +11,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,11 +20,18 @@ jobs:
       - name: make taytsh
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 scripts/yt_make.py --max-requests 40
+        run: python3 scripts/yt_make.py --max-requests 40 --max-minutes 25
       - name: commit
         run: |
           git config user.name "shtetele-app"
           git config user.email "do50ia@mail.instinct.com"
-          git pull --rebase origin main || true
           git add yt data/yt_state.json
-          if git diff --cached --quiet; then echo "no new taytsh"; else git commit -m "taytsh: new yiddish translations"; git push; fi
+          if git diff --cached --quiet; then
+            echo "no new taytsh"
+          else
+            git commit -m "taytsh: new yiddish translations"
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then break; fi
+              sleep 10
+            done
+          fi
