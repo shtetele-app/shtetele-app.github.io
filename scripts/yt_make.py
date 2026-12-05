@@ -261,8 +261,17 @@ def main():
             # fetch error: keep sa_next so the next run retries this siman
             print('  siman err SA_OC %d: %s' % (sa_next, str(e)[:80])); fails += 1; break
         if r == -1:
-            fails += 1  # keep sa_next: retry this siman next run
+            fails += 1
+            sf = state.get('sa_fails', 0) + 1
+            if sf >= 3:
+                # same siman failed 3 runs in a row: skip it (listed for review)
+                # rather than block every future run on it
+                print('  skipping SA_OC %d after %d failed runs' % (sa_next, sf))
+                state.setdefault('skipped_sa', []).append(sa_next)
+                sa_next += 1; sf = 0
+            state['sa_fails'] = sf
         else:
+            state['sa_fails'] = 0
             sa_next += 1
             if r: used += 1; fails = 0; time.sleep(2)
     # 3) Tur OC simanim
@@ -273,7 +282,14 @@ def main():
             print('  siman err TUR_OC %d: %s' % (tur_next, str(e)[:80])); fails += 1; break
         if r == -1:
             fails += 1
+            tf = state.get('tur_fails', 0) + 1
+            if tf >= 3:
+                print('  skipping TUR_OC %d after %d failed runs' % (tur_next, tf))
+                state.setdefault('skipped_tur', []).append(tur_next)
+                tur_next += 1; tf = 0
+            state['tur_fails'] = tf
         else:
+            state['tur_fails'] = 0
             tur_next += 1
             if r: used += 1; fails = 0; time.sleep(2)
     # 4) siddur tefillos, most-read first (v360: the user Dec 3 9:03 AM)
@@ -286,7 +302,21 @@ def main():
             print('  siddur err %s %d: %s' % (gid, sid['p'], str(e)[:80])); fails += 1; break
         if not ok:
             fails += 1
+            df = state.get('sid_fails', 0) + 1
+            if df >= 3:
+                # same part failed 3 runs in a row: skip ahead, keep it listed
+                print('  skipping siddur %s part %d after %d failed runs' % (gid, sid['p'], df))
+                state.setdefault('skipped_sid', []).append('%s.%d' % (gid, sid['p']))
+                sid['p'] += 1; df = 0
+                pth = os.path.join(ROOT, 'siddur', gid + '.json')
+                nparts = len((json.load(open(pth)).get('parts') or [])) if os.path.exists(pth) else 0
+                if sid['p'] >= nparts:
+                    sid = {'g': sid['g'] + 1, 'p': 0}
+                state['sid_fails'] = 0
+                continue
+            state['sid_fails'] = df
             break
+        state['sid_fails'] = 0
         sid['p'] += 1
         if r:
             used += 1; fails = 0; time.sleep(2)
@@ -294,7 +324,8 @@ def main():
         nparts = len((json.load(open(pth)).get('parts') or [])) if os.path.exists(pth) else 0
         if sid['p'] >= nparts:
             sid = {'g': sid['g'] + 1, 'p': 0}
-    json.dump({'sa_oc': sa_next, 'tur_oc': tur_next, 'sid': sid}, open(STATE, 'w'))
+    state.update({'sa_oc': sa_next, 'tur_oc': tur_next, 'sid': sid})
+    json.dump(state, open(STATE, 'w'))
     why = 'time budget' if time_up() else ('early stop after failures' if fails >= 2 else 'work done')
     print('done. requests used:', used, 'next SA_OC:', sa_next, 'TUR_OC:', tur_next, 'sid:', sid,
           '(%s, %.0fm)' % (why, (time.time() - t0) / 60))
