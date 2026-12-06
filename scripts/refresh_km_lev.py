@@ -3,7 +3,7 @@
 (daily show metadata) and data/levayos.json (levayos/shiva from public RSS).
 Public sources only; keeps old items as fallback; audio stays on the source
 (we link out, we do not mirror mp3s)."""
-import json, re, html, time, urllib.request, email.utils, xml.etree.ElementTree as ET
+import json, re, html, time, urllib.request, urllib.parse, email.utils, xml.etree.ElementTree as ET
 
 UA = {'User-Agent': 'Mozilla/5.0'}
 NOW = int(time.time() * 1000)
@@ -88,6 +88,65 @@ try:
         print('km_newsaud:', len(items), 'items, newest', items[0]['id'])
 except Exception as e:
     print('km_newsaud FAILED (kept old):', e)
+
+# ---------- 2b) voice bulletin feed for the app: api/c/listen ----------
+# Kol Mevaser posts its short voice bulletins as one clip per story on
+# https://www.yiddish24.com/news/57 (since Nov 18, 2026 - news/310 is retired;
+# its own last post says the updates moved to the main bulletin news).
+# Clips posted within 20 minutes of each other form one bulletin (played as parts).
+# Audio plays through the worker's /km-audio route: yiddish24's CDN 403s without
+# a yiddish24 Referer, so direct mp3 links fail from the site.
+try:
+    raw, _ = items_from('https://www.yiddish24.com/news/57')
+    clips = []
+    seen = set()
+    for d in raw:
+        mp = d.get('musicpath') or ''
+        m = re.search(r'_(\d{10})\.mp3', mp)
+        cid = str(d.get('id', ''))
+        if not mp or not m or not cid or cid in seen:
+            continue
+        seen.add(cid)
+        clips.append({'id': cid, 'ts': int(m.group(1)), 'mp': mp})
+    clips.sort(key=lambda c: -c['ts'])
+    if clips:
+        batches = []
+        for c in clips:
+            if batches and batches[-1][-1]['ts'] - c['ts'] <= 20 * 60:
+                batches[-1].append(c)
+            else:
+                batches.append([c])
+        items = []
+        for b in batches[:24]:
+            b.sort(key=lambda c: c['ts'])  # play in posted order
+            dms = b[-1]['ts'] * 1000
+            parts = ['https://shtetele-ask.sechel-ai.workers.dev/km-audio?u=' + urllib.parse.quote(c['mp'], safe='') for c in b]
+            items.append({'s': 'km', 't': 'קול מבשר בולעטין',
+                          'u': 'https://www.yiddish24.com/news/57#b%d' % dms, 'd': dms, 'n': len(parts),
+                          'km': 1, 'parts': parts, 'a': parts[0], 'im': ''})
+        # keep older bulletins from the current file for the archive list
+        try:
+            prev = json.load(open('api/c/listen'))
+            have = {i['d'] for i in items}
+            for i in prev.get('items', []):
+                if i.get('km') and i.get('d') and i['d'] not in have and (i.get('parts') or i.get('a')):
+                    # old same-origin /km-audio parts 404 on GitHub Pages: point them at the worker
+                    if i.get('parts'):
+                        i['parts'] = [('https://shtetele-ask.sechel-ai.workers.dev' + p) if p.startswith('/km-audio') else p for p in i['parts']]
+                    if isinstance(i.get('a'), str) and i['a'].startswith('/km-audio'):
+                        i['a'] = 'https://shtetele-ask.sechel-ai.workers.dev' + i['a']
+                    items.append(i); have.add(i['d'])
+        except Exception:
+            pass
+        items.sort(key=lambda i: -i['d'])
+        items = items[:24]
+        json.dump({'cat': 'listen', 'updated': NOW, 'failed': [], 'items': items},
+                  open('api/c/listen', 'w'), ensure_ascii=False)
+        print('listen:', len(items), 'bulletins, newest', items[0]['d'])
+    else:
+        print('listen: no clips found (kept old)')
+except Exception as e:
+    print('listen FAILED (kept old):', e)
 
 # ---------- 3) levayos from public RSS: data/levayos.json ----------
 FEEDS = {

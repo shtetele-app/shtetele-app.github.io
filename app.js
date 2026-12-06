@@ -1262,7 +1262,7 @@ function bulImg(kl, cls) { const a = bulArt(kl); return a.url ? `<img class="${c
 // v5: the news bulletin is simply the first card of the news feed (no separate button)
 function bulCard() {
   if (lang !== 'yi') return '';
-  const kl = data.listen && data.listen.items && data.listen.items[0]; if (!kl) return '';
+  const kl = data.listen && data.listen.items && data.listen.items[0]; if (!kl) return ''; if (Date.now() - kl.d > 24 * 36e5) return ''; // v370: stale bulletin hides itself
   const isNew = kl.d > kmSeen; const n = (kl.parts || []).length || 1;
   return `<div class="it news bul${isNew ? ' new' : ''}" data-bul="1"><button class="open" data-bul="1">${((bi) => bi ? `<span class="th"><span class="ph bulph">${bi}</span><span class="len">${n > 1 ? n + ' שעירן' : '▶'}</span></span>` : '')(showImg ? bulImg(kl, 'bulimg') : '')}<span class="tx"><span class="t">${isNew ? '<span class="newb">🆕</span> ' : ''}נייעס בולעטין · ${esc(hhm(kl.d))}</span><span class="x">${esc(kl.t && kl.t !== 'נייעס בולעטין' ? kl.t : 'דריקט און הערט די לעצטע נייעס')}</span></span></button><div class="bot"><span class="m">${esc(ago(kl.d))}</span><button class="hear" data-bul="1"><span>▶</span> הערן</button></div></div>`;
 }
@@ -1827,9 +1827,9 @@ const ELI_NEWS = []; // v194 (the user 12:2x PM): the old recording "קרעמל"
 // v192 (the user Nov 3 10:51 + 11:02 AM "this box needs an update"; audit): the yellow box on top = the NEWEST real Kol Mevaser voice bulletin (news/310, from the
 // listen API, updates by itself); the user's own recording "קרעמל" stays as the second row
 function krisk(s) { return /קר[יעא]?[סש]ק[עא]?ל|kri?sh?kel/i.test(String(s || '')); } // v198 (the user 2:02 PM): anything 'קריסקעלער' goes in the garbage
-function kmBulOk(x) { return x && x.km && !x.show && /news\/310/.test(x.u || '') && (x.parts || x.a) && !krisk((x.t || '') + ' ' + (x.T || '')) && !(+x.len > 360) && !/_58_/.test(String(x.a || '')); }
+function kmBulOk(x) { return x && x.km && !x.show && /news\/(310|57)/.test(x.u || '') && (x.parts || x.a) && !krisk((x.t || '') + ' ' + (x.T || '')) && !(+x.len > 360) && !/_58_/.test(String(x.a || '')); } // v370: Kol Mevaser moved its voice bulletin to news/57 (one clip per story) on Nov 18, 2026 - news/310 is retired
 function kmNewestBul() { const its = (data.listen && data.listen.items) || []; return its.filter(kmBulOk).sort((p, q) => (q.d || 0) - (p.d || 0))[0] || null; }
-function kmNowHTML() { const b = kmNewestBul(); if (!b) return ''; const n = (b.parts || [b.a]).length;
+function kmNowHTML() { const b = kmNewestBul(); if (!b) return ''; if (Date.now() - b.d > 24 * 36e5) return ''; /* v370: hide the card when the bulletin is over a day old (pipeline broke) instead of showing ancient news */ const n = (b.parts || [b.a]).length;
   return `<button class="kmbig eli-news" data-kmnow="1" style="background:var(--gold)" dir="rtl"><span class="ic">🔊</span><span class="tx"><b>${L('קול מבשר בולעטין', 'Kol Mevaser bulletin')} · ${esc(hhm(b.d))}</b><small>${esc(ago(b.d))}${n > 1 ? ' · ' + n + ' ' + L('טיילן', 'parts') : ''} · ${L('הערט זיך צו', 'Listen')}</small>${((at) => at && Date.now() - b.d > 40 * 60e3 ? `<small class="kmchk" style="display:block;font-size:.8em;opacity:.8">✓ ${L('געטשעקט', 'Checked')} ${esc(hhm(at))} · ${L('נאך נישטא קיין נייערע', 'nothing newer yet')}</small>` : '')(data.listen && data.listen.at) /*v310km*/}</span><span class="go">▶</span></button>`; }
 function kmNowFill() { document.querySelectorAll('.kmnow-w').forEach((el) => { el.innerHTML = kmNowHTML(); }); }
 function kmNowWrap() { setTimeout(() => getApi('listen').then(kmNowFill).catch(() => {}), 0); return `<div class="kmnow-w">${kmNowHTML()}</div>`; } // getApi answers from memory when <55 s old, else fetches (shared with any fetch in flight)
