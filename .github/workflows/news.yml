@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: refresh-news
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -19,4 +22,4 @@ jobs:
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
           git add api/c/news api/c/listen data/km_text.json data/km_newsaud.json data/levayos.json siddur/krias.json
-          git diff --cached --quiet || (git commit -m "news + kol mevaser + levayos refresh" && git push)
+          git diff --cached --quiet || (git commit -m "news + kol mevaser + levayos refresh" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push && break; sleep 5; done)

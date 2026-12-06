@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: refresh-cats
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -17,4 +20,4 @@ jobs:
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
           git add api/c/pod api/c/video api/c/interview api/c/history api/c/tech api/c/torah api/c/sci
-          git diff --cached --quiet || (git commit -m "category feeds refresh (podcasts, videos, interviews, history, tech, torah, sci)" && git push)
+          git diff --cached --quiet || (git commit -m "category feeds refresh (podcasts, videos, interviews, history, tech, torah, sci)" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push && break; sleep 5; done)

@@ -20,4 +20,4 @@ jobs:
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
           git add data/videos.json data/ahblick_videos.json data/music_fresh.json
-          git diff --cached --quiet || (git commit -m "videos + music videos refresh" && git pull -q --rebase && git push)
+          git diff --cached --quiet || (git commit -m "videos + music videos refresh" && for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push && break; sleep 5; done)
