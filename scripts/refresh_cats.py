@@ -155,14 +155,27 @@ def fetch_y24(s, catmap, old_d_by_u, feed_keys):
 
 def fetch_bmz(s, old_by_id):
     page = get(s['url']).decode('utf8', 'replace')
+    # the chabura uploads in weekly batches and the page carries no dates: keep recorded dates
+    # for known items and extrapolate new ones from the measured ms-per-daf cadence (stable
+    # across runs, monotonic with the daf order the page lists)
+    gap = 1.75 * 86400000
     if old_by_id:
+        ks = sorted(old_by_id)
+        gaps = [(old_by_id[b] - old_by_id[a]) / (b - a) for a, b in zip(ks, ks[1:]) if b > a and old_by_id[b] > old_by_id[a]]
+        if gaps: gap = sorted(gaps)[len(gaps) // 2]
         anchor_id = max(old_by_id); anchor_d = old_by_id[anchor_id]
     else:
         anchor_id, anchor_d = 0, NOW
     out = []
-    for m in re.finditer(r'<li class="sh-it" id="p-(\d+)">.*?<div class="sh-n">([^<]+)</div>.*?data-src="(/tz/\d+\.mp3)"[^>]*data-dur="(\d+)"', page, re.S):
-        i, t, mp3, dur = int(m.group(1)), m.group(2).strip(), m.group(3), int(m.group(4))
-        d = old_by_id.get(i, anchor_d + (i - anchor_id) * 86400000)
+    for m in re.finditer(r'<li class="sh-it" id="p-(\d+)">(.*?)(?=<li class="sh-it"|$)', page, re.S):
+        i = int(m.group(1)); blk = m.group(2)
+        nm = re.search(r'<div class="sh-n">([^<]+)</div>', blk)
+        sm = re.search(r'data-src="(/tz/\d+\.mp3)"[^>]*data-dur="(\d+)"[^>]*data-title="([^"]*)"|data-src="(/tz/\d+\.mp3)"[^>]*data-title="([^"]*)"', blk)
+        if not sm: continue
+        mp3 = sm.group(1) or sm.group(4)
+        dur = int(sm.group(2) or 0)
+        t = (nm.group(1).strip() if nm else '') or sm.group(3) or sm.group(5) or ''
+        d = old_by_id.get(i) or int(anchor_d + (i - anchor_id) * gap)
         out.append({'s': s['k'], 't': t, 'u': 'https://betzeilmoreinu.com/toirascha?i=%d#p-%d' % (i, i),
                     'a': 'https://betzeilmoreinu.com' + mp3, 'd': d, 'len': dur, 'im': ''})
     return out
