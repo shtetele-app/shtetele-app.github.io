@@ -30,4 +30,4 @@ jobs:
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
           git add data/weather_zmanim.json data/news_top.json data/simchas.json api/simx data/news_media.json data/roundup.json data/music_albums.json data/bul_paper.json data/weeklies.json data/weeklies
-          git diff --cached --quiet || (git commit -m "data refresh: weather/zmanim, top news, simchas, news media, roundup, music, bulletins" && git push)
+          git diff --cached --quiet || (git commit -m "data refresh: weather/zmanim, top news, simchas, news media, roundup, music, bulletins" && for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done)
