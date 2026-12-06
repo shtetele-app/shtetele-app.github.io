@@ -33,12 +33,17 @@ def save(path, obj):
     print('wrote', path)
 
 
+_T0 = __import__('time').time()
+
 def llm(system, items, parser, tries=2):
     payload = '\n'.join('[%d] %s' % (i + 1, t) for i, t in enumerate(items))
     body = {'max_tokens': 8192, 'temperature': 0.2,
             'messages': [{'role': 'system', 'content': system},
                          {'role': 'user', 'content': payload}]}
     for attempt in range(tries * len(MODELS)):
+        if time.time() - _T0 > 200:
+            print('  llm budget spent, skipping')
+            return None
         model = MODELS[attempt % len(MODELS)]
         body['model'] = model
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',
@@ -46,7 +51,7 @@ def llm(system, items, parser, tries=2):
                                      headers={'Authorization': 'Bearer ' + KEY,
                                               'Content-Type': 'application/json'})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=40) as r:
                 j = json.load(r)
             content = ((j.get('choices') or [{}])[0].get('message', {}).get('content') or '').strip()
             m = re.search(r'\[.*\]', content, flags=re.S)

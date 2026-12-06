@@ -222,6 +222,8 @@ SN = {'ywn': 'ישיבה וועלט נייעס', 'vin': 'וואס איז ניי�
       'monsey': 'מאנסי סקופ', 'lakewood': 'לייקוואד סקופ', 'bp24': 'בארו פארק 24'}
 
 
+_T0 = __import__('time').time()
+
 def llm_objects(system, items, tries_per_model=2):
     """items: list of str. Returns list of dicts {t, sum} or None."""
     payload = '\n'.join('[%d] %s' % (i + 1, t) for i, t in enumerate(items))
@@ -231,6 +233,9 @@ def llm_objects(system, items, tries_per_model=2):
                      {'role': 'user', 'content': payload}],
     }
     for attempt in range(tries_per_model * len(MODELS)):
+        if time.time() - _T0 > 200:
+            print('  llm budget spent, skipping')
+            return None
         model = MODELS[attempt % len(MODELS)]
         body['model'] = model
         req = urllib.request.Request(
@@ -238,7 +243,7 @@ def llm_objects(system, items, tries_per_model=2):
             data=json.dumps(body).encode(),
             headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=40) as r:
                 j = json.load(r)
             content = ((j.get('choices') or [{}])[0].get('message', {}).get('content') or '').strip()
             m = re.search(r'\[.*\]', content, flags=re.S)
