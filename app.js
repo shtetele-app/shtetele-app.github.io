@@ -853,9 +853,11 @@ const srcLive = (k) => !!sources[k];
 const SRCMEDIA = (k) => { const s = SRC(k); return s.media || (s.type === 'yt' ? 'v' : s.type === 'rss' ? 'a' : 'av'); };
 const isYiSrc = (k) => { const s = SRC(k); return s.lg && s.lg !== 'en'; };
 const FB_HIDE = ['y24s272', 'y24t166']; const FB_HIDE_YI = ['vinkel']; /*v298fb: tiles whose source has nothing (Meron live 5786 = 0 items; a 'how to send shiurim' info page = 0 items); vinkel = 1 Yiddish item of 15, the rest English Israel politics*/
+const ARCH = (k) => SRC(k).type === 'tg'; /* v370: teleground phone lines have no public listing - their feeds are frozen, so their tiles say ארכיוו */
+const archT = (k, yi, en) => ARCH(k) ? { yi: (yi || '') + ' · ארכיוו', en: (en || '') + ' · archive' } : { yi, en };
 function srcTiles(cats, excl) { // one small tile per show / speaker in these sections
   return Object.values(sources).filter((s) => (s.cats || []).some((c) => cats.includes(c)) && !(excl || []).includes(s.k) && (lang === 'en' ? true : isYiSrc(s.k)) && !/^y24n|^y24$|^km$/.test(s.k) && !FB_HIDE.includes(s.k) && !(lang === 'yi' && FB_HIDE_YI.includes(s.k))) /*v298fb*/
-    .map((s) => ({ t: 'src:' + s.k, yi: s.y || s.n, en: s.n, ic: (s.cats || []).includes('history') ? '🏛️' : (s.cats || []).includes('pod') ? '🎙️' : '🎬' }));
+    .map((s) => ({ t: 'src:' + s.k, ...archT(s.k, s.y || s.n, s.n), ic: (s.cats || []).includes('history') ? '🏛️' : (s.cats || []).includes('pod') ? '🎙️' : '🎬' }));
 }
 function hubTiles(h) { let r = hubTiles0(h); if (h === 'tor' || h === 'int') r = r.filter((x) => !(x.t && /^(src|chu):/.test(x.t) && isSipSrc(x.t.slice(4)))); if (h === 'tor') { const seen = new Set(); r = r.filter((x) => { if (!x.t || !/^src:/.test(x.t)) return true; const m = spkMain(x.t.slice(4)); if (seen.has(m)) return false; seen.add(m); if (m !== x.t.slice(4)) Object.assign(x, { t: 'src:' + m }); return true; }); } return r; }
 function hubTiles0(h) {
@@ -904,7 +906,7 @@ function hubTiles0(h) {
   }
   if (h === 'tor') {
     const sp = TORAH_SRC.filter((s) => srcLive(s[0]) && !isSipSrc(s[0]) && (SRC(s[0]).lg === 'any' || (lang === 'en' ? SRC(s[0]).lg === 'en' : SRC(s[0]).lg !== 'en')));
-    const md = (m) => sp.filter((s) => SRCMEDIA(s[0]).includes(m)).map((s) => T('src:' + s[0], s[1], s[2], s[3]));
+    const md = (m) => sp.filter((s) => SRCMEDIA(s[0]).includes(m)).map((s) => T('src:' + s[0], ...(() => { const a = archT(s[0], s[1] || SRC(s[0]).y || SRC(s[0]).n, s[2] || SRC(s[0]).n); return [a.yi, a.en]; })(), s[3]));
     return [
       { h: ['🎧 שיעורים צום הערן', '🎧 Shiurim to listen'] },
       T('box:daf', 'גמרא · ר׳ אברהם שלמה יאווא', "Gemara · R' A. S. Yavo", '📚'), T('box:chok', 'חק לישראל', "Chok L'Yisroel", '📜'), T('src:chokpod', "חק לר' יואל", "Chok L'Reb Yoel", '🎙️'), ...md('a'),

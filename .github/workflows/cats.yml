@@ -1,0 +1,20 @@
+name: refresh-cats
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: python3 scripts/refresh_cats.py
+      - run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add api/c/pod api/c/video api/c/interview api/c/history api/c/tech api/c/torah api/c/sci
+          git diff --cached --quiet || (git commit -m "category feeds refresh (podcasts, videos, interviews, history, tech, torah, sci)" && git push)
