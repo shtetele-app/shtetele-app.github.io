@@ -25,9 +25,10 @@ jobs:
       - run: python3 scripts/refresh_more.py
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - run: python3 scripts/refresh_papers.py
       - run: sudo apt-get install -y poppler-utils >/dev/null 2>&1; python3 scripts/refresh_weeklies.py
       - run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add data/weather_zmanim.json data/news_top.json data/simchas.json api/simx data/news_media.json data/roundup.json data/music_albums.json data/bul_paper.json data/weeklies.json data/weeklies
+          git add data/weather_zmanim.json data/news_top.json data/simchas.json api/simx data/news_media.json data/roundup.json data/music_albums.json data/bul_paper.json data/weeklies.json data/weeklies api/s/gitmorgen api/s/dvaryoim api/s/luachbp api/s/luachmon api/s/luachlkwd data/roundup_day.json data/roundup_week.json
           git diff --cached --quiet || (git commit -m "data refresh: weather/zmanim, top news, simchas, news media, roundup, music, bulletins" && for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done)
