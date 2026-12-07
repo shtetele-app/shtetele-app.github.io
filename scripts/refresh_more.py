@@ -90,15 +90,26 @@ def do_news_media():
         return
     keep = [i for i in news if i.get('s') in NM_SRCS or i.get('s', '').startswith('y24n')]
     keep = sorted(keep, key=lambda x: -x.get('d', 0))[:30]
+    cache = load('data/news_media.json', {}).get('tr') or {}
+
+    def nm_key(i):
+        return i.get('v') or i.get('u') or ''
+
     en_idx = [n for n, i in enumerate(keep) if not HEB.search(i.get('t', ''))]
-    if en_idx and KEY:
+    for n in en_idx:
+        if nm_key(keep[n]) in cache:
+            keep[n]['_yi'] = cache[nm_key(keep[n])]
+    todo = [n for n in en_idx if '_yi' not in keep[n]]
+    if todo and KEY:
         tr = llm('Translate each English video title into natural Hasidic Yiddish (Hebrew script). '
                  'Return a JSON array of Yiddish strings, one per input, same order. JSON only.',
-                 [keep[n]['t'] for n in en_idx], as_strs)
+                 [keep[n]['t'] for n in todo], as_strs)
         if tr:
-            for n, yi in zip(en_idx, tr):
+            for n, yi in zip(todo, tr):
                 if yi and HEB.search(yi):
                     keep[n]['_yi'] = yi
+                    if nm_key(keep[n]):
+                        cache[nm_key(keep[n])] = yi
     out = []
     for i in keep:
         T = i.get('_yi') or i.get('t', '')
@@ -114,7 +125,7 @@ def do_news_media():
         out.append(it)
     if out:
         save('data/news_media.json', {'updated': NOW.replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
-                                      'items': out})
+                                      'items': out, 'tr': dict(list(cache.items())[-500:])})
 
 
 # ---------------- roundup ----------------
@@ -134,26 +145,40 @@ def do_roundup():
     if not fresh:
         print('roundup: nothing fresh')
         return
-    if not KEY:
-        print('roundup: OPENROUTER_API_KEY missing, skipping')
-        return
-    def parse(arr, n):
-        if not isinstance(arr, list) or len(arr) != n:
-            raise ValueError('bad len')
-        return arr
-    got = llm(RU_SYS, ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in fresh], parse)
-    if not got:
-        return
+    old = load('data/roundup.json', {})
+    cache = {}
+    for y, e in zip(old.get('items_yi') or [], old.get('items_en') or []):
+        if y.get('ref'):
+            cache[y['ref']] = {'hy': y.get('h', ''), 'ty': y.get('t', ''),
+                               'he': e.get('h', ''), 'te': e.get('t', ''),
+                               'c': y.get('c', 'world')}
+    todo = [i for i in fresh if i.get('u', '') not in cache]
+    if todo and KEY:
+        def parse(arr, n):
+            if not isinstance(arr, list) or len(arr) != n:
+                raise ValueError('bad len')
+            return arr
+        got = llm(RU_SYS, ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in todo], parse)
+        if got:
+            for src, o in zip(todo, got):
+                cache[src.get('u', '')] = {'hy': str(o.get('hy', '')).strip(), 'ty': str(o.get('ty', '')).strip(),
+                                           'he': str(o.get('he', '')).strip(), 'te': str(o.get('te', '')).strip(),
+                                           'c': o.get('c', 'world')}
+    elif todo:
+        print('roundup: %d new items, no LLM key; using cache only' % len(todo))
     yi, en, srcs_yi, srcs_en = [], [], [], []
-    for src, o in zip(fresh, got):
+    for src in fresh:
+        o = cache.get(src.get('u', ''))
+        if not o:
+            continue
         try:
             d_iso = datetime.datetime.fromtimestamp(src['d'] / 1000, datetime.timezone.utc).isoformat().replace('+00:00', 'Z')
             b = {'c': o.get('c', 'world'), 'd': d_iso, 'ref': src.get('u', '')}
             if src.get('im'):
                 b['img'] = src['im']
-            y = dict(b, t=str(o.get('ty', '')).strip(), h=str(o.get('hy', '')).strip(),
+            y = dict(b, t=o['ty'], h=o['hy'],
                      s=[SN_YI.get(src['s'], src['s'])])
-            e = dict(b, t=str(o.get('te', '')).strip(), h=str(o.get('he', '')).strip(),
+            e = dict(b, t=o['te'], h=o['he'],
                      s=[SN_EN.get(src['s'], src['s'])])
             if y['t'] and e['t']:
                 yi.append(y)
@@ -163,8 +188,11 @@ def do_roundup():
         except Exception:
             continue
     if not yi:
+        print('roundup: no cached/new translations for current items; keeping old')
         return
-    old = load('data/roundup.json', {})
+    if (old.get('items_yi') or []) == yi:
+        print('roundup: unchanged, skipping write')
+        return
     rounds = old.get('rounds') or []
     if old.get('updated') and old.get('items_yi'):
         rounds = [{'updated': old['updated'], 'window_min': old.get('window_min', 15),
