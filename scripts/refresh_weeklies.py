@@ -45,6 +45,27 @@ def png_size(path):
     return None, None
 
 
+
+def rasterize_pdf(pdf_path, prefix):
+    """Rasterize PDF pages to prefix-NNN.jpg at 1200px. Prefer pdftoppm
+    (poppler); fall back to PyMuPDF on runner images without poppler."""
+    try:
+        subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=60,optimize=y',
+                        '-scale-to', '1200', pdf_path, prefix], check=True)
+        return
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        print('pdftoppm unavailable/failed, using PyMuPDF')
+    try:
+        import fitz  # PyMuPDF, installed by the workflow when pdftoppm is missing
+    except ImportError:
+        import pymupdf as fitz
+    doc = fitz.open(pdf_path)
+    for i, page in enumerate(doc, 1):
+        zoom = 1200.0 / page.rect.width
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+        pix.save('%s-%03d.jpg' % (prefix, i))
+    doc.close()
+
 def hebcal_parsha(for_date=None):
     """Parsha of the shabbat in the week containing for_date (default today)."""
     try:
@@ -171,8 +192,7 @@ def pdf_paper(paper):
     for old in os.listdir(out_dir):
         if old.startswith('page-'):
             os.remove(os.path.join(out_dir, old))
-    subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=60,optimize=y',
-                    '-scale-to', '1200', pdf_path, prefix], check=True)
+    rasterize_pdf(pdf_path, prefix)
     pages = []
     files = sorted((f for f in os.listdir(out_dir) if f.startswith('page-') and f.endswith('.jpg')),
                    key=lambda f: int(re.search(r'(\d+)', f).group(1)))
