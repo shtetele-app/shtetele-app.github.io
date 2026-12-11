@@ -16,7 +16,6 @@ MODELS = [
     'google/gemma-4-31b-it:free',
     'google/gemma-4-26b-a4b-it:free',
     'nvidia/nemotron-3.5-super-vl:free',
-    'baidu/ernie-5.5-flash-preview:free',
 ]
 FEEDS = {
     'simchaspot': 'https://simchaspot.com/feed/',
