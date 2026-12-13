@@ -7,6 +7,9 @@
 """
 import json, os, re, time, urllib.request, urllib.error, urllib.parse, datetime
 
+from contextlib import nullcontext
+import shared_news
+
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; shtetele-bot)'}
 KEY = os.environ.get('OPENROUTER_API_KEY', '').strip()
 MODELS = [
@@ -34,7 +37,7 @@ def save(path, obj):
 
 _T0 = __import__('time').time()
 
-def llm(system, items, parser, tries=2):
+def llm(system, items, parser, tries=2, strict=False):
     payload = '\n'.join('[%d] %s' % (i + 1, t) for i, t in enumerate(items))
     body = {'max_tokens': 8192, 'temperature': 0.2,
             'messages': [{'role': 'system', 'content': system},
@@ -43,6 +46,8 @@ def llm(system, items, parser, tries=2):
         if time.time() - _T0 > 200:
             print('  llm budget spent, skipping')
             return None
+        timeout = shared_news.timeout_for(_T0 + 200) if strict else 40
+        if timeout <= 0: return None
         model = MODELS[attempt % len(MODELS)]
         body['model'] = model
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',
@@ -50,17 +55,20 @@ def llm(system, items, parser, tries=2):
                                      headers={'Authorization': 'Bearer ' + KEY,
                                               'Content-Type': 'application/json'})
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with (shared_news.watchdog(timeout) if strict else nullcontext()), urllib.request.urlopen(req, timeout=timeout) as r:
                 j = json.load(r)
+            if strict and not shared_news.timeout_for(_T0 + 200): return None
             content = ((j.get('choices') or [{}])[0].get('message', {}).get('content') or '').strip()
             m = re.search(r'\[.*\]', content, flags=re.S)
             return parser(json.loads(m.group(0)), len(items))
         except urllib.error.HTTPError as e:
             print('  llm %s HTTP %s' % (model, e.code))
-            time.sleep(20 if e.code == 429 else 5)
+            if strict: shared_news.pause(20 if e.code == 429 else 5, _T0 + 200)
+            else: time.sleep(20 if e.code == 429 else 5)
         except Exception as e:
             print('  llm %s err %s' % (model, str(e)[:80]))
-            time.sleep(5)
+            if strict: shared_news.pause(5, _T0 + 200)
+            else: time.sleep(5)
     return None
 
 
@@ -139,8 +147,7 @@ RU_SYS = (
 
 def do_roundup():
     news = load('api/c/news', {'items': []})
-    cut = NOW_MS - 4 * 3600e3
-    fresh = [i for i in news.get('items', []) if i.get('d', 0) >= cut][:10]
+    fresh = shared_news.eligible(news.get('items', []), NOW_MS)
     if not fresh:
         print('roundup: nothing fresh')
         return
@@ -151,13 +158,20 @@ def do_roundup():
             cache[y['ref']] = {'hy': y.get('h', ''), 'ty': y.get('t', ''),
                                'he': e.get('h', ''), 'te': e.get('t', ''),
                                'c': y.get('c', 'world')}
+    sharing = shared_news.enabled()
+    if sharing:
+        handoff = shared_news.cached()
+        for item in fresh:
+            row = handoff.get(shared_news.revision(item))
+            if row and item.get('u') and item['u'] not in cache: cache[item['u']] = row
     todo = [i for i in fresh if i.get('u', '') not in cache]
+    if sharing: print('shared-news: roundup fallback candidates=%d' % len(todo))
     if todo and KEY:
         def parse(arr, n):
             if not isinstance(arr, list) or len(arr) != n:
                 raise ValueError('bad len')
             return arr
-        got = llm(RU_SYS, ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in todo], parse)
+        got = llm(RU_SYS, ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in todo], parse, strict=sharing)
         if got:
             for src, o in zip(todo, got):
                 cache[src.get('u', '')] = {'hy': str(o.get('hy', '')).strip(), 'ty': str(o.get('ty', '')).strip(),

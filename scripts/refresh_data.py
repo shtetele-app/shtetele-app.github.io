@@ -7,6 +7,9 @@ failure the previous file is kept. Covers:
 """
 import json, os, re, sys, time, urllib.request, urllib.error, datetime
 
+from contextlib import nullcontext
+import shared_news
+
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; shtetele-bot)'}
 KEY = os.environ.get('OPENROUTER_API_KEY', '').strip()
 MODELS = [
@@ -223,7 +226,7 @@ SN = {'ywn': 'ישיבה וועלט נייעס', 'vin': 'וואס איז ניי�
 
 _T0 = __import__('time').time()
 
-def llm_objects(system, items, tries_per_model=2):
+def llm_objects(system, items, tries_per_model=2, shared_ids=None):
     """items: list of str. Returns list of dicts {t, sum} or None."""
     payload = '\n'.join('[%d] %s' % (i + 1, t) for i, t in enumerate(items))
     body = {
@@ -235,6 +238,8 @@ def llm_objects(system, items, tries_per_model=2):
         if time.time() - _T0 > 200:
             print('  llm budget spent, skipping')
             return None
+        timeout = shared_news.timeout_for(_T0 + 200) if shared_ids else 40
+        if timeout <= 0: return None
         model = MODELS[attempt % len(MODELS)]
         body['model'] = model
         req = urllib.request.Request(
@@ -242,9 +247,19 @@ def llm_objects(system, items, tries_per_model=2):
             data=json.dumps(body).encode(),
             headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                j = json.load(r)
+            with (shared_news.watchdog(timeout) if shared_ids else nullcontext()), urllib.request.urlopen(req, timeout=timeout) as r:
+                if shared_ids:
+                    raw = r.read(4 * shared_news.MAX_RESPONSE + 1)
+                    if len(raw) > 4 * shared_news.MAX_RESPONSE: raise ValueError("oversized response")
+                    j = json.loads(raw)
+                else:
+                    j = json.load(r)
             content = ((j.get('choices') or [{}])[0].get('message', {}).get('content') or '').strip()
+            if shared_ids:
+                if not shared_news.timeout_for(_T0 + 200): return None
+                parsed = shared_news.parse(content, len(items), shared_ids)
+                if parsed is not None: return parsed
+                raise ValueError('invalid shared batch')
             m = re.search(r'\[.*\]', content, flags=re.S)
             arr = json.loads(m.group(0))
             if not isinstance(arr, list) or len(arr) != len(items):
@@ -258,10 +273,12 @@ def llm_objects(system, items, tries_per_model=2):
             return out
         except urllib.error.HTTPError as e:
             print('  llm %s HTTP %s' % (model, e.code))
-            time.sleep(20 if e.code == 429 else 5)
+            if shared_ids: shared_news.pause(20 if e.code == 429 else 5, _T0 + 200)
+            else: time.sleep(20 if e.code == 429 else 5)
         except Exception as e:
             print('  llm %s err %s' % (model, str(e)[:80]))
-            time.sleep(5)
+            if shared_ids: shared_news.pause(5, _T0 + 200)
+            else: time.sleep(5)
     return None
 
 
@@ -273,6 +290,8 @@ NEWS_TOP_SYS = (
 
 
 def do_news_top():
+    sharing = shared_news.enabled()
+    if sharing: shared_news.clear()
     path = 'data/news_top.json'
     old = load(path, {'items': []})
     news = load('api/c/news', {'items': []})
@@ -288,10 +307,16 @@ def do_news_top():
     new_items = []
     if todo:
         lines = ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in todo]
-        tr = llm_objects(NEWS_TOP_SYS, lines)
+        joined = shared_news.overlap(news['items'], todo, load('data/roundup.json', {}), NOW_MS) if sharing else set()
+        ids = {n for n, item in enumerate(todo, 1) if shared_news.revision(item) in joined}
+        tr = (llm_objects(shared_news.system_prompt(ids), lines, shared_ids=ids) if ids
+              else llm_objects(NEWS_TOP_SYS, lines))
+        if ids:
+            print('shared-news: overlap=%d accepted_top=%d accepted_roundup=%d' % (len(ids), sum(bool(v) for v in (tr or [])), sum('roundup' in v for v in (tr or []))))
+            if tr: shared_news.save_shared(todo, tr)
         if tr:
             for src, t in zip(todo, tr):
-                if not t['t']:
+                if not t.get('t'):
                     continue
                 new_items.append({'s': src['s'], 'sn': SN.get(src['s'], ''), 'u': src['u'],
                                   'd': src['d'], 't': t['t'], 'h': src.get('t', ''),
