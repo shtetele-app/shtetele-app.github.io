@@ -65,12 +65,47 @@ def full(p):
     write(p, sorted(have.values(), key=lambda x: -x['d'])[:KEEP])
     return len(new)
 
+ARCH = os.path.join(ROOT, 'data', 'vp', 'a')
+
+def token(j):
+    for c in walk(j, 'continuationItemRenderer', []):
+        for t in walk(c, 'continuationCommand', []):
+            return t.get('token')
+
+def archive(p, stop, cap=2000):
+    """The creator's older videos, written once to data/vp/a/<key>.json."""
+    seen = {}
+    for params in ('EgZ2aWRlb3PyBgQKAjoA', 'EgdzdHJlYW1z8gYECgJ6AA%3D%3D'):
+        j = browse({'browseId': p['ch'], 'params': params})
+        while True:
+            got = cards(j)
+            for i in got: seen.setdefault(i['v'], i)
+            t = token(j)
+            if not t or not got or len(seen) >= cap: break
+            if time.time() > stop: raise TimeoutError('later')
+            j = browse({'continuation': t})
+    items = sorted(seen.values(), key=lambda x: -x['d'])[:cap]
+    json.dump({'items': items}, open(os.path.join(ARCH, p['k'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 def main():
     people = json.load(open(os.path.join(ROOT, 'data', 'vp', 'index.json')))['people']
     people = [p for p in people if p.get('ch')]
     os.makedirs(OUT, exist_ok=True)
     mode = sys.argv[1] if len(sys.argv) > 1 else 'fresh'
     stop = time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 1e9)
+    if mode == 'archive':
+        os.makedirs(ARCH, exist_ok=True)
+        todo = [p for p in people if not os.path.exists(os.path.join(ARCH, p['k'] + '.json'))]
+        todo.sort(key=lambda p: p.get('cnt', 0))
+        def old(p):
+            if time.time() > stop: return 'later'
+            try: archive(p, stop + 8); return 'ok'
+            except TimeoutError: return 'later'
+            except Exception as e: return 'fail ' + str(e)[:80]
+        res = list(cf.ThreadPoolExecutor(16).map(old, todo))
+        print('todo', len(todo), 'ok', res.count('ok'), 'later', res.count('later'), 'failed', sum(r.startswith('fail') for r in res))
+        for r in [r for r in res if r.startswith('fail')][:4]: print(r)
+        return
     todo = [p for p in people if mode != 'full' or not os.path.exists(path(p['k']))]
     def run(p):
         if time.time() > stop: return 'later'
