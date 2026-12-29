@@ -107,7 +107,7 @@
     h += legHtml(x.rdep ? '🛫 ' + T('אהין', 'Out') : '', x.dep, x.dur, x.tr, x.oa, x.da);
     if (x.rdep) h += legHtml('🛬 ' + T('צוריק', 'Back'), x.rdep, x.rdur, x.rtr, x.da, x.oa);
     h += '<div class="qpr"><small>💲 ' + T('קיין פרייז', 'No price') + (x.rdep ? ' · ' + T('הין און צוריק', 'round trip') : '') + (x.seen ? ' · ' + seenTxt(x.seen) : '') + '</small></div>';
-    h += '<button type="button" class="qbk" data-tlfb="' + grp + i + '">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + '</button>';
+    
     return h + '</div>'; }
   /* v234: "book it for me" = a WhatsApp to Tab with the flight's details (no outside booking link, the user Nov 7 2026 8:19 PM) */
   function stopsWord(n) { return !n ? 'דירעקט' : n === 1 ? '1 סטאפ' : n + ' סטאפס'; }
@@ -119,17 +119,17 @@
       if (x.rdep) { var rh = hourOf(x.rdep); m += 'צוריק: ' + hm(rh[0], rh[1]) + ' · ' + stopsWord(x.rtr) + (x.rdur ? ' · ' + durTxt(x.rdur) : '') + '\n'; }
       if (x.seen) m += seenTxt(x.seen) + ' (אין דער ליסט אויף שטעטעלע)\n'; }
     return m + (S.ppl > 1 ? S.ppl + ' מענטשן' : '1 מענטש') + '\nטשעקט די ביליגסטע פרייז און פרעגט מיך פאר\'ן בוקן.'; }
-  function flBook(x) { window.open('https://wa.me/12512765320?text=' + encodeURIComponent(flMsg(x)), '_blank', 'noopener'); }
+  function flBook() {}
   function resHtml() { var r = S.res; if (!r) return '<div class="qnote">ℹ️ ' + T('שרייבט פון וואו און וואוהין, און דריקט "זוכן".', 'Type from and to, then Search.') + '</div>';
     if (r.loading) return '<div class="qld">⏳ ' + T('זוכט…', 'Searching…') + '</div>';
-    if (r.err) return '<div class="qnote">⚠️ ' + esc(r.err) + '</div>' + (S.form && S.form.o && S.form.d && S.form.o !== S.form.d ? '<button type="button" class="qbk2" data-tlfb="x">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + '</button>' : '');
+    if (r.err) return '<div class="qnote">⚠️ ' + esc(r.err) + '</div>' ;
     var L = filt(r.list.slice()), M = filt(r.month.slice()), h = chips(); S.shown = { l: L, m: M.slice(0, 20) };
     h += '<div class="qcnt">' + L.length + ' ' + T('פלייטס אויף', 'flights on') + ' ' + esc(dayName(S.form.d1)) + (r.list.length !== L.length ? ' (' + T('פון', 'of') + ' ' + r.list.length + ')' : '') + '</div>';
     h += L.map(function (x, i) { return card(x, i, 'l'); }).join('');
-    if (!L.length) h += '<div class="qnote">' + (r.list.length ? T('קיין פלי פאסט נישט די פילטערס. דריקט נאכאמאל אויף א פילטער כדי אים אויסצומאכן.', 'No flight fits the filters. Tap a filter again to turn it off.') : T('פאר דעם טאג האב איך נישט קיין פלייטס אין דער ליסט. דאס הייסט נישט אז עס פליט נישט: דריקט אונטן "בוקט עס פאר מיר", און טאב וועט זוכן.', 'No flights in the list for this day. That does not mean there is no flight: tap "Book it for me" below and Tab will look.')) + '</div>';
+    if (!L.length) h += '<div class="qnote">' + (r.list.length ? T('קיין פלי פאסט נישט די פילטערס. דריקט נאכאמאל אויף א פילטער כדי אים אויסצומאכן.', 'No flight fits the filters. Tap a filter again to turn it off.') : T('פאר דעם טאג האב איך נישט קיין פלייטס אין דער ליסט. דאס הייסט נישט אז עס פליט נישט:', 'No flights in the list for this day. That does not mean there is no flight.')) + '</div>';
     if (M.length) { h += '<h3>' + T('אנדערע טעג אין דעם חודש', 'Other days this month') + '</h3>' + M.slice(0, 20).map(function (x, i) { return card(x, i, 'm'); }).join(''); }
-    h += '<button type="button" class="qbk2" data-tlfb="x">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + ' · ' + T('אן אנדער פלי', 'another flight') + '</button>';
-    h += '<div class="qsrc">' + T('מקור', 'Source') + ': Aviasales (Travelpayouts Data API). ' + T('פלייטס וואס מענטשן האבן געזען די לעצטע טעג ("געזען" ווייזט ווען); זיי קענען זיך טוישן. מיר ווייזן נישט קיין פרייז. "בוקט עס פאר מיר" שיקט עס צו טאב; טאב טשעקט די פרייז און פרעגט אייך פאר\'ן בוקן. די צייטן זענען לויט די לאקאלע צייט.', 'Flights that people saw in the last few days ("Seen" shows when); they can change. We show no price. "Book it for me" sends it to Tab; Tab checks the price and asks you before booking. Times are local.') + '</div>';
+    
+    h += '<div class="qsrc">' + T('מקור', 'Source') + ': Aviasales (Travelpayouts Data API). ' + T('פלייטס וואס מענטשן האבן געזען די לעצטע טעג ("געזען" ווייזט ווען); זיי קענען זיך טוישן. מיר ווייזן נישט קיין פרייז. די צייטן זענען לויט די לאקאלע צייט.', 'Flights that people saw in the last few days ("Seen" shows when); they can change. We show no price. Times are local.') + '</div>';
     return h; }
   function flGo() { var f = S.form; if (!f.o || !f.d) { S.res = { err: T('קלייבט "פון וואו" און "וואוהין" פון דער ליסט.', 'Pick From and To from the list.'), list: [], month: [] }; return redraw(); }
     if (f.o === f.d) { S.res = { err: T('"פון וואו" און "וואוהין" זענען דאס זעלבע.', 'From and To are the same.'), list: [], month: [] }; return redraw(); }
@@ -164,9 +164,9 @@
       return '<div class="qcard"><div class="qhrow"><div class="qhic">' + K[0] + '</div><div><div class="qhn" dir="auto">' + esc(x.n) + '</div><div class="qhs">' + T(K[1], K[2]) + (starsOf(x) ? ' · ' + '⭐'.repeat(starsOf(x)) : '') + (kosher(x) ? ' · <span class="qkos">' + T('כשר', 'Kosher') + '</span>' : '') + '</div>' +
         (area ? '<div class="qhs" dir="auto">📍 ' + esc(area) + '</div>' : '') + '<div class="qhs">' + (x.d < 1 ? Math.round(x.d * 1000) + ' ' + T('מעטער', 'm') : x.d.toFixed(1) + ' ' + T('ק"מ', 'km')) + ' ' + T('פון', 'from') + ' ' + esc(r.where || T('דא', 'here')) + '</div>' +
         '<div class="qhs">💲 ' + T('קיין פרייז (נישטא קיין אומזיסטע מקור)', 'No price (no free source)') + '</div></div></div>' +
-        '<div class="qtwo2"><button type="button" class="qbk2" data-tlhp="' + o.i + '">' + T('מער', 'More') + '</button><button type="button" class="qbk" data-tlhb="' + o.i + '">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + '</button></div></div>'; }).join('');
+        '<div class="qtwo2"><button type="button" class="qbk2" data-tlhp="' + o.i + '">' + T('מער', 'More') + '</button></div></div>'; }).join('');
     if (!L.length) h += '<div class="qnote">' + (r.list.length ? T('קיינס פאסט נישט די פילטערס.', 'Nothing fits the filters.') : T('קיין האטעלן נישט געפונען אויף די מעפ דא.', 'No hotels on the map here.')) + '</div>';
-    h += '<div class="qsrc">' + T('מקור', 'Source') + ': © OpenStreetMap contributors (ODbL). ' + T('נעמען, שטערן און "כשר" ווי מענטשן האבן עס אריינגעשריבן אויף OpenStreetMap; נישטא קיין אומזיסטע מקור פאר האטעל-פרייזן, דערפאר ווייזן מיר נישט קיין פרייז. "בוקט עס פאר מיר" שיקט עס צו טאב; טאב טשעקט די פרייז און פרעגט אייך פאר\'ן בוקן.', 'Names, stars and "kosher" as people entered them on OpenStreetMap. There is no free source of hotel prices, so no prices are shown. "Book it for me" sends it to Tab; Tab checks the price and asks you before booking.') + '</div>';
+    h += '<div class="qsrc">' + T('מקור', 'Source') + ': © OpenStreetMap contributors (ODbL). ' + T('נעמען, שטערן און "כשר" ווי מענטשן האבן עס אריינגעשריבן אויף OpenStreetMap; נישטא קיין אומזיסטע מקור פאר האטעל-פרייזן, דערפאר ווייזן מיר נישט קיין פרייז.', 'Names, stars and "kosher" as people entered them on OpenStreetMap.') + '</div>';
     return h; }
   function hLoad(lat, lon, where) { S.h = { loading: 1 }; redraw(); var B = window.BOXES || {};
     var get = B.nomH ? B.nomH(lat, lon) : Promise.reject(0);
@@ -194,7 +194,7 @@
     if (d.ths) { S.hsort = d.ths; return redraw(); } if (d.thf) { S.hf[d.thf] = !S.hf[d.thf]; return redraw(); }
     if (d.tlhp != null && window.BOXES && BOXES.hotelPage) { close(); BOXES.hotelPage(+d.tlhp); return; }
     if (d.tlhb != null) { var x = S.h && S.h.list[+d.tlhb]; if (!x) return; var f = S.hform || {}, t = x.t || {}, addr = [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city']].filter(Boolean).join(', ');
-      window.open('https://wa.me/12512765320?text=' + encodeURIComponent('שלום טאב! ביטע בוקט פאר מיר: ' + x.n + (addr ? ' (' + addr + ')' : '') + (S.h.where ? ', ' + S.h.where : '') + '. https://www.openstreetmap.org/' + x.id + '\nאריין: ' + (f.d1 || '') + ' · ארויס: ' + (f.d2 || '') + '\n' + S.ppl + ' מענטשן\nטשעקט די ביליגסטע פרייז און פרעגט מיך פאר\'ן בוקן.'), '_blank', 'noopener'); return; }
+      ; return; }
     var a = d.tl; if (!a) return;
     if (a === 'close') { if (history.state && history.state.tl) history.back(); else close(); }
     else if (a === 'tabfl') { S.tab = 'fl'; flights(); } else if (a === 'tabht') { S.tab = 'ht'; if (!S.hform) { var c = J.eng && J.eng.center(); return hotels(c ? c.lat : null, c ? c.lng : null, ''); } drawH(); }

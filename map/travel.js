@@ -324,7 +324,7 @@
       '<div class="xp" data-xp="ht"' + (tab === 'ht' ? '' : ' hidden') + '>' +
         '<label class="xf"><i>📍</i><span><small>' + XT('וואו', 'Where') + '</small><input type="search" id="xhw" dir="auto" enterkeyhint="search" value="' + esc(hf.w || '') + '" placeholder="א שטאט (ליידיג = נעבן מיר)"></span></label>' +
         '<div class="xdt">' + dte('xh1', '📅', XT('אריין', 'Check-in'), hd1) + dte('xh2', '📅', XT('ארויס', 'Check-out'), hd2) + '</div>' +
-        '<button type="button" class="xgo" data-xgo="ht">🔎 זוכן האטעלן</button><div class="xnote">אלעס אין דער אפ · 🛎️ טאב קען אייך בוקן</div></div>' +
+        '<button type="button" class="xgo" data-xgo="ht">🔎 זוכן האטעלן</button><div class="xnote">אלעס אין דער אפ</div></div>' +
       '<div class="xp" data-xp="dr"' + (tab === 'dr' ? '' : ' hidden') + '>' +
         fld('data-hub="dir"', '📍', XT('וואוהין?', 'Where to?'), '', 'זוכט אן ארט — א וועג פון דא אהין') +
         '<button type="button" class="xgo" data-hub="drive">🚗 פארן · נעוויגעישן</button></div></div>';
@@ -332,7 +332,6 @@
     if (rec.length) h += '<div class="xsec">🕘 לעצטע סערטשעס</div><div class="xrec">' + rec.map(function (r, i) { return '<button type="button" data-xrec="' + i + '"><i>' + (r.k === 'fl' ? '✈️' : '🏨') + '</i><span>' + (r.k === 'fl' ? esc(xName(r.o)) + ' ← ' + esc(xName(r.d)) : esc(r.w)) + '</span></button>'; }).join('') + '</div>';
     h += '<div class="xsec">מער פאר די רייזע</div><div class="xcats">' + cat('trip', 'c1', '🗓️', 'רייזע-פלאנער', n ? n + ' סטאפס' : 'סטאפס, טאג און צייט') + cat('dir', 'c2', '🧭', 'א וועג', 'פון דא אהין') +
       cat('ho', 'c3', '🏠', 'הכנסת אורחים', 'די נאענטסטע') + cat('wx', 'c4', '🌤️', 'וועטער', 'די גאנצע וואך') + '</div>';
-    h += '<button type="button" class="xtab" data-itin="1"><i>🗺️</i><span><b>א פולע רייזע-פלאן פון טאב</b><small>וואוהין און ווען — טאב מאכט דעם פלאן</small></span><em>פרעגט טאב</em></button>';
     h += '<div class="xsec">📍 נאענט צו דא</div><div class="near"><div class="nbs nb5">' + Object.keys(PK).map(function (k) { return '<button type="button" class="nb" data-hpk="' + k + '"><span>' + PK[k].i + '</span>' + PK[k].yi + '</button>'; }).join('') + '</div></div>';
     h += J.nearRow(o.lat, o.lon, me ? '' : '');
     h += '<button class="btn light xdist" type="button" data-hub="dist">📏 ווי ווייט (א ראדיוס)</button></div>';

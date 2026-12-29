@@ -59,7 +59,7 @@
       <h3 class="rc-h">${yi() ? 'לויט טאג' : 'By day'}</h3><div class="chips">${days}</div>
       <h3 class="rc-h">${yi() ? 'לויט סעודה / מאלצייט' : 'By meal'}</h3><div class="chips">${meals}</div>
       <div class="rc-two"><button class="rc-big" data-rgo="plan">📅 ${yi() ? 'מאלצייט פלאן (שבת / יום טוב)' : 'Meal plan (Shabbos / Yom Tov)'}</button><button class="rc-big" data-rgo="shop">🛒 ${yi() ? 'שאפינג ליסט' : 'Shopping list'}</button></div>
-      <h3 class="rc-h">⭐ ${yi() ? 'Tab׳ס אויסגעקליבענע' : "Tab's picks"}</h3>${grid(picks)}
+      <h3 class="rc-h">⭐ ${yi() ? 'אויסגעקליבענע' : 'Top picks'}</h3>${grid(picks)}
       <p class="rc-note">${yi() ? 'אלע רעצעפטן זענען כשר: קיין פלייש מיט מילך. ⭐ שטערן קומען נאר פון לייענער וואס האבן עס געמאכט. 🖥️ = בילד געמאכט מיט קאמפיוטער.' : 'All recipes are kosher: never meat with milk. ⭐ ratings come only from readers who made it. 🖥️ = computer-made picture.'}</p></div>`;
   }
   // v367 daily menu (the user Dec 3 11:10 AM): every day its own menu from the recipes we have; Shabbos menu on Fri/Sat
@@ -131,7 +131,7 @@
     C.view.innerHTML = `<div class="rc rc-one${S.get('big', false) ? ' rc-bigtxt' : ''}">
       ${r.img ? `<div class="rc-hero" style="${imgBg(r)}">${gen ? `<i class="rc-genl">🖥️ ${E(yi() ? D.notes.img_generated_label_yi : D.notes.img_generated_label_en)}</i>` : ''}</div>` : ''}
       <h2 class="rc-title">${E(t.title)}</h2>
-      <div class="rc-badges"><b style="background:${k[3]}">${k[0]} ${E(yi() ? k[1] : k[2])}</b>${r.pesach ? `<b class="rc-pes">🍷 ${yi() ? 'כשר פאר פסח' : 'Kosher for Pesach'}${r.gebrokts === false ? (yi() ? ' · נישט געבראקטס' : ' · non-gebrokts') : r.gebrokts ? (yi() ? ' · געבראקטס' : ' · gebrokts') : ''}</b>` : ''}<span>⏱ ${mins(r.time_total_min)}</span><span>${E({ easy: yi() ? '👌 גרינג' : '👌 Easy', medium: yi() ? '👍 מיטל' : '👍 Medium', hard: yi() ? '💪 שווער' : '💪 Hard' }[r.difficulty] || '')}</span>${r.tab_pick ? `<span>⭐ ${yi() ? 'Tab׳ס אויסגעקליבענע' : "Tab's pick"}</span>` : ''}</div>
+      <div class="rc-badges"><b style="background:${k[3]}">${k[0]} ${E(yi() ? k[1] : k[2])}</b>${r.pesach ? `<b class="rc-pes">🍷 ${yi() ? 'כשר פאר פסח' : 'Kosher for Pesach'}${r.gebrokts === false ? (yi() ? ' · נישט געבראקטס' : ' · non-gebrokts') : r.gebrokts ? (yi() ? ' · געבראקטס' : ' · gebrokts') : ''}</b>` : ''}<span>⏱ ${mins(r.time_total_min)}</span><span>${E({ easy: yi() ? '👌 גרינג' : '👌 Easy', medium: yi() ? '👍 מיטל' : '👍 Medium', hard: yi() ? '💪 שווער' : '💪 Hard' }[r.difficulty] || '')}</span>${r.tab_pick ? `<span>⭐ ${yi() ? 'אויסגעקליבן' : 'Top pick'}</span>` : ''}</div>
       <p class="rc-intro">${E(t.intro)}</p>${r.dish && dishOf(r.dish) ? `<p class="rc-dish"><button class="chip" data-rgo="k/${E(r.dish)}">${dishOf(r.dish)[1]} ${E(yi() ? dishOf(r.dish)[2] : dishOf(r.dish)[3])}</button></p>` : ''}
       <div class="rc-acts"><button class="rc-act${isFav(r.id) ? ' on' : ''}" data-rfav="${E(r.id)}">${isFav(r.id) ? '❤️' : '🤍'} ${yi() ? 'פעיווארעט' : 'Favorite'}</button><button class="rc-act" data-cook="${E(r.id)}">👨‍🍳 ${yi() ? 'פרעגט דעם קעכער' : 'Ask the cook'}</button><button class="rc-act" data-addplan="${E(r.id)}">📅 ${yi() ? 'צום פלאן' : 'Add to plan'}</button>${r.audio_en ? `<button class="rc-act" data-listen="${E(r.id)}">🔊 ${yi() ? 'הערן (ענגליש)' : 'Listen'}</button>` : ''}<button class="rc-act${xshop()[r.id] ? ' on' : ''}" data-xshop="${E(r.id)}">🛒 ${xshop()[r.id] ? (yi() ? 'אין ליסט ✓' : 'On the list ✓') : (yi() ? 'צום ליסט' : 'To shopping list')}</button><button class="rc-act" data-big="1">🔠 ${S.get('big', false) ? (yi() ? 'קלענער' : 'Smaller') : (yi() ? 'גרעסער' : 'Bigger')}</button></div>
       <audio id="rcaud" preload="none"></audio>
@@ -233,7 +233,7 @@
     const fs = e.target.closest('[data-fset]'); if (fs) { const [k, v] = fs.dataset.fset.split(':'); S.set(k, v); pSearch(curParts[1] ? decodeURIComponent(curParts[1]) : ''); return; }
     const cq = e.target.closest('[data-cq]'); if (cq) { cookAsk(cq.dataset.cq); return; }
     if (e.target.closest('#rcckgo')) { const i = document.getElementById('rcckq'); if (i && i.value.trim()) { cookAsk(i.value.trim()); i.value = ''; } return; }
-    const cw = e.target.closest('[data-cwa]'); if (cw) { const t = '[' + (yi() ? 'קאכבוך · דער קעכער' : 'Recipe book · the cook') + '] ' + cw.dataset.cwa; window.open('https://wa.me/12512765320?text=' + encodeURIComponent(t), '_blank'); return; }
+    
     const cc = e.target.closest('[data-cclear]'); if (cc) { cookLog.length = 0; S.set('cooklog', []); pCook(curParts[1]); return; }
     const rc = e.target.closest('[data-rec]'); if (rc) { if (rc.dataset.sppl) S.set('ppl_' + rc.dataset.rec, +rc.dataset.sppl); C.go('rec/r/' + rc.dataset.rec); return; }
     const tm = e.target.closest('[data-tm]'); if (tm) { const r = D.by[curParts[1]]; timers.push({ name: (r ? T(r).title.slice(0, 18) : '') + ' · ' + (yi() ? 'שריט ' : 'step ') + tm.dataset.tn, end: Date.now() + tm.dataset.tm * 60000 }); try { (new (window.AudioContext || window.webkitAudioContext)()).resume(); } catch (x) {} drawTimers(); return; }
@@ -284,7 +284,7 @@
     const f = a.facets; const more = f ? (f.dish ? 'k/' + f.dish : f.yt ? (f.yt === 'pesach' ? 'b/pesach' : f.yt === 'general' ? 'b/yomtov' : 'y/' + f.yt) : f.meal ? 'm/' + f.meal : f.day ? 'd/' + f.day : f.kind ? 'b/' + f.kind : '') : '';
     if (more) h += `<button class="ck-more" data-rgo="${more}">${yi() ? 'ווייזט אלע ›' : 'Show all ›'}</button>`;
     if (a.link === 'set') h += `<button class="ck-more" data-rgo="set">⚙️ ${yi() ? 'סעטינגס' : 'Settings'}</button>`;
-    if (a.wa) h += `<button class="ck-wa" data-cwa="${E(m.from || '')}">💬 ${yi() ? 'פרעגט טאב אויף וואטסעפ' : 'Ask Tab on WhatsApp'}</button>`;
+    
     return `<div class="ck-a${a.ai ? ' ck-ai' : ''}">${h}</div>`;
   }
   const SUG = { yi: ['וואס קען איך מאכן מיט הינדל און קארטאפל?', 'א פארעוו דעזערט פאר שבת', 'וואס נעמט מען אנשטאט פוטער?', 'ווי לאנג באקט מען א חלה?', 'טשאלנט פאר 20 מענטשן', 'אידעען פאר ראש השנה', 'א שנעלע נאכטמאל'], en: ['What can I make with chicken and potatoes?', 'A pareve dessert for Shabbos', 'What can I use instead of butter?', 'How long do I bake challah?', 'Cholent for 20 people', 'Ideas for Rosh Hashana', 'A quick supper'] };

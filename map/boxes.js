@@ -4,11 +4,11 @@
 (function () {
   var J = window.JM; if (!J) return;
   var EN = !!window.MAPEN, $ = function (id) { return document.getElementById(id); }, D = './data/';
-  var TAB_WA = 'https://wa.me/12512765320?text=';
+  var TAB_WA = '';
   function T(yi, en) { return EN ? en : yi; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function km(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); var h = x * x + Math.cos(a * r) * Math.cos(c * r) * y * y; return 12742 * Math.asin(Math.sqrt(h)); }
-  function askTab(text) { window.open(TAB_WA + encodeURIComponent(text), '_blank', 'noopener'); }
+  function askTab() {}
   function arr(right) { return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="' + (right ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   function yrs(y) { var a = y[0], b = y[1], s = function (n) { return n > 3760 ? n - 3760 : 3761 - n; }, bce = b <= 3760, mix = a <= 3760 && b > 3760;
     var heb = T('יאר ', 'Year ') + '<bdi dir="ltr">' + a + ' – ' + b + '</bdi>';
@@ -98,7 +98,7 @@
     .then(function (L) { L.forEach(function (x) { x.d = km(lat, lon, x.lat, x.lon); });
       L.sort(function (a, b) { return a.d - b.d; }); HT.list = L; HT.where = where;
       var h = '<span class="cat" style="--c:#7b2cbf">🏨 ' + T('האטעלן', 'Hotels') + '</span><h2>' + L.length + ' ' + T('ערטער צו שלאפן נעבן', 'places to stay near') + ' ' + esc(where || T('דא', 'here')) + '</h2>';
-      h += '<div class="warn">ℹ️ ' + T('אלעס דא אין דער אפ, פון אפן-סטריט-מעפ. קיין פרייזן — דריקט "בוקט עס פאר מיר" און טאב טשעקט די ביליגסטע פרייז און פרעגט אייך פאר\'ן בוקן. כשר\'ע ערטער: 🏠 הכנסת אורחים.', 'All inside the app, from OpenStreetMap. No prices — tap "book it for me" and Tab checks the cheapest price and asks you before booking. Kosher stays: 🏠 Hachnosas Orchim.') + '</div>';
+      h += '<div class="warn">ℹ️ ' + T('אלעס דא אין דער אפ, פון אפן-סטריט-מעפ. קיין פרייזן ווערן נישט געוויזן. כשר\'ע ערטער: 🏠 הכנסת אורחים.', 'All inside the app, from OpenStreetMap. No prices are shown. Kosher stays: 🏠 Hachnosas Orchim.') + '</div>';
       h += L.slice(0, 40).map(function (x, i) { var K = KIND[x.k] || KIND.hotel; return '<button type="button" class="r htr" data-hti="' + i + '"><b dir="auto">' + K[0] + ' ' + esc(x.n) + '</b><small>' + T(K[1], K[2]) + (x.stars ? ' · ' + '⭐'.repeat(Math.min(5, parseInt(x.stars, 10) || 0)) : '') + ' · ' + (x.d < 1 ? Math.round(x.d * 1000) + ' ' + T('מעטער', 'm') : x.d.toFixed(1) + ' ' + T('ק"מ', 'km')) + '</small></button>'; }).join('') || '<div class="empty">' + T('קיין האטעלן נישט געפונען אויף דער מעפ דא.', 'No hotels on the map here.') + '</div>';
       J.sheet(h); if (J.eng && J.eng.setMarks) J.eng.setMarks('ht', L.slice(0, 40).map(function (x, i) { return { lat: x.lat, lon: x.lon, i: '🏨', cls: 'htm', r: i }; }), hotelPage);
     }).catch(function () { J.sheet('<h2>🏨</h2><div class="empty">' + T('די האטעל-ליסט ענטפערט נישט יעצט. פרובירט נאכאמאל אין א מינוט.', 'The hotel list is not answering now. Try again in a minute.') + '</div>'); });
@@ -120,7 +120,7 @@
     if (addr) h += '<div class="row"><span class="k">' + T('אדרעס', 'Address') + '</span><span class="v" dir="auto">' + esc(addr) + '</span></div>';
     if (t.rooms) h += '<div class="row"><span class="k">' + T('צימערן', 'Rooms') + '</span><span class="v">' + esc(t.rooms) + '</span></div>';
     if (t.wheelchair === 'yes') h += '<div class="row"><span class="k">♿</span><span class="v">' + T('מען קען אריין מיט א ווילטשעיר', 'wheelchair access') + '</span></div>';
-    h += '<button type="button" class="btn go" data-htbook="' + i + '">🛎️ ' + T('בוקט עס פאר מיר', 'Book it for me') + '</button>';
+    
     h += '<button type="button" class="btn light" data-htmap="' + i + '" style="margin-top:8px">📍 ' + T('ווייזן אויף דער מעפ', 'Show on the map') + '</button>';
     if (J.nearRow) h += J.nearRow(x.lat, x.lon, x.n);
     h += '<div class="src">' + T('מקור', 'Source') + ': <a href="https://www.openstreetmap.org/' + esc(x.id) + '" target="_blank" rel="noopener">OpenStreetMap ↗</a></div>';
@@ -137,7 +137,7 @@
     b = e.target.closest('[data-htbook]'); if (b) { bookForm(+b.dataset.htbook); return; }
     b = e.target.closest('[data-htmap]'); if (b) { var x = HT.list[+b.dataset.htmap]; if (x) { J.close(); J.eng.fly(x.lon, x.lat, 16.5); } return; }
     b = e.target.closest('[data-itin]'); if (b) { itinForm(); return; } });
-  function itinForm() { var stops = (J.trip && J.trip()) || [], d0 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  function itinForm() { return; var stops = (J.trip && J.trip()) || [], d0 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
     J.sheet('<span class="cat" style="--c:#e8590c">🗺️ ' + T('א פולע טריפ-פלאן פון טאב', 'A full itinerary from Tab') + '</span><h2>' + T('וואו פארט איר?', 'Where are you going?') + '</h2><form id="itf" class="tf">' +
       '<label>' + T('וואוהין', 'Where') + '<input name="w" dir="auto" required value="' + esc(stops.map(function (s) { return s.n; }).filter(Boolean).join(', ')) + '"></label>' +
       '<div class="two"><label>' + T('פון', 'From') + '<input type="date" name="d1" value="' + d0 + '"></label><label>' + T('ביז', 'To') + '<input type="date" name="d2"></label></div>' +
