@@ -594,15 +594,15 @@
     function got(j) {
       if (!alive()) return;
       if (j && j.st === 'done' && j.segs) { draw(j); return; }
-      if (j && j.st === 'err') { say('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.'); return; }
+      if (j && j.st === 'err') { say('דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.'); return; }
       if (j && j.st === 'need') { ask(); return; }
       say(j && j.st === 'sleep' ? '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.' : '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.');
       var dt = Date.now() - t0; setTimeout(poll, j && j.st === 'sleep' ? 30000 : (dt < 300000 ? 4000 : 20000));
     }
-    function fail() { if (!alive()) return; say('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.'); }
+    function fail() { if (!alive()) return; say('דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.'); }
     function ask() { asked++; if (asked > 4) { fail(); return; } fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key, src: src }) }).then(function (r) { return r.json(); }).then(got, fail); }
-    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(got, fail); }
-    if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); ask();
+    function poll() { if (!alive()) return; fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { st: 'need' }; }).then(got, fail); }
+    if (!src.length) { say('נישטא קיין טעקסט.'); return; } say('⏳ …'); poll();
   }
   function ytAuto(op, D, onSize, force) { var b = op.querySelector('.tzm-yb'); if (!b) return; var on = force; try { on = on || localStorage.getItem('kh_tzyt') === '1'; } catch (e) {} if (on) ytOn(b, D, onSize, true); }
   function chips(el, D, clr, onSize) {
@@ -869,16 +869,21 @@
       });
       return out;
     }
+    function askAmud(lk) { // v382: a page with no ready file is asked from the server (it was only ever waited for)
+      var src = lk.map(function (x) { return String(x).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() || '.'; }), jobs = [];
+      for (var o = 0; o < src.length; o += 24) jobs.push((function (off) { return fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: key + '.' + off, src: src.slice(off, off + 24) }) }).then(function (r) { return r.json(); }).then(function (j) { return { off: off, j: j }; }); })(o));
+      return Promise.all(jobs).then(function (all) { var segs = [], n = 0; all.forEach(function (x) { if (x.j && x.j.st === 'done' && x.j.segs) x.j.segs.forEach(function (g) { if (g) { segs[g.it + x.off] = g; n++; } }); }); return n ? { st: 'done', segs: segs } : { st: 'err' }; });
+    }
     function poll(lk) {
       if (!alive()) return;
-      fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      fetch('/yt/' + encodeURIComponent(key) + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : askAmud(lk); }).then(function (j) {
         if (!alive()) return; tries++;
         if (j && j.st === 'done' && j.segs) {
           bodyEl.innerHTML = draw(lk, j);
           try { var nx = window.GemaraDaf && window.GemaraDaf.step(m, daf, amud, 1); if (nx && nx.m === m) fetch('/yt/' + encodeURIComponent(m.replace(/ /g, '_') + '.' + nx.daf + nx.amud) + '.json', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
           return;
         }
-        if (j && j.st === 'err') { bodyEl.innerHTML = '<div class="yt-wait">דער טייטש פאר דעם עמוד איז נישט ארויסגעקומען. די גמרא איז אונטן.</div>' + draw(lk, null); return; }
+        if (j && j.st === 'err') { bodyEl.innerHTML = '<div class="yt-wait">דער טייטש פון דעם עמוד איז נאך נישט גרייט. די גמרא איז אונטן.</div>' + draw(lk, null); return; }
         var sleeping = j && j.st === 'sleep';
         var wait = '<div class="yt-wait">' + (sleeping ? '⏳ מ׳גרייט צו דעם טייטש פון דעם עמוד… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.<br>די גמרא איז אונטן.' :
           '⏳ מ׳גרייט צו דעם טייטש פון דעם עמוד… עס קומט באלד אליין אריין; די גמרא איז אונטן.') + '</div>';
@@ -887,7 +892,7 @@
         setTimeout(function () { poll(lk); }, sleeping ? 30000 : (dt < 240000 ? 5000 : 20000));
       }, function () {
         if (!alive()) return; tries++;
-        bodyEl.innerHTML = '<div class="yt-wait">דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט. די גמרא איז אונטן.</div>' + draw(lk, null);
+        bodyEl.innerHTML = '<div class="yt-wait">דער טייטש איז נאך נישט גרייט. פרובירט שפעטער. די גמרא איז אונטן.</div>' + draw(lk, null);
       });
     }
     lkP.then(function (lk) {
