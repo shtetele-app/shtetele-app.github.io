@@ -3,6 +3,7 @@
 data/music_fresh.json from public YouTube channel RSS feeds (the channel ids are
 already in videos.json 'sources') and the public video listing pages of ahblicklive.com.
 Old items stay as fallback; new ones are merged in (dedupe by id), newest first."""
+import yidstatus
 import json, re, html, time, os, urllib.request, urllib.parse, concurrent.futures as cf, xml.etree.ElementTree as ET, email.utils, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VP = os.path.join(ROOT, 'data', 'videos.json')
@@ -78,6 +79,9 @@ def main():
     got = len(new_yt) + len(new_abl)
     if len(new_yt) < 50:  # feeds mostly unreachable: leave data alone
         print('too few youtube items (%d), not touching data' % len(new_yt)); return
+    ys_sources, ys_items = yidstatus.load()
+    for k, s in ys_sources.items(): S.setdefault(k, {**s, 'shown': 0})
+    new_yt.extend(ys_items)
     # ahblick file
     seen = {x['id']: x for x in A['items']}
     added_a = 0
