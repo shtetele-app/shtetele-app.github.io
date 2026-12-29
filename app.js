@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 383;
+const APPV = 391;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3663,11 +3663,21 @@ const dafRow = (x) => x ? { ...x, T: x.T + ' · ' + srcName('gemara') } : null;
 function shCard(ic, h, sub, row, btn) {
   return `<div class="shcard"><div class="shh"><span class="shic">${ic}</span><span><b>${h}</b>${sub ? `<small>${sub}</small>` : ''}</span></div>${row}${btn || ''}</div>`;
 }
+// v391: R' Eli Stefansky's Daf Yomi shiur (Mercaz Daf Yomi on YouTube) — data/stefansky.json, filled by scripts/stefansky.py
+let stf = null;
+async function loadStf() { if (!stf) { try { stf = await (await fetch('/data/stefansky.json')).json(); } catch (e) {} } return stf; }
+function stfBtns(ref, he) {
+  const v = stf && stf[String(ref || '').replace(/ /g, '_')]; if (!v) return '';
+  const all = [['he', 'דער שיעור (לשון קודש)', 'Full shiur (Hebrew)'], ['en', 'דער שיעור (ענגליש)', 'Full shiur (English)'], ['rhe', 'קורצע חזרה (לשון קודש)', 'Short review (Hebrew)'], ['ren', 'קורצע חזרה (ענגליש)', 'Short review (English)']];
+  if (lang === 'en') all.sort((a, b) => /en$/.test(b[0]) - /en$/.test(a[0]));
+  return all.filter((x) => v[x[0]]).map((x) => `<button class="shgo" style="margin:0 0 8px" data-stf="${esc(v[x[0]])}" data-stft="${esc((he || String(ref).replace(/[._]/g, ' ')) + ' · ' + L("ר' אלי סטפנסקי", "R' Eli Stefansky"))}">▶ ${L(x[1], x[2])}</button>`).join('');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-stf]'); if (b) playVideo({ v: b.dataset.stf, t: b.dataset.stft, T: b.dataset.stft }); });
 async function renderShiurim() {
   setHead(L('שיעורים', 'Shiurim'));
-  if (!data.torah || !zshab || !dafData) {
+  if (!data.torah || !zshab || !dafData || !stf) {
     if (!$('#shbody')) view.innerHTML = '<div class="skel"></div>'.repeat(5);
-    await Promise.all([getApi('torah'), zshab ? 0 : loadZmanim(), dafData ? 0 : loadDaf()]);
+    await Promise.all([getApi('torah'), zshab ? 0 : loadZmanim(), dafData ? 0 : loadDaf(), loadStf()]);
     if (route[0] !== 'c' || route[1] !== 'torah' || route[2]) return;
   }
   const tor = (data.torah && data.torah.items) || [];
@@ -3682,6 +3692,7 @@ async function renderShiurim() {
   } else {
     body = shCard('📜', L('חק לישראל', "Chok L'Yisroel"), td ? (lang === 'en' ? 'Parshas ' + td.en : 'פרשת ' + td.he) + ' · ' + L(CHOKDAYS[td.d], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Thu night', 'Fri'][td.d]) + ' · ' + L("ר' יואל לעבאוויטש", "R' Yoel Lebovits") : '',
         chok ? `<div class="items">${add({ ...chok, T: title(chok) || chok.t })}</div>` : '', `<button class="shgo" data-box="chok">📜 ${L('לערנט דעם היינטיגן חק — טעקסט', "Learn today's Chok — text")} ›</button>`) +
+      (stfBtns(dafData && dafData.url, dafData && dafData.he) ? shCard('🎬', L("ר' אלי סטפנסקי", "R' Eli Stefansky"), L('דף היומי', 'Daf Yomi') + ' · ' + esc((dafData && dafData.he) || ''), '', stfBtns(dafData.url, dafData.he)) : '') +
       shCard('📚', L('גמרא', 'Gemara'), L("ר' אברהם שלמה יאווא זצ״ל — א שיעור אויף יעדן דף", "R' A. S. Yavo zt\"l — a shiur on every daf"), '', `<button class="shgo" data-box="daf">📖 ${L('קלייבט א מסכת און א דף', 'Pick a masechta and a daf')} ›</button>`) + /*ndy*/
       SPK.map((s) => { const its = tor.filter((i) => s[3].includes(i.s)); const l = its[0]; return shCard(s[4], L(s[1], s[2]), l ? esc(ago(l.d)) : '', l ? `<div class="items">${add({ ...l, T: title(l) || l.t })}</div>` : `<div class="empty">${L('לאדט…', 'Loading…')}</div>`, its.length > 1 ? `<button class="shgo" data-spk="${s[0]}">🎧 ${L('אלע שיעורים', 'All shiurim')} (${its.length}) ›</button>` : ''); }).join('');
   }
@@ -3717,7 +3728,7 @@ async function renderDaf() { /*ndy*/
   const pick = gemPick;
   if (!gemText[pick.ref]) view.innerHTML = '<div class="skel"></div>'.repeat(5);
   if (!gemList) { try { const j = await (await fetch('/api/gemara?list=1')).json(); gemList = (j && j.list) || null; } catch (e) { gemList = null; } }
-  const [d] = await Promise.all([loadGemText(pick.ref), loadGem(pick.ref)]);
+  const [d] = await Promise.all([loadGemText(pick.ref), loadGem(pick.ref), loadStf()]);
   if (route[0] !== 'daf' || gemPick !== pick) return;
   const rows = gemRows(pick.ref, pick.he); cur = rows;
   const spk = srcLive('gemara') ? srcName('gemara') : '';
@@ -3727,6 +3738,7 @@ async function renderDaf() { /*ndy*/
   view.innerHTML = `<div class="card" style="text-align:center"><b style="font-size:1.25rem">${L('מסכת ', 'Maseches ')}${esc(lang === 'en' ? String(pick.ref).replace('.', ' ') : pick.he)}</b><br><small>${L('קלייבט א מסכת און א דף', 'Pick a masechta and a daf')}</small></div>
     ${masSel}
     ${spk ? `<div class="sech">🎧 ${esc(spk)} — ${esc(pick.he)}</div>${rows.length ? `<div class="items">${rows.map(rowHTML).join('')}</div>` : `<div class="empty">${L('אויף דעם דף איז נישטא קיין שיעור.', 'No shiur on this daf.')}</div>`}` : ''}
+    ${stfBtns(pick.ref, pick.he) ? `<div class="sech">🎬 ${L("ר' אלי סטפנסקי — דף היומי שיעור", "R' Eli Stefansky — Daf Yomi shiur")}</div>${stfBtns(pick.ref, pick.he)}` : ''}
     ${tzBlock(pick)}
     ${dafPV() !== 't' ? '' : sizeBar('')}
     <div class="heb gem"${dafPV() !== 't' ? ' style="display:none"' : ''}>${d ? amud(d.a, 'ע״א') + amud(d.b, 'ע״ב') : `<div class="empty">${L('📶 קען נישט לאדן דעם דף יעצט. פרובירט נאכאמאל.', '📶 Could not load the daf right now. Try again.')}</div>`}</div>
