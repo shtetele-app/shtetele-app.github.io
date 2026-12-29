@@ -307,6 +307,7 @@ function setHead(t) {
   const home = !t;
   $('#brand').hidden = !home; $('#back').hidden = home; $('#vtitle').hidden = home;
   $('#vtitle').textContent = t || ''; $('#backtxt').textContent = L('צוריק', 'Back');
+  $('#vtitle').classList.toggle('long', (t || '').length > 22);
   document.title = (t ? t + ' · ' : '') + L(APP.yi, APP.en);
 }
 let lastRoute = '';
@@ -603,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 368;
+const APPV = 376;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];

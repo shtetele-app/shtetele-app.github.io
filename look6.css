@@ -67,3 +67,8 @@ body:not(.dark) #view .ab-box{background:var(--p-card)!important;border:1px soli
 body:not(.dark) #view .ab-box :is(b,span,small,i){color:var(--p-ink)!important}
 body:not(.dark) #view .ab-box small{color:var(--p-mute)!important}
 body:not(.dark) #view .ab-box .ic{stroke:var(--p-gold)!important}
+
+/* More-page tiles: the shared pill radius turned these tall tiles into ovals */
+body:not(.dark) #view button.tl-tile.tl-tile { border-radius: 16px !important; }
+/* long two-language titles (Transportation) wrap instead of being cut off */
+body .vtitle.long { font-size: .84rem !important; white-space: normal !important; line-height: 1.25; }
