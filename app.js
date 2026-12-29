@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 391;
+const APPV = 392;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3646,8 +3646,9 @@ const SPK = [['bid', "ר' אלימלך בידערמאן", "R' Elimelech Biderman
 let dafData = store.get('daf', null); let shQ = '';
 async function loadDaf(force) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-  if (!force && dafData && dafData.date === today && dafData.a) return dafData;
-  try { const j = await (await fetch('/api/daf?d=' + today)).json(); if (j.ref) { dafData = { ...j, date: today }; store.set('daf', { ref: j.ref, he: j.he, url: j.url, date: '' + today, a: null }); } } catch (e) {}
+  if (!force && dafData && dafData.date === today) return dafData;
+  // v392: today's daf comes from Hebcal (the old static /api/daf answer was one frozen day)
+  try { const t = await dafToday(); if (t) { const ref = t.en.replace('Berachot', 'Berakhot').replace(/^Baba /, 'Bava ').replace('Gitin', 'Gittin').replace('Bechorot', 'Bekhorot').replace('Arachin', 'Arakhin').replace(/Rosh Hashana\b/, 'Rosh Hashanah').replace('Nidah', 'Niddah'); const he = t.he.replace(' דף ', ' '); const url = ref.replace(/ (\d+)$/, '.$1'); dafData = { ref, he, url, date: today }; store.set('daf', { ref, he, url, date: '' + today, a: null }); } } catch (e) {}
   return dafData;
 }
 // the Gemara: ONE speaker (GEMARA_SHIUR in _worker.js) — today: R' Avrohom Shlomo Yavo zt"l, his shiur on every daf (Kol Halashon)
