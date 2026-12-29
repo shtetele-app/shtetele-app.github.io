@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 380;
+const APPV = 381;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3624,9 +3624,9 @@ async function sidYtRun(heb, gid, partOne) {
     try {
       const r = await fetch('https://shtetele-ask.sechel-ai.workers.dev/yt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'sid.' + gid + '.' + (partOne != null ? partOne : 'all') + '.' + i, src: chunk.map((j) => j.t) }) });
       const a = await r.json();
-      if (a && a.st === 'done' && a.segs) { a.segs.forEach((sg) => { if (sg && chunk[sg.it]) chunk[sg.it].d.textContent = sg.p; }); chunk.forEach((j, k2) => { if (!a.segs.some((sg) => sg && sg.it === k2)) j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד.', 'The translation is still being made — it is coming soon.'); }); }
-      else chunk.forEach((j) => { j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.', 'The translation is still being made — it is coming soon. Try again in a minute.'); });
-    } catch (e) { chunk.forEach((j) => { j.d.textContent = L('דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.', 'The translation is still being made — it is coming soon. Try again in a minute.'); }); }
+      if (a && a.st === 'done' && a.segs) { a.segs.forEach((sg) => { if (sg && chunk[sg.it]) chunk[sg.it].d.textContent = sg.p; }); chunk.forEach((j, k2) => { if (!a.segs.some((sg) => sg && sg.it === k2)) j.d.textContent = L('דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.', 'The translation is not ready yet. Try later.'); }); }
+      else chunk.forEach((j) => { j.d.textContent = L('דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.', 'The translation is not ready yet. Try later.'); });
+    } catch (e) { chunk.forEach((j) => { j.d.textContent = L('דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.', 'The translation is not ready yet. Try later.'); }); }
   }
   heb.appendChild(nt);
 }

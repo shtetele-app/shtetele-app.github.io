@@ -1,7 +1,7 @@
 name: taytsh
 on:
   schedule:
-    - cron: '17 23 * * *'
+    - cron: '20 0 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +20,7 @@ jobs:
       - name: make taytsh
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 scripts/yt_make.py --max-requests 6 --max-minutes 25
+        run: python3 scripts/yt_make.py --max-requests 12 --max-minutes 25
       - name: commit
         run: |
           git config user.name "shtetele-app"

@@ -252,46 +252,7 @@ def main():
             elif r == -1: fails += 1
     except Exception as e:
         print('daf yomi lookup failed:', str(e)[:100])
-    # 2) SA OC simanim
-    while used < max_req and sa_next <= 697 and not give_up():
-        try:
-            r = gen_siman('Shulchan Arukh, Orach Chayim', 'SA_OC', sa_next)
-        except Exception as e:
-            # fetch error: keep sa_next so the next run retries this siman
-            print('  siman err SA_OC %d: %s' % (sa_next, str(e)[:80])); fails += 1; break
-        if r == -1:
-            fails += 1
-            sf = state.get('sa_fails', 0) + 1
-            if sf >= 3:
-                # same siman failed 3 runs in a row: skip it (listed for review)
-                # rather than block every future run on it
-                print('  skipping SA_OC %d after %d failed runs' % (sa_next, sf))
-                state.setdefault('skipped_sa', []).append(sa_next)
-                sa_next += 1; sf = 0
-            state['sa_fails'] = sf
-        else:
-            state['sa_fails'] = 0
-            sa_next += 1
-            if r: used += 1; fails = 0; time.sleep(2)
-    # 3) Tur OC simanim
-    while used < max_req and tur_next <= 697 and not give_up():
-        try:
-            r = gen_siman('Tur, Orach Chayim', 'TUR_OC', tur_next)
-        except Exception as e:
-            print('  siman err TUR_OC %d: %s' % (tur_next, str(e)[:80])); fails += 1; break
-        if r == -1:
-            fails += 1
-            tf = state.get('tur_fails', 0) + 1
-            if tf >= 3:
-                print('  skipping TUR_OC %d after %d failed runs' % (tur_next, tf))
-                state.setdefault('skipped_tur', []).append(tur_next)
-                tur_next += 1; tf = 0
-            state['tur_fails'] = tf
-        else:
-            state['tur_fails'] = 0
-            tur_next += 1
-            if r: used += 1; fails = 0; time.sleep(2)
-    # 4) siddur tefillos, most-read first (v360: the user Dec 3 9:03 AM)
+    # 2) siddur tefillos first (2026-12-29: none were made yet), most-read first (v360: the user Dec 3 9:03 AM)
     sid = state.get('sid', {'g': 0, 'p': 0})
     while used < max_req and sid['g'] < len(SIDDUR_ORDER) and not give_up():
         gid = SIDDUR_ORDER[sid['g']]
@@ -323,6 +284,45 @@ def main():
         nparts = len((json.load(open(pth)).get('parts') or [])) if os.path.exists(pth) else 0
         if sid['p'] >= nparts:
             sid = {'g': sid['g'] + 1, 'p': 0}
+    # 3) SA OC simanim
+    while used < max_req and sa_next <= 697 and not give_up():
+        try:
+            r = gen_siman('Shulchan Arukh, Orach Chayim', 'SA_OC', sa_next)
+        except Exception as e:
+            # fetch error: keep sa_next so the next run retries this siman
+            print('  siman err SA_OC %d: %s' % (sa_next, str(e)[:80])); fails += 1; break
+        if r == -1:
+            fails += 1
+            sf = state.get('sa_fails', 0) + 1
+            if sf >= 3:
+                # same siman failed 3 runs in a row: skip it (listed for review)
+                # rather than block every future run on it
+                print('  skipping SA_OC %d after %d failed runs' % (sa_next, sf))
+                state.setdefault('skipped_sa', []).append(sa_next)
+                sa_next += 1; sf = 0
+            state['sa_fails'] = sf
+        else:
+            state['sa_fails'] = 0
+            sa_next += 1
+            if r: used += 1; fails = 0; time.sleep(2)
+    # 4) Tur OC simanim
+    while used < max_req and tur_next <= 697 and not give_up():
+        try:
+            r = gen_siman('Tur, Orach Chayim', 'TUR_OC', tur_next)
+        except Exception as e:
+            print('  siman err TUR_OC %d: %s' % (tur_next, str(e)[:80])); fails += 1; break
+        if r == -1:
+            fails += 1
+            tf = state.get('tur_fails', 0) + 1
+            if tf >= 3:
+                print('  skipping TUR_OC %d after %d failed runs' % (tur_next, tf))
+                state.setdefault('skipped_tur', []).append(tur_next)
+                tur_next += 1; tf = 0
+            state['tur_fails'] = tf
+        else:
+            state['tur_fails'] = 0
+            tur_next += 1
+            if r: used += 1; fails = 0; time.sleep(2)
     state.update({'sa_oc': sa_next, 'tur_oc': tur_next, 'sid': sid})
     json.dump(state, open(STATE, 'w'))
     why = 'time budget' if time_up() else ('early stop after failures' if fails >= 2 else 'work done')
