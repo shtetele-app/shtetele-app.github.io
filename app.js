@@ -132,7 +132,7 @@ const YIDW = /(^|[\s"'(])(און|פון|דער|דאס|איז|מיט|אויף|ו�
 // v5: Yiddish translations of English/world news, made on our side (data/news_yi.json)
 let YTR = {}; let YTRX = {}; let YTB = {}; let YNOB = new Set(); let newsYi = null;
 async function loadNewsYi() {
-  try { const r = await fetch('/data/news_yi.json?t=' + Math.floor(Date.now() / 300e3)); if (!r.ok) return; const j = await r.json(); newsYi = j; (j.items || []).forEach((x) => { if (x.nobody) YNOB.add(x.u); if (x.u && x.b) YTB[x.u] = x.b; if (x.u && x.t) { YTR[x.u] = x.t; if (x.x) YTRX[x.u] = x.x; } (x.also || []).forEach((o) => { if (o.u && x.t) YTR[o.u] = x.t; }); }); } catch (e) {}
+  try { const r = await fetch('/data/news_yi.json?t=' + Math.floor(Date.now() / 300e3)); if (!r.ok) return; const j = await r.json(); j.items = (j.items || []).filter((x) => Date.now() - (x.d || 0) < 3 * 86400e3); newsYi = j; (j.items || []).forEach((x) => { if (x.nobody) YNOB.add(x.u); if (x.u && x.b) YTB[x.u] = x.b; if (x.u && x.t) { YTR[x.u] = x.t; if (x.x) YTRX[x.u] = x.x; } (x.also || []).forEach((o) => { if (o.u && x.t) YTR[o.u] = x.t; }); }); } catch (e) {}
 }
 // v298fb (the user Nov 9 5:51 PM "a lot of empty boxes in אינטערעסאנט"): channels with English titles that mark their Yiddish episodes — use the channel's own Yiddish words
 function mixYi(i) {

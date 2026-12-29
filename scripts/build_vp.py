@@ -107,6 +107,8 @@ def main():
         for r in [r for r in res if r.startswith('fail')][:4]: print(r)
         return
     todo = [p for p in people if mode != 'full' or not os.path.exists(path(p['k']))]
+    if mode == 'fresh':  # runs every 15 minutes: a quarter of the creators each time, so each is checked hourly
+        todo = todo[int(time.time() // 900) % 4::4]
     def run(p):
         if time.time() > stop: return 'later'
         try: full(p); return 'ok'

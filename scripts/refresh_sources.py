@@ -77,6 +77,31 @@ def one(s):
     os.replace(path + '.tmp', path)
     return s['k'], 'new' if new else 'edited'
 
+def latest():
+    """api/music/latest: newest releases from the vetted music sources already in the site."""
+    path = os.path.join(rc.ROOT, 'api', 'music', 'latest')
+    old = json.load(open(path))
+    reg = json.load(open(os.path.join(rc.ROOT, 'api', 'sources')))['sources']
+    def items(keys):
+        for k in keys:
+            try: yield from json.load(open(os.path.join(S, k))).get('items') or []
+            except Exception: pass
+    yt = list(items(s['k'] for s in reg if s['k'].startswith('mus_') and s.get('type') == 'yt'))
+    y24 = list(items(s['k'] for s in reg if s['k'].startswith('y24x')))
+    album = re.compile(r'album|אלבום', re.I)
+    now = time.time() * 1000 + 3600e3
+    def top(pool, n):
+        seen = {}
+        for i in sorted(pool, key=lambda x: -(x.get('d') or 0)):
+            if (i.get('d') or 0) <= now: seen.setdefault(i.get('v') or ident(i), i)
+        return list(seen.values())[:n]
+    new = {'videos': top([i for i in yt if not album.search(i.get('t', '')) and not i.get('sh')] + old.get('videos', []), 12),
+           'albums': top([i for i in yt if album.search(i.get('t', ''))] + old.get('albums', []), 6),
+           'singles': top(y24 + old.get('singles', []), 12)}
+    if any(new[k] != old.get(k) for k in new):
+        old.update(new); old['updated'] = int(time.time() * 1000)
+        json.dump(old, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
+
 def main():
     reg = [s for s in json.load(open(os.path.join(rc.ROOT, 'api', 'sources')))['sources'] if s.get('type') in FETCH]
     with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(one, reg))
@@ -85,6 +110,7 @@ def main():
     print('sources', len(res), count)
     print('failed:', ','.join(k for k, r in res if r == 'failed') or '-')
     print('empty:', ','.join(k for k, r in res if r == 'empty') or '-')
+    latest()
 
 if __name__ == '__main__':
     main()
