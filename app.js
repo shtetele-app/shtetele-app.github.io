@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 378;
+const APPV = 379;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -1899,7 +1899,7 @@ async function renderNewsBox(sub) {
     if (!homeHide.has('hub:ru')) out.push(tile('roundup', '🗞️', 'נייעס איבערבליק', 'News Roundup', `<span id="rutbadge">${ruBadge()}</span>`, G.ru));
     const RD = RUX.day; const RW = RUX.week;
     out.push(tile('rday', '📅', 'היינטיגע נייעס', "Today's news", RD ? (RD.story ? L('די הויפט נייעס · ', 'The main news · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) : RD.digest ? L('סך הכל · ', 'Summary · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) + ' · ' + (RD.n || (RD.items_yi || []).length) : (RD.n || (RD.items_yi || []).length) + ' ' + L('נייעס', 'stories')) : L('סך הכל פון טאג', 'the day in summary'), 'linear-gradient(135deg,#2a8a9a,#174a63)'));
-    out.push(tile('rweek', '🗓️', "די וואך'ס נייעס", "This week's news", RW ? (RW.story ? L('די הויפט נייעס פון די וואך', "The week's main news") : RW.digest ? L('סך הכל פון די וואך · ', 'Week summary · ') + RW.n : RW.n + ' ' + L('נייעס', 'stories')) : L('סך הכל פון די וואך', 'the week in summary'), 'linear-gradient(135deg,#3a5ab0,#1d2763)'));
+    out.push(tile('rweek', '🗓️', "די וואך'ס נייעס", "This week's news", RW ? (RW.story ? L('די הויפט נייעס פון די וואך', "The week's main news") : RW.digest ? L('סך הכל פון די וואך · ', 'Week summary · ') + (RW.n || (RW.items_yi || []).length) : (RW.n || (RW.items_yi || []).length) + ' ' + L('נייעס', 'stories')) : L('סך הכל פון די וואך', 'the week in summary'), 'linear-gradient(135deg,#3a5ab0,#1d2763)'));
     if (lang !== 'en') { // v146 (the user 8:03 AM): ours first, then all stations, then Kol Mevaser last; English mode = only our own tiles
     out.push(tile('read', '🗂️', 'אלע נייעס', 'All news', (D.read || []).length + ' ' + L('נייעס · אלע סטעישנס', 'stories · all stations'), G.all));
     // v172 (the user 4:04 PM): no Ivelt tile — Ivelt is only a source (its news goes into the main list and the roundup in our own words; never linked)
@@ -1915,7 +1915,7 @@ async function renderNewsBox(sub) {
     }
     nbList = []; nbTop = [];
     NF = nfStories(); const nfh = nfHTML(NF); try { store.set('nfseen', Date.now()); } catch (e) {}
-    const html = `<div class="nbx nbx4 nbx5">${eliNewsHTML()}<div id="nfwrap">${nfh}</div><div class="nf-sh" dir="${lang === 'en' ? 'ltr' : 'rtl'}"><b>${L('קאטעגאריעס', 'Sections')}</b></div><div class="nb4-g">${out.join('')}</div></div>`;
+    const html = `<div class="nbx nbx4 nbx5">${eliNewsHTML()}<div id="nfwrap">${nfh}</div><div class="nf-sh" dir="${lang === 'en' ? 'ltr' : 'rtl'}"><b>${L('קאטעגאריעס', 'Sections')}</b></div><div class="nb4-g">${out.join('')}</div><a class="pbtn wide" href="https://yidstatus.com/" target="_blank" rel="noopener" style="display:block;text-align:center;margin:12px 0;text-decoration:none">${L('נאך ווידעאס און נייעס ביי YidStatus ›', 'More videos and news on YidStatus ›')}</a></div>`;
     if (html !== nfHTMLlast || !view.querySelector('.nbx5')) { const y = window.scrollY; view.innerHTML = html; nfHTMLlast = html; if (y) window.scrollTo(0, y); } // v180: no flash when the same page is drawn again as data lands
     if (!RU) ruLoad().then(() => { if (route[0] === 'b' && route[1] === 'news' && !route[2] && RU) renderNewsBox(''); });
     else ruLoad().then(() => { const e = document.getElementById('rutbadge'); if (e) e.textContent = ruBadge(); });
