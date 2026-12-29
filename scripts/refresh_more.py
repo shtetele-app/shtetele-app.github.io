@@ -85,7 +85,7 @@ SN_YI = {'ywn': 'ישיבה וועלט נייעס', 'vin': 'וואס איז ני
 
 
 # ---------------- news_media ----------------
-NM_SRCS = {'yt_vin', 'yt_ji', 'yt_hamodia', 'yt_monsey', 'yt_jdn', 'yt_lkwd',
+NM_SRCS = {'yt_vin', 'yt_ji', 'yt_hamodia', 'yt_monsey', 'yt_jdn', 'yt_lkwd', 'yt_klallive',
            'abl_news', 'abl_reb', 'onedge'}
 
 
