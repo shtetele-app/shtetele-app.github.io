@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 379;
+const APPV = 380;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -2101,7 +2101,7 @@ async function storyHTML(i) {
 function mediaHTML(i, a) {
   const ok = showImg && SRC(i.s).img !== false;
   const v = (a.vids || []).map((x, n) => x.k === 'mp4'
-    ? `<div class="mvid"><video controls playsinline preload="metadata" ${ok && (x.po || i.im) ? `poster="${esc(x.po || i.im)}"` : ''} src="${esc(x.u)}"></video><button class="mbig" data-mvid="${n}">⛶ ${L('גרויס', 'Big')}</button></div>`
+    ? `<div class="mvid"><video controls playsinline preload="metadata" ${ok && (x.po || i.im) ? `poster="${esc(x.po || i.im)}"` : ''} src="${esc(y24Src(x.u))}"></video><button class="mbig" data-mvid="${n}">⛶ ${L('גרויס', 'Big')}</button></div>`
     : `<button class="mvid yt" data-ytv="${esc(x.u)}"><img src="https://i.ytimg.com/vi/${esc(x.u)}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="mplay">▶</span></button>`).join('');
   const hero = ok && i.im ? `<img class="hero" src="${esc(i.im)}" alt="" onerror="this.remove()">` : '';
   const more = (a.pics || []).filter((p) => !LOGO_RE.test(p) && p !== OGIMG[i.u]).map((p) => `<img src="${esc(p)}" alt="" loading="lazy" onerror="this.remove()">`).join('');
@@ -2888,6 +2888,8 @@ $('#vspeeds').addEventListener('click', (e) => {
 function bigPlayer() { const p = $('#player'); p.classList.remove('mini'); document.body.classList.remove('hasmini'); document.body.classList.add('noscroll'); if (!history.state || !history.state.player) history.pushState({ player: 1 }, '', location.href); }
 function miniPlayer() { $('#player').classList.add('mini'); document.body.classList.add('hasmini'); document.body.classList.remove('noscroll'); }
 function vErr(msg) { let d = $('#pframe .verr'); if (!d) { d = document.createElement('div'); d.className = 'verr'; $('#pframe').appendChild(d); } d.innerHTML = msg; d.hidden = !msg; }
+// Yiddish24 video files play through our worker (their CDN only answers with their own Referer)
+function y24Src(u) { return /^https:\/\/videos\.yiddish24\.com\/[\w-]+\.mp4$/i.test(u || '') ? 'https://shtetele-ask.sechel-ai.workers.dev/y24-video?u=' + encodeURIComponent(u) : u; }
 async function playVideo(i, vq) {
   vQ = Array.isArray(vq) ? vq.filter(Boolean) : []; /*v252n*/ if (hearing) stopHear(); aud.pause();
   vNow = i; twin = null; $('#vaudio').hidden = true; vErr('');
@@ -2896,7 +2898,7 @@ async function playVideo(i, vq) {
   if (i.vu) {
     $('#pframe').classList.add('native');
     if (yt && yt.stopVideo) yt.stopVideo();
-    hv.src = i.vu; hv.playbackRate = vspeed; hv.play().catch(() => {});
+    hv.src = y24Src(i.vu); hv.playbackRate = vspeed; hv.play().catch(() => {});
     if (i.a) { twin = { s: i.s, t: i.T || i.t, a: i.a }; $('#vaudio').hidden = false; }
     mediaMeta(i.T || i.t, srcName(i.s)); vidMS(); /*v292pip*/
     return;
@@ -3001,9 +3003,9 @@ $('#vaudio').addEventListener('click', () => {
 });
 hv.addEventListener('ended', () => vNext()); /*v252n*/
 hv.addEventListener('error', () => { if (!hv.getAttribute('src')) return;
-  // yiddish24 does not let its video files play on other sites: offer its own page for the video instead
-  const pg = vNow && /^https:\/\/(www\.)?yiddish24\.com\//.test(vNow.u || '') ? vNow.u : /videos\.yiddish24\.com\/(\d+)-(\d+)\.mp4/.test(hv.getAttribute('src')) ? 'https://www.yiddish24.com/' : '';
-  vErr(pg ? `${L('דער ווידעא שפילט נאר ביי יידיש24.', 'This video plays only on Yiddish24.')}<br><a class="pbtn" href="${esc(pg)}" target="_blank" rel="noopener">${L('קוקט ביי יידיש24 ›', 'Watch on Yiddish24 ›')}</a>` : L('⚠ דער ווידעא קען יעצט נישט שפילן. פרובירט שפעטער.', '⚠ This video cannot play right now. Try later.')); });
+  // a yiddish24 video that fails here still has its own page
+  const pg = vNow && /^https:\/\/(www\.)?yiddish24\.com\//.test(vNow.u || '') ? vNow.u : /videos\.yiddish24\.com/.test(decodeURIComponent(hv.getAttribute('src'))) ? 'https://www.yiddish24.com/' : '';
+  vErr(pg ? `${L('⚠ דער ווידעא שפילט יעצט נישט דא.', '⚠ This video is not playing here right now.')}<br><a class="pbtn" href="${esc(pg)}" target="_blank" rel="noopener">${L('קוקט ביי יידיש24 ›', 'Watch on Yiddish24 ›')}</a>` : L('⚠ דער ווידעא קען יעצט נישט שפילן. פרובירט שפעטער.', '⚠ This video cannot play right now. Try later.')); });
 
 // ---------- places: where I am now, the Jewish areas, or any place in the world (search) — one choice for zmanim AND weather ----------
 const PLACES = [ /*v336ar: every Jewish area (dev_areas/AREAS.md); the first 24 stay first (weather list)*/
