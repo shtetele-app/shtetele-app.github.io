@@ -36,7 +36,7 @@
   (function () { var s = document.createElement('style'); s.id = 'yta-css'; s.textContent = CSS; document.head.appendChild(s); })();
 
   var W = { yi: { wait: '⏳ מ׳גרייט צו דעם טייטש… עס קומט באלד אליין אריין.', sleep: '⏳ מ׳גרייט צו דעם טייטש… עס קען נעמען א שטיקל צייט; עס קומט אליין אריין.',
-      err: 'דער טייטש פאר דעם איז נישט געראטן.', fail: 'דער טייטש ווערט נאך געטייטשט — עס קומט באלד. פרובירט ווידער אין אַ מינוט.', none: 'נישטא קיין טעקסט.', note: '🤖 געטייטשט מיט קאמפיוטער — נישט קיין הסכמה.' },
+      err: 'דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.', fail: 'דער טייטש איז נאך נישט גרייט. פרובירט שפעטער.', none: 'נישטא קיין טעקסט.', note: '🤖 געטייטשט מיט קאמפיוטער — נישט קיין הסכמה.' },
     en: { wait: '⏳ Translating into English… (about a minute, only the first time)', sleep: '😴 The translation cannot be made right now (the translating computer is resting). It keeps trying by itself.',
       err: 'The translation of this did not work.', fail: 'The Yiddish translation is not available right now.', none: 'No text.', note: '🤖 Machine translation — not reviewed.' } };
 
