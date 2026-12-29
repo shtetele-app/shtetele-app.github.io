@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 377;
+const APPV = 378;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -1898,7 +1898,7 @@ async function renderNewsBox(sub) {
     const ruN = ((RU && RU.items_yi) || []).length;
     if (!homeHide.has('hub:ru')) out.push(tile('roundup', '🗞️', 'נייעס איבערבליק', 'News Roundup', `<span id="rutbadge">${ruBadge()}</span>`, G.ru));
     const RD = RUX.day; const RW = RUX.week;
-    out.push(tile('rday', '📅', 'היינטיגע נייעס', "Today's news", RD ? (RD.story ? L('די הויפט נייעס · ', 'The main news · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) : RD.digest ? L('סך הכל · ', 'Summary · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) + ' · ' + RD.n : RD.n + ' ' + L('נייעס', 'stories')) : L('סך הכל פון טאג', 'the day in summary'), 'linear-gradient(135deg,#2a8a9a,#174a63)'));
+    out.push(tile('rday', '📅', 'היינטיגע נייעס', "Today's news", RD ? (RD.story ? L('די הויפט נייעס · ', 'The main news · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) : RD.digest ? L('סך הכל · ', 'Summary · ') + kmDayWord(Date.parse(String(RD.span).split('/').pop() + 'T12:00:00-05:00')) + ' · ' + (RD.n || (RD.items_yi || []).length) : (RD.n || (RD.items_yi || []).length) + ' ' + L('נייעס', 'stories')) : L('סך הכל פון טאג', 'the day in summary'), 'linear-gradient(135deg,#2a8a9a,#174a63)'));
     out.push(tile('rweek', '🗓️', "די וואך'ס נייעס", "This week's news", RW ? (RW.story ? L('די הויפט נייעס פון די וואך', "The week's main news") : RW.digest ? L('סך הכל פון די וואך · ', 'Week summary · ') + RW.n : RW.n + ' ' + L('נייעס', 'stories')) : L('סך הכל פון די וואך', 'the week in summary'), 'linear-gradient(135deg,#3a5ab0,#1d2763)'));
     if (lang !== 'en') { // v146 (the user 8:03 AM): ours first, then all stations, then Kol Mevaser last; English mode = only our own tiles
     out.push(tile('read', '🗂️', 'אלע נייעס', 'All news', (D.read || []).length + ' ' + L('נייעס · אלע סטעישנס', 'stories · all stations'), G.all));
@@ -2324,7 +2324,7 @@ async function renderPdf() {
   setHead(srcName(i.s) || L('צייטונג', 'Paper'));
   view.innerHTML = `<div class="pdfbar"><b dir="auto">${esc(i.T || i.t)}</b><span class="seg"><button data-pz="-1">−</button><button data-pz="1">+</button></span></div><div id="pdfpages"><div class="skel"></div><div class="skel"></div></div>`;
   try {
-    const lib = await loadPdfJs(); const doc = await lib.getDocument({ url: '/api/pdf?u=' + encodeURIComponent(i.pdf || i.u) }).promise;
+    const lib = await loadPdfJs(); const doc = await lib.getDocument({ url: 'https://shtetele-ask.sechel-ai.workers.dev/pdf?u=' + encodeURIComponent(i.pdf || i.u) }).promise;
     if (route[0] !== 'pdf') return;
     const box = $('#pdfpages'); box.innerHTML = Array.from({ length: doc.numPages }, (_, n) => `<div class="pdfpg" data-pg="${n + 1}"><span class="pgno">${n + 1}</span></div>`).join('');
     const draw = async (el) => { if (el.dataset.done === String(pdfZoom)) return; el.dataset.done = String(pdfZoom); const pg = await doc.getPage(+el.dataset.pg); const w = box.clientWidth * pdfZoom; const vp0 = pg.getViewport({ scale: 1 }); const sc = (w / vp0.width) * Math.min(2, window.devicePixelRatio || 1); const vp = pg.getViewport({ scale: sc }); const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; cv.style.width = w + 'px'; await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; el.querySelectorAll('canvas').forEach((c) => c.remove()); el.appendChild(cv); el.style.minHeight = ''; };
@@ -3000,7 +3000,10 @@ $('#vaudio').addEventListener('click', () => {
   toast(L('🎧 נאר הערן — שפילט ווייטער אויך מיט א פארמאכטע סקרין', '🎧 Audio only — keeps playing with the screen off'));
 });
 hv.addEventListener('ended', () => vNext()); /*v252n*/
-hv.addEventListener('error', () => { if (hv.getAttribute('src')) vErr(L('⚠ דער ווידעא קען יעצט נישט שפילן. פרובירט שפעטער.', '⚠ This video cannot play right now. Try later.')); });
+hv.addEventListener('error', () => { if (!hv.getAttribute('src')) return;
+  // yiddish24 does not let its video files play on other sites: offer its own page for the video instead
+  const pg = vNow && /^https:\/\/(www\.)?yiddish24\.com\//.test(vNow.u || '') ? vNow.u : /videos\.yiddish24\.com\/(\d+)-(\d+)\.mp4/.test(hv.getAttribute('src')) ? 'https://www.yiddish24.com/' : '';
+  vErr(pg ? `${L('דער ווידעא שפילט נאר ביי יידיש24.', 'This video plays only on Yiddish24.')}<br><a class="pbtn" href="${esc(pg)}" target="_blank" rel="noopener">${L('קוקט ביי יידיש24 ›', 'Watch on Yiddish24 ›')}</a>` : L('⚠ דער ווידעא קען יעצט נישט שפילן. פרובירט שפעטער.', '⚠ This video cannot play right now. Try later.')); });
 
 // ---------- places: where I am now, the Jewish areas, or any place in the world (search) — one choice for zmanim AND weather ----------
 const PLACES = [ /*v336ar: every Jewish area (dev_areas/AREAS.md); the first 24 stay first (weather list)*/
