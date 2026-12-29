@@ -341,6 +341,11 @@
     const partEls = (h) => { const out = [h]; let e = h.nextElementSibling; while (e && e.tagName !== 'H2') { out.push(e); e = e.nextElementSibling; } return out; };
     if (!rs.length) { // nothing is read today -> the Torah reading part is not shown at all (weekday siddur only; Shabbos/RC always read)
       if (gid === 'shachris' && j && j.days) hs.forEach((h) => partEls(h).forEach((e) => { e.classList.remove('sd-on'); e.classList.add('sd-off'); e.dataset.sdc = 'קריאת התורה'; }));
+      /*v394: a page that is only the Torah reading would be blank: say why, with the show button */
+      if (gid === 'shachris' && !heb.querySelector('.sdnot') && ![...heb.children].some((e) => e.tagName !== 'H2' && e.offsetParent !== null && e.textContent.trim())) {
+        let en = false; try { en = /en/.test(localStorage.getItem('kh_lang') || ''); } catch (x) {}
+        heb.insertAdjacentHTML('beforeend', `<div class="sdnot">⛔ ${en ? 'This is not said today.' : 'דאס זאגט מען נישט היינט.'}<button class="sdshow">${en ? 'Show it anyway' : 'ווייזט סיי ווי'}</button></div>`);
+      }
       return;
     }
     const h = hs[hs.length - 1]; const els = partEls(h);

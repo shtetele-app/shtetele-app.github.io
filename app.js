@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 393;
+const APPV = 394;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -3607,7 +3607,7 @@ async function sidYtRun(heb, gid, partOne) {
   let part = partOne; const jobs = [];
   [...heb.children].forEach((el) => {
     if (el.tagName === 'H2') { if (partOne == null) { const m = /^sp(\d+)$/.exec(el.id); if (m) part = +m[1]; } return; } // v360fix: on the one-part page the h2 is always sp0
-    if (el.dataset.k === undefined || part == null || part < 0 || el.classList.contains('sd-off')) return;
+    if (el.dataset.k === undefined || part == null || part < 0 || (el.classList.contains('sd-off') && !heb.classList.contains('sdall'))) return; /*v394*/
     const t = (el.textContent || '').replace(/[\u0591-\u05C7]/g, '').replace(/\s+/g, ' ').trim();
     if (t.length < 3 || !/[\u0590-\u05FF]/.test(t)) return;
     jobs.push({ el, key: 'sid.' + gid + '.' + part + '.' + el.dataset.k, t });
