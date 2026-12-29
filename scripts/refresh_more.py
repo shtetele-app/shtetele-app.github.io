@@ -6,6 +6,7 @@
   data/bul_paper.json      - bulletin read-along cards from data/km_text.json
 """
 import json, os, re, time, urllib.request, urllib.error, urllib.parse, datetime
+import llm_gate
 
 from contextlib import nullcontext
 import shared_news
@@ -13,10 +14,9 @@ import shared_news
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; shtetele-bot)'}
 KEY = os.environ.get('OPENROUTER_API_KEY', '').strip()
 MODELS = [
-    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'google/gemma-4-31b-it:free',
+    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'google/gemma-4-26b-a4b-it:free',
-    'nvidia/nemotron-3.5-super-vl:free',
 ]
 NOW_MS = int(time.time() * 1000)
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -42,7 +42,7 @@ def llm(system, items, parser, tries=2, strict=False):
     body = {'max_tokens': 8192, 'temperature': 0.2,
             'messages': [{'role': 'system', 'content': system},
                          {'role': 'user', 'content': payload}]}
-    for attempt in range(tries * len(MODELS)):
+    for attempt in range(min(2, tries * len(MODELS))):
         if time.time() - _T0 > 200:
             print('  llm budget spent, skipping')
             return None
@@ -62,7 +62,7 @@ def llm(system, items, parser, tries=2, strict=False):
             m = re.search(r'\[.*\]', content, flags=re.S)
             return parser(json.loads(m.group(0)), len(items))
         except urllib.error.HTTPError as e:
-            print('  llm %s HTTP %s' % (model, e.code))
+            print('  llm %s HTTP %s %s' % (model, e.code, e.read()[:200]))
             if strict: shared_news.pause(20 if e.code == 429 else 5, _T0 + 200)
             else: time.sleep(20 if e.code == 429 else 5)
         except Exception as e:
@@ -107,7 +107,7 @@ def do_news_media():
         if nm_key(keep[n]) in cache:
             keep[n]['_yi'] = cache[nm_key(keep[n])]
     todo = [n for n in en_idx if '_yi' not in keep[n]]
-    if todo and KEY:
+    if todo and KEY and llm_gate.due('titles', 360):
         tr = llm('Translate each English video title into natural Hasidic Yiddish (Hebrew script). '
                  'Return a JSON array of Yiddish strings, one per input, same order. JSON only.',
                  [keep[n]['t'] for n in todo], as_strs)
@@ -166,7 +166,9 @@ def do_roundup():
             if row and item.get('u') and item['u'] not in cache: cache[item['u']] = row
     todo = [i for i in fresh if i.get('u', '') not in cache]
     if sharing: print('shared-news: roundup fallback candidates=%d' % len(todo))
-    if todo and KEY:
+    if not sharing:
+        todo = sorted(todo, key=lambda i: -i.get('d', 0))[:20]
+    if todo and KEY and llm_gate.due('roundup', 60, quiet_utc=(6, 7, 8, 9)):
         def parse(arr, n):
             if not isinstance(arr, list) or len(arr) != n:
                 raise ValueError('bad len')

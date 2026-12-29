@@ -69,7 +69,7 @@ def strip_title(s):
     m = re.match(r'^\s*<b>([^<]{2,140})</b>\s*(<br\s*/?>)?', s)
     return s[m.end():] if m else s
 
-def llm(system, items, tries_per_model=3):
+def llm(system, items, tries_per_model=1):
     payload_items = '\n'.join('[%d] %s' % (i + 1, t) for i, t in enumerate(items))
     body = {
         'max_tokens': 8192,
@@ -79,7 +79,7 @@ def llm(system, items, tries_per_model=3):
             {'role': 'user', 'content': payload_items},
         ],
     }
-    for attempt in range(tries_per_model * len(MODELS)):
+    for attempt in range(min(2, tries_per_model * len(MODELS))):  # free daily quota: 2 tries max
         model = MODELS[attempt % len(MODELS)]
         body['model'] = model
         req = urllib.request.Request(

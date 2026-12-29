@@ -6,16 +6,16 @@
 Sources: simchaspot, collive, anash, matzav, chinfo (the set api/simx used).
 """
 import json, os, re, sys, time, hashlib, html, urllib.request, urllib.error, datetime
+import llm_gate
 import xml.etree.ElementTree as ET
 import email.utils
 
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; shtetele-bot)'}
 KEY = os.environ.get('OPENROUTER_API_KEY', '').strip()
 MODELS = [
-    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'google/gemma-4-31b-it:free',
+    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'google/gemma-4-26b-a4b-it:free',
-    'nvidia/nemotron-3.5-super-vl:free',
 ]
 FEEDS = {
     'simchaspot': 'https://simchaspot.com/feed/',
@@ -83,7 +83,7 @@ def llm_list(system, items, tries_per_model=2):
     body = {'max_tokens': 4096, 'temperature': 0.2,
             'messages': [{'role': 'system', 'content': system},
                          {'role': 'user', 'content': payload}]}
-    for attempt in range(tries_per_model * len(MODELS)):
+    for attempt in range(2):
         if time.time() - _T0 > 200:
             print('  llm budget spent, skipping')
             return None
@@ -103,7 +103,7 @@ def llm_list(system, items, tries_per_model=2):
                 raise ValueError('bad len')
             return [str(x).strip() for x in arr]
         except urllib.error.HTTPError as e:
-            print('  llm %s HTTP %s' % (model, e.code))
+            print('  llm %s HTTP %s %s' % (model, e.code, e.read()[:200]))
             time.sleep(20 if e.code == 429 else 5)
         except Exception as e:
             print('  llm %s err %s' % (model, str(e)[:80]))
@@ -143,7 +143,7 @@ def main():
         box = {'updated': 0, 'items': []}
     have = {i.get('id') for i in box.get('items', [])}
     new = [i for i in items if i['id'] not in have]
-    if new and KEY:
+    if new and KEY and llm_gate.due('simx', 360):
         lines = ['%s: %s (%s)' % (KIND_YI.get(i['k'], 'שמחה'), i['w'], i['p'] or '?')
                  for i in new[:15]]
         sys_prompt = ('You write one short Yiddish line (Hasidic Yiddish, Hebrew script) announcing each simcha. '

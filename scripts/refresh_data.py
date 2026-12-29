@@ -299,13 +299,22 @@ def do_news_top():
     if not fresh:
         print('news_top: no news items')
         return
-    if not KEY:
+    if not KEY and sharing:
         print('news_top: OPENROUTER_API_KEY missing, skipping')
         return
     have = {i.get('u', '').split('?')[0] for i in old.get('items', [])}
     todo = [i for i in fresh if i['u'].split('?')[0] not in have]
     new_items = []
-    if todo:
+    if todo and not sharing:
+        # same stories as the Yiddish round-up, so use its translation (saves the daily free quota)
+        ru = load('data/roundup.json', {})
+        byref = {y['ref'].split('?')[0]: y for y in ru.get('items_yi') or [] if y.get('ref')}
+        for src in todo:
+            y = byref.get(src['u'].split('?')[0])
+            if y and y.get('h'):
+                new_items.append({'s': src['s'], 'sn': SN.get(src['s'], ''), 'u': src['u'],
+                                  'd': src['d'], 't': y['h'], 'h': src.get('t', ''), 'sum': y.get('t', '')})
+    elif todo:
         lines = ['%s || %s' % (i.get('t', ''), (i.get('x') or '')[:300]) for i in todo]
         joined = shared_news.overlap(news['items'], todo, load('data/roundup.json', {}), NOW_MS) if sharing else set()
         ids = {n for n, item in enumerate(todo, 1) if shared_news.revision(item) in joined}
