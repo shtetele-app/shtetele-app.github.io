@@ -527,7 +527,7 @@ async function renderLev() {
   view.innerHTML = `<div class="xbox">${tabs}${lvChips}${itS.length ? itS.map((x) => `<div class="xcard lev"><div class="xn" dir="rtl">${esc(x.name)}${x.age ? ` <small>(${esc(x.age)})</small>` : ''}</div>${x.title ? `<div class="xs" dir="rtl">${esc(x.title)}</div>` : ''}${x.town ? `<div class="xs">📍 ${esc(x.town)}</div>` : ''}
     ${row('🕯️ ' + L('לוויה', 'Levaya'), [x.levaya && x.levaya.date, x.levaya && x.levaya.time, x.levaya && x.levaya.place].filter(Boolean).join(' · '))}${row('⚱ ' + L('קבורה', 'Kevura'), typeof x.kevura === 'object' && x.kevura ? [x.kevura.date, x.kevura.time, x.kevura.place, x.kevura.addr].filter(Boolean).join(' · ') : x.kevura)}
     ${shivaTxt(x) ? row('🏠 ' + L('שבעה', 'Shiva'), shivaTxt(x)) : ''}
-    ${x.summary ? `<p class="xp" dir="rtl">${esc(x.summary)}</p>` : ''}<div class="xm">${L('מקור', 'Source')}: ${esc(x.source || '')}</div></div>`).join('') : `<p class="empty">${L('יעצט קיין לוויות נישט', 'No levayos right now')}</p>`}</div>`;
+    ${x.summary ? `<p class="xp" dir="rtl">${esc(x.summary)}</p>` : ''}<div class="xm">${L('מקור', 'Source')}: ${esc(x.source || '')}</div></div>`).join('') : `<p class="empty">${L('יעצט נישטא קיין לוויות', 'No levayos right now')}</p>`}</div>`;
 }
 view.addEventListener('click', (e) => { const c = e.target.closest('[data-leva]'); if (!c || route[0] !== 'lev') return; LEVA = c.dataset.leva; renderLev(); }); /*v336ar*/
 view.addEventListener('click', (e) => { const b = e.target.closest('[data-levtab]'); if (!b || route[0] !== 'lev') return; location.replace(b.dataset.levtab === 'nichum' ? '#/lev/nichum' : '#/lev'); });
@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 376;
+const APPV = 377;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -1455,10 +1455,10 @@ async function renderKM() {
   const nf = newsAudio && newsAudio.yi; const kl = its[0]; const isNew = kl && kl.d > kmSeen; const nw = newerStories(kl);
   const pic = (x) => '<span class="ph kmart">' + (showImg ? bulImg(x, 'bulimg') : '<img src="/icons/icon-192.png" alt="">') + '<i>🔊</i></span>';
   const story = (x, n) => `<div class="kmst"><button class="kmpic" data-kmrec="${n}">${showImg && x.im ? `<img loading="lazy" src="${esc(x.im)}" alt="" onerror="this.remove()">` : ''}<span class="kmov"><b dir="auto">${esc(x.T)}</b><small>🎙 ${L('דריקט צו הערן', 'Tap to listen')}${x.len ? ' · ' + mmss(x.len) : ''} · ${esc(ago(x.d))}</small></span><span class="kmplayic">▶</span></button>${x.mv ? `<button class="kmvid" data-kmvid="${n}">🎬 ${L('ווידעא פון דעם', 'Video of this')}</button>` : ''}</div>`;
-  view.innerHTML = `${kl && showImg ? `<button class="kmhero" id="kmplay2">${bulImg(kl, 'kmheroimg')}<span class="kmherot"><b>🔊 נייעס בולעטין · ${hhm(kl.d)}</b><small>${esc(ago(kl.d))} · ${L('דריקט צו הערן', 'Tap to listen')}</small></span><span class="kmplayic">▶</span></button>` : ''}<button class="kmbig${isNew ? ' new' : ''}" id="kmplay"><span class="ic">🔊</span><span class="tx"><b>${isNew ? '🆕 ' : ''}הערט דעם לעצטן בולעטין</b><small>${kl ? hhm(kl.d) + ' · ' + esc(ago(kl.d)) + ' · ' + kl.n + L(' טיילן', ' parts') + (nw.length ? ' · דערנאך ' + nw.length + ' נייעס 🎙' : '') : '…'}</small></span><span class="go">▶</span></button>
+  view.innerHTML = `${kl && showImg ? `<button class="kmhero" id="kmplay2">${bulImg(kl, 'kmheroimg')}<span class="kmherot"><b>🔊 נייעס בולעטין · ${hhm(kl.d)}</b><small>${esc(ago(kl.d))} · ${L('דריקט צו הערן', 'Tap to listen')}</small></span><span class="kmplayic">▶</span></button>` : ''}<button class="kmbig${isNew ? ' new' : ''}" id="kmplay"><span class="ic">🔊</span><span class="tx"><b>${isNew ? '🆕 ' : ''}הערט דעם לעצטן בולעטין</b><small>${kl ? hhm(kl.d) + ' · ' + esc(ago(kl.d)) + ' · ' + kl.n + (kl.n === 1 ? L(' טייל', ' part') : L(' טיילן', ' parts')) + (nw.length ? ' · דערנאך ' + nw.length + ' נייעס 🎙' : '') : '…'}</small></span><span class="go">▶</span></button>
     ${rec.length ? `<div class="sech">🎙 ${L('נייעס צום הערן — דריקט אויף א נייעס', 'News to hear — tap a story')}</div><div class="kmgrid">${rec.map(story).join('')}</div>` : (data.news ? '' : '<div class="skel"></div>'.repeat(3))}
     ${nf ? `<button class="kmbig" id="newsaudio" style="background:var(--gold)"><span class="ic">🎙</span><span class="tx"><b>${esc(nf.title || 'היינטיגע נייעס')}</b><small>${esc(ago(Date.parse(newsAudio.updated)))}${nf.dur ? ' · ' + mmss(nf.dur) : ''}</small></span><span class="go">▶</span></button>` : ''}
-    ${its.length > 1 ? `<div class="sech">פריערדיגע בולעטינס</div><div class="items">${its.slice(1, 12).map((x, n) => `<div class="it"><button class="open" data-km="${n + 1}"><span class="th">${pic(x)}<span class="len">▶</span></span><span class="tx"><span class="t">נייעס בולעטין · ${hhm(x.d)}</span><span class="m">${esc(ago(x.d))} · ${x.n} טיילן</span></span></button></div>`).join('')}</div>` : ''}
+    ${its.length > 1 ? `<div class="sech">פריערדיגע בולעטינס</div><div class="items">${its.slice(1, 12).map((x, n) => `<div class="it"><button class="open" data-km="${n + 1}"><span class="th">${pic(x)}<span class="len">▶</span></span><span class="tx"><span class="t">נייעס בולעטין · ${hhm(x.d)}</span><span class="m">${esc(ago(x.d))} · ${x.n} ${x.n === 1 ? 'טייל' : 'טיילן'}</span></span></button></div>`).join('')}</div>` : ''}
     ${iv.length ? `<div class="sech">🎤 אינטערוויוס און שמועסן</div><div class="items">${iv.map((i, n) => rowHTML(i, n)).join('')}</div>` : ''}
     ${vid.length ? `<div class="sech">📺 ווידעאס</div><div class="items">${vid.map((i, n) => rowHTML(i, n + iv.length)).join('')}</div>` : ''}
     <p class="znote">א נייער בולעטין קומט ארויף עטליכע מאל א טאג (בערך יעדע 1–3 שעה). די אפ טשעקט יעדע ${refreshMin} מינוט און ווייזט 🆕 ווען א נייער קומט אן.</p>
@@ -3383,7 +3383,7 @@ async function renderSiddur() {
   setHead(L('תפילה', 'Tefillah'));
   const idx = await sidIdx(); if (route[0] !== 'siddur' || route[1]) return;
   const n = nowTefila();
-  const box = (g) => `<button class="box${g.id === n.id ? ' now' : ''}" data-sid="${g.id}"><span class="bi">${g.ic}</span><b>${esc(L(g.yi, g.en))}</b><small>${g.parts.length} ${L('טיילן', 'parts')}</small></button>`;
+  const box = (g) => `<button class="box${g.id === n.id ? ' now' : ''}" data-sid="${g.id}"><span class="bi">${g.ic}</span><b>${esc(L(g.yi, g.en))}</b><small>${g.parts.length} ${g.parts.length === 1 ? L('טייל', 'part') : L('טיילן', 'parts')}</small></button>`;
   view.innerHTML = searchBox('sq', L('זוכט א תפילה… (למשל: אשרי, עלינו, בענטשן)', 'Search a prayer… (e.g. Ashrei, Aleinu)'), '') + `<div id="sres" class="sres"></div><button class="nowbtn" data-sid="${n.id}"><span class="ic">🙏</span><span><small>${L('יעצט איז די צייט פאר', "It's time for")}</small><b>${esc(L(n.yi, n.en))}</b></span></button>
     ${n.alt ? `<button class="more2" data-sid="${n.alt.id}" style="margin:-4px 0 14px">${esc(L(n.alt.yi, n.alt.en))}</button>` : ''}
     <div id="krtile"></div>

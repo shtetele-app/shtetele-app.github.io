@@ -135,8 +135,8 @@
     if (f.o === f.d) { S.res = { err: T('"פון וואו" און "וואוהין" זענען דאס זעלבע.', 'From and To are the same.'), list: [], month: [] }; return redraw(); }
     localStorage.setItem('tl_o', f.o); localStorage.setItem('tl_d', f.d); S.res = { loading: 1 }; redraw();
     var u = '/api/fl?o=' + f.o + '&d=' + f.d + '&d1=' + f.d1 + (f.ow ? '' : '&d2=' + f.d2);
-    fetch(u).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).then(function (j) {
-      if (!j || !j.ok) { S.res = { err: j && j.msg === 'no key' ? T('פרייזן-סערטש ארבעט נאך נישט אויף דעם וועבסייט.', 'The price search is not set up on this site yet.') : T('די פרייזן ענטפערן נישט יעצט. פרובירט נאכאמאל אין א מינוט.', 'Prices are not answering now. Try again in a minute.'), list: [], month: [] }; }
+    fetch(u).then(function (r) { if (r.status === 404) return { ok: false, msg: 'no key' }; return r.json().catch(function () { return { ok: false }; }); }).then(function (j) {
+      if (!j || !j.ok) { S.res = { err: j && j.msg === 'no key' ? T('די פלייט-סערטש ארבעט נאך נישט אויף דעם וועבסייט.', 'Flight search does not work on this site yet.') : T('די פרייזן ענטפערן נישט יעצט. פרובירט נאכאמאל אין א מינוט.', 'Prices are not answering now. Try again in a minute.'), list: [], month: [] }; }
       else S.res = { list: j.list || [], month: j.month || [], at: j.at }; redraw(); }).catch(function () { S.res = { err: T('קיין קאנעקשן? פרובירט נאכאמאל.', 'No internet? Try again.'), list: [], month: [] }; redraw(); }); }
   function redraw() { var el = document.getElementById('tlres'); if (el) el.innerHTML = S.tab === 'ht' ? hResHtml() : resHtml(); else draw(); }
 
