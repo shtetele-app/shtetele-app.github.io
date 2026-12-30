@@ -285,6 +285,7 @@
     if (more) h += `<button class="ck-more" data-rgo="${more}">${yi() ? 'ווייזט אלע ›' : 'Show all ›'}</button>`;
     if (a.link === 'set') h += `<button class="ck-more" data-rgo="set">⚙️ ${yi() ? 'סעטינגס' : 'Settings'}</button>`;
     
+    if (a.ai) h += `<p class="rc-note">${yi() ? '🤖 א קאמפיוטער האט אויסגעקליבן — קען האבן טעותים.' : '🤖 Computer answer — it can make mistakes.'}</p>`;
     return `<div class="ck-a${a.ai ? ' ck-ai' : ''}">${h}</div>`;
   }
   const SUG = { yi: ['וואס קען איך מאכן מיט הינדל און קארטאפל?', 'א פארעוו דעזערט פאר שבת', 'וואס נעמט מען אנשטאט פוטער?', 'ווי לאנג באקט מען א חלה?', 'טשאלנט פאר 20 מענטשן', 'אידעען פאר ראש השנה', 'א שנעלע נאכטמאל'], en: ['What can I make with chicken and potatoes?', 'A pareve dessert for Shabbos', 'What can I use instead of butter?', 'How long do I bake challah?', 'Cholent for 20 people', 'Ideas for Rosh Hashana', 'A quick supper'] };
@@ -302,10 +303,9 @@
     const l = document.getElementById('ckl'); if (l && cookLog.length) l.lastElementChild && l.lastElementChild.scrollIntoView({ block: 'nearest' });
     loadCook().catch(() => {});
   }
-  // v241b (root steer 17:1x): the 👨‍🍳 cook = the recipe book's instant answer first, then — for anything the book's rules can't answer clearly
-  // (free-form, "what can I make with X, Y and Z", combining or adapting recipes) — the AI cook on Tab's computer (shtetl-cook relay; same
-  // model the news loops use; kosher / ask-your-rav / no-medical rules + the matching recipes as context). Asleep / Shabbos / slow = the book's answer stands.
-  const COOK_AI = 'https://shtetl-cook.sites.tab.bot/ask';
+  // The 👨‍🍳 cook = the recipe book's instant answer first, then — for anything the book's rules can't answer clearly — our own AI helper
+  // (Cloudflare Worker shtetele-helper, free tier): Yiddish gets recipe picks, English gets a short computer answer. Slow / over the daily limit = the book's answer stands.
+  const COOK_AI = 'https://shtetele-helper.sechel-ai.workers.dev/ask';
   const wc = (q) => q.trim().split(/\s+/).length;
   function needsAI(a, q) {
     if (!a || ['tref', 'mix', 'med', 'sub', 'time', 'serve', 'kindq'].includes(a.kind)) return false;

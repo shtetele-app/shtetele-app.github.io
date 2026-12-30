@@ -614,7 +614,7 @@
       try {
         const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 30000);
         const sks = sk.filter((s) => R.skills.includes(s.id)).map((s) => s.en);
-        const r = await fetch('https://shtetl-cook.sites.tab.bot/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ mode: 'resume', lang: 'en', q: 'resume', cv: Object.assign({}, R, { skills: sks, goal: (jobOf(R.goalj) || typeOf(R.goal) || {}).en || '' }) }) });
+        const r = await fetch('https://shtetele-helper.sechel-ai.workers.dev/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ mode: 'resume', lang: 'en', q: 'resume', cv: Object.assign({}, R, { name: '', phone: '', email: '', skills: sks, langs: template().langs, learn: R.learn.map((l) => ({ where: l.where, when: l.when, what: ((K.learn_kinds || []).find((x) => x[0] === l.kind) || [])[3] || '' })), goal: (jobOf(R.goalj) || typeOf(R.goal) || {}).en || '' }) }) });
         clearTimeout(tm); const j = await r.json().catch(() => ({}));
         if (r.ok && j.cv && j.cv.summary) { cv = j.cv; ai = true; }
       } catch (e) {}
