@@ -4,7 +4,7 @@
    Own module and data (site/arbet/), loaded on first use like the recipe book. Word audio: recorded MALE English/Spanish voice only; never a Yiddish voice. */
 (function () {
   const BASE = '/arbet/';
-  const JAPI = /(^|\.)shtetl\.sites\.tab\.bot$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://shtetl.sites.tab.bot'; // one shared job board for every copy (finisher ddf5e006)
+  const JAPI = 'https://shtetele-board.sechel-ai.workers.dev'; // Shtetele's own job board and road reports (free Worker)
   const jfetch = (p, o) => fetch(JAPI + p, o).catch((e) => (JAPI ? fetch(p, o) : Promise.reject(e)));
   let C = null; const DATA = {}; const LOADING = {};
   const S = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem('arb_' + k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem('arb_' + k, JSON.stringify(v)); } catch (e) {} } };

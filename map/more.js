@@ -6,7 +6,7 @@
   function km(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); var h = x * x + Math.cos(a * r) * Math.cos(c * r) * y * y; return 12742 * Math.asin(Math.sqrt(h)); }
   function ago(ms) { var m = Math.max(0, Math.round(ms / 60000)); return m < 1 ? 'יעצט' : 'פאר ' + m + ' מינוט'; }
   /* v210: one shared list for all copies of the app — shtetl's store, straight from the phone (CORS); if that fails, this copy's own store */
-  var APIB = /(^|\.)shtetl\.sites\.tab\.bot$|^127\.|^localhost$/.test(location.hostname) ? '' : 'https://shtetl.sites.tab.bot';
+  var APIB = 'https://shtetele-board.sechel-ai.workers.dev'; // Shtetele's own job board and road reports (free Worker)
   function api(p, o) { if (!APIB) return fetch(p, o); return fetch(APIB + p, o).then(function (r) { if (r.ok || r.status === 429 || r.status === 400) return r; throw 0; }).catch(function () { return fetch(p, o); }); }
   function dev() { var d = localStorage.getItem('jm_dev'); if (!d || !/^[a-z0-9]{12,32}$/.test(d)) { d = ''; for (var i = 0; i < 20; i++) d += 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]; localStorage.setItem('jm_dev', d); } return d; }
   function viewBox() { var e = J.eng; if (!e) return null; var c = e.center(), z = e.zoom(), r = 78.27 * Math.cos(c.lat * Math.PI / 180) / Math.pow(2, z) * Math.max(innerWidth, innerHeight) * 0.75; var dl = r / 111, dn = r / (111 * Math.cos(c.lat * Math.PI / 180)); return { s: c.lat - dl, n: c.lat + dl, w: c.lng - dn, e: c.lng + dn, z: z }; }
