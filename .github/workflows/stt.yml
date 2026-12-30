@@ -1,0 +1,22 @@
+name: yiddish-stt-test
+on:
+  push:
+    branches: [stt-test]
+    paths: [t.py, .github/workflows/stt.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: pip install -q faster-whisper
+      - run: python t.py
+      - run: |
+          git config user.name stt-test
+          git config user.email stt-test@users.noreply.github.com
+          git add results.md
+          git commit -m results
+          git push
