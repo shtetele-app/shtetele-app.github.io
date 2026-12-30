@@ -105,7 +105,7 @@
     let sib = b._sec.boxes; if (b._sec.id.startsWith('hist_')) sib = IX().st.map((r) => r.b); const k = sib.indexOf(b); // v231: history goes on in TIME order, across chapters
     const nxb = k >= 0 && k < sib.length - 1 ? sib[k + 1] : (() => { const all = D.sections || []; let j = all.indexOf(b._sec); for (j++; j < all.length; j++) { if (all[j].boxes && all[j].boxes.length && !all[j].id.startsWith('hist_')) return all[j].boxes[0]; } return null; })(); /*v252n: the next piece, also across chapters*/
     C.view.innerHTML = `<div class="kn kn-art${b._sec.id === 'aid' ? ' kn-aid' : ''}">${b._sec.id === 'aid' ? AID911() : ''}${imgs[0] ? `<figure class="kn-hero"><img src="${E(SRC(imgs[0].src))}" alt=""><figcaption>${RN(cap(imgs[0]))}</figcaption></figure>` : ''}
-      <h2>${RN(t.title)}</h2>${PBTN(b)}
+      <h2>${RN(t.title)}</h2>${PBTN(b)}<div class="kn-ya"></div>
       <div class="kn-meta">${b.years && yr(b) ? `<span>🗓️ ${yi() ? 'יאר ' : ''}${E(yr(b))}</span>${b.years.secular && !yi() ? `<span>${E(b.years.secular)}</span>` : ''}` : ''}${RT(t)}</div>
       ${b.audio_en ? `<button class="kn-listen" data-klisten="${E(b.id)}">🔊 ${yi() ? 'הערן אויף ענגליש' : 'Listen'}</button><audio id="knaud" preload="none"></audio>` : ''}
       <p class="kn-sum">${RN(t.summary)}</p><div class="kn-body">${body}</div>
@@ -116,6 +116,7 @@
       ${imgs.length ? `<p class="kn-cred">📷 ${imgs.map((im) => `<a href="${E(im.source_url || '#')}" target="_blank" rel="noopener">${E((im.author || '').replace(/<[^>]*>/g, '') + ' · ' + (im.license || ''))}</a>`).join(' | ')}${imgs.some((im) => /(^|\.)wikimedia\.org\//.test((im.source_url || '').replace(/^https?:\/\//, '')) || /^https?:\/\/upload\.wikimedia\.org\//.test(im.src || '')) ? ' · Wikimedia Commons' : ''}</p>` : ''}
       ${b._sec.id.startsWith('hist_') && b.tags ? `<div class="kn-tags">${(b.tags.people || []).map((p) => `<button data-kgo="x/p/${encodeURIComponent(p.yi)}">👤 ${RN(yi() ? p.yi : p.en || p.yi)}</button>`).join('')}${(b.tags.places || []).map((p) => `<button data-kgo="x/l/${encodeURIComponent(p.yi)}">📍 ${E(yi() ? p.yi : p.en || p.yi)}</button>`).join('')}${b.tags.year_from ? `<button data-kgo="x/y/${b.tags.year_from}">📅 ${E(yi() ? GEM(b.tags.year_from) : b.tags.year_from)}</button>` : ''}</div>` : ''}
       <div class="kn-nav">${k > 0 ? `<button data-kgo="a/${E(sib[k - 1].id)}">‹ ${RN(T(sib[k - 1]).title)}</button>` : '<span></span>'}${k < sib.length - 1 ? `<button data-kgo="a/${E(sib[k + 1].id)}">${RN(T(sib[k + 1]).title)} ›</button>` : ''}</div>${nxb ? `<button class="kn-nextbig" data-kgo="a/${E(nxb.id)}"><b>${yi() ? 'ווייטער ◀' : 'Next ▶'}</b><small>${RN(T(nxb).title)}</small></button>` : ''}</div>`; /*v252n*/
+    if (yi() && window.YA) YA.mount(C.view.querySelector('.kn-ya'), b.id);
     try { if (b.audio_en && sessionStorage.getItem('kn_al') === b.id) { sessionStorage.removeItem('kn_al'); setTimeout(() => { const l = C.view.querySelector('[data-klisten]'); if (l && !l.classList.contains('on')) l.click(); }, 500); } } catch (e) {}
   }
 

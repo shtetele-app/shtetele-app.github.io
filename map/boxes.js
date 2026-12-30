@@ -25,6 +25,7 @@
   function tlDraw() { var E = TL.data[TL.i], p = $('tlp'); if (!p) return;
     p.querySelector('.tlt').innerHTML = '<b>' + esc(T(E.yi, E.en)) + '</b><small>' + yrs(E.y) + '</small>';
     p.querySelector('.tlx').textContent = T(E.tx_yi, E.tx_en);
+    if (!EN && window.YA) { var ya = p.querySelector('.tlya'); if (!ya) { ya = document.createElement('div'); ya.className = 'tlya'; p.querySelector('.tlx').before(ya); } YA.mount(ya, 'tl-' + E.id); }
     p.querySelector('.tlpl').innerHTML = E.pl.length ? E.pl.map(function (x, k) { return '<button type="button" class="tlpb" data-tlp="' + k + '">📍 ' + esc(T(x.yi, x.en)) + '</button>'; }).join('') : '<span class="tlno">' + T('קיין זיכערע ערטער — נאר וואס די תורה זאגט.', 'No certain places — only what the Torah tells.') + '</span>';
     var r = $('tlr'); if (r && +r.value !== TL.i) r.value = TL.i; $('tlprev').disabled = TL.i === 0; $('tlnext').disabled = TL.i === TL.data.length - 1;
     if (J.eng && J.eng.setMarks) J.eng.setMarks('tl', E.pl.map(function (x) { return { lat: x.lat, lon: x.lon, i: '📜', cls: 'tlm', r: x }; }), tlCard);
@@ -56,7 +57,7 @@
         p.querySelector('.tlclose').addEventListener('click', TL.close);
         p.addEventListener('click', function (e) { var b = e.target.closest('[data-tlp]'); if (!b) return; var x = TL.data[TL.i].pl[+b.dataset.tlp]; if (J.map) J.map.flyTo({ center: [x.lon, x.lat], zoom: 12, padding: { top: 60, bottom: Math.round(window.innerHeight * 0.48), left: 0, right: 0 }, essential: true }); tlCard(x); }); }
       p.hidden = false; tlDraw(); }).catch(function () { J.note(T('מ\'קען נישט לאדן די היסטאריע. פרובירט נאכאמאל.', 'Could not load the history. Try again.')); if (st) st.hidden = false; }); };
-  TL.close = function () { TL.on = false; document.body.classList.remove('tlmode'); calm(false); var p = $('tlp'); if (p) p.hidden = true; if (J.eng && J.eng.setMarks) J.eng.setMarks('tl', []); J.close(); if (window.NAV && NAV.start) NAV.start(); };
+  TL.close = function () { if (window.YA) YA.stop(); TL.on = false; document.body.classList.remove('tlmode'); calm(false); var p = $('tlp'); if (p) p.hidden = true; if (J.eng && J.eng.setMarks) J.eng.setMarks('tl', []); J.close(); if (window.NAV && NAV.start) NAV.start(); };
   window.TL = TL;
 
   /* ---------- CHABAD HOUSES (the user 2:58 PM): real OpenStreetMap data only ---------- */
