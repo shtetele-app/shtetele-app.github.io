@@ -93,7 +93,7 @@
   window.VS = { fold: fold, hit: hit, alt: alt, alts: alts, other: other, load: load, ready: function () { return !!P; } };
 
   // ================= 🎤 voice =================
-  var STT = 'https://shtetl-stt.sites.tab.bot/stt';
+  var STT = 'https://shtetele-helper.sechel-ai.workers.dev/stt';
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var EXTRA = '#tlo,#tld,#thw,input[data-vs]';
   var SKIP = 'input[data-novs],input[type=hidden]';
@@ -113,16 +113,18 @@
   function lang() { var l = localStorage.getItem('vs_lang2'); if (l === 'en' || l === 'yi') return l; return 'en'; } // v237: English is the default (the user); the toggle choice is remembered
   var T = {
     yi: { title: '🎤 זוכן מיטן קול', listen: 'הערט זיך צו…', say: 'זאגט וואס איר זוכט', work: 'שרייבט עס אויס…', done: '✓ פארטיג', cancel: 'צוריק', again: 'נאכאמאל', start: 'לאמיר אנהייבן', notnow: 'נישט יעצט',
-      ask: 'רעדט אריין וואס איר זוכט — אויף אידיש אדער ענגליש. דער טעלעפאן וועט פרעגן צו ניצן דעם מייק — דריקט „Allow“. מען הערט נאר ווען איר דריקט 🎤.',
+      soon: 'זוכן מיטן קול אויף אידיש קומט באלד. דערווייל שרייבט ביטע, אדער קלייבט English.', type: 'איך וועל שרייבן',
+      ask: 'רעדט אריין וואס איר זוכט — אויף ענגליש (אידיש קומט באלד). דער טעלעפאן וועט פרעגן צו ניצן דעם מייק — דריקט „Allow“. מען הערט נאר ווען איר דריקט 🎤.',
       blocked: 'דער מייק איז אויסגעמאכט פאר די אפ. מאכט אים אן: דריקט אויף 🔒 נעבן די אדרעס ← „Permissions“ ← „Microphone“ ← „Allow“, און פרובירט נאכאמאל. אדער שרייבט מיט די האנט.',
       nomic: 'מען געפינט נישט קיין מייק אויף דעם טעלעפאן. שרייבט ביטע.', nosup: 'דער בראוזער לאזט נישט רעדן דא. שרייבט ביטע.',
       none: 'איך האב גארנישט געהערט. דריקט „נאכאמאל“ און רעדט נענטער צום טעלעפאן.', down: 'דער סיסטעם ענטפערט יעצט נישט. פרובירט נאכאמאל אין א מינוט, אדער שרייבט.',
       busy: 'דער סיסטעם איז יעצט ביזי — פרובירט נאכאמאל.', shab: 'שבת — די אפ איז פארמאכט.', offline: 'קיין קאנעקשן יעצט. שרייבט ביטע.', slow: 'עס נעמט א ביסל לענגער…' },
     en: { title: '🎤 Search by voice', listen: 'Listening…', say: 'Say what you are looking for', work: 'Writing it out…', done: '✓ Done', cancel: 'Back', again: 'Again', start: "Let's start", notnow: 'Not now',
-      ask: 'Say what you are looking for — in Yiddish or English. Your phone will ask to allow the microphone — tap "Allow". It only listens when you tap 🎤.',
+      soon: 'Yiddish voice search is coming soon. For now please type, or pick English.', type: 'I will type',
+      ask: 'Say what you are looking for in English (Yiddish is coming soon). Your phone will ask to allow the microphone — tap "Allow". It only listens when you tap 🎤.',
       blocked: 'The microphone is blocked for this app. Tap 🔒 next to the address → Permissions → Microphone → Allow, then try again. Or type it.',
       nomic: 'No microphone found on this phone. Please type.', nosup: 'This browser cannot listen here. Please type.',
-      none: 'I did not hear anything. Tap "Again" and speak closer to the phone.', down: 'The Yiddish listener is not answering right now. Try again in a minute, or type.',
+      none: 'I did not hear anything. Tap "Again" and speak closer to the phone.', down: 'The listener is not answering right now. Try again in a minute, or type.',
       busy: 'The listener is busy — try again.', shab: 'Shabbos — the app is closed.', offline: 'No internet right now. Please type.', slow: 'Taking a little longer…' }
   };
   function W(k) { return (T[document.documentElement.dir === 'ltr' ? 'en' : 'yi'] || T.yi)[k]; }
@@ -209,6 +211,8 @@
     if (navigator.onLine === false) { cur = { inp: inp, lang: lang(), gen: 0 }; return fail('offline'); }
     var l = lang();
     cur = { inp: inp, lang: l, gen: (cur && cur.gen || 0) + 1 };
+    // Yiddish voice is not ready yet: say so and let the person type (English still works)
+    if (l === 'yi') return show('err', W('soon'), '<button type="button" class="vs-go" data-vsa="cancel">' + E(W('type')) + '</button>');
     if (l === 'en' && SR) return useSR(inp);
     return useRec(inp, l);
   }

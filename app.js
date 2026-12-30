@@ -604,7 +604,7 @@ view.addEventListener('click', (e) => {
 });
 
 
-const APPV = 396;
+const APPV = 397;
 // ---------- v142 (the user 1:13 AM Nov 2): ווידעאס = all Jewish videos (Kol Mevaser + Jewish YouTube channels + sites + music videos), by kind — data/videos.json (videos_make.py, every half hour; every picture vision-checked) ----------
 const VTABS = [['ppl', '👤', 'לויט מענטשן', 'By person'], ['news', '📰', 'נייעס', 'News'], ['mus', '🎵', 'מוזיק', 'Music'], ['sim', '🎉', 'שמחות', 'Simchas'], ['shiur', '📖', 'שיעורים', 'Shiurim'], ['int', '🏛️', 'אינטערעסאנט', 'Interesting']];
 let VD = null; let VDat = 0; let vdList = [];
@@ -4630,12 +4630,12 @@ aud.addEventListener('timeupdate', () => {
   window.scrollTo({ top: Math.max(0, top - 120 + span * (aud.currentTime / aud.duration)), behavior: 'smooth' });
 });
 // v51: English mode — the phone reads any text page aloud (Yiddish mode never uses the phone voice)
-const EN_READ_ROUTES = ['read', 't', 'settings', 'chok', 'zman', 'wx', 'place', 'mizrach', 'papers'];
+const EN_READ_ROUTES = ['read', 'b', 'c', 'bul', 'know', 'lev', 't', 'settings', 'chok', 'zman', 'wx', 'place', 'mizrach', 'papers'];
 let enUtt = null; let enRate = +store.get('enrate', 1) || 1;
 function enReadStop() { try { speechSynthesis.cancel(); } catch (e) {} enUtt = null; document.querySelectorAll('.enspk').forEach((x) => x.classList.remove('enspk')); const b = $('#enrgo'); if (b) b.textContent = '🔊'; const w0 = $('#enread'); if (w0) w0.classList.remove('on'); }
 function enReadText() { const v = view.cloneNode(true); v.querySelectorAll('button,input,select,textarea,script,style,.skel,svg').forEach((x) => x.remove()); return (v.innerText || '').replace(/\s+\n/g, '\n').trim(); }
 function enReadShow() {
-  let w = $('#enread'); const on = lang === 'en' && 'speechSynthesis' in window && EN_READ_ROUTES.includes(route[0] || '') && !(route[0] === 't' && !route[1]);
+  let w = $('#enread'); const on = lang === 'en' && 'speechSynthesis' in window && EN_READ_ROUTES.includes(route[0] || '') && !(route[0] === 'b' && !['news', 'tor'].includes(route[1])) && !(route[0] === 't' && !route[1]);
   if (!on) { if (w) { w.remove(); enReadStop(); } return; }
   if (w) return;
   w = document.createElement('div'); w.id = 'enread';
@@ -4648,7 +4648,7 @@ function enReadShow() {
     if (speechSynthesis.speaking && !speechSynthesis.paused) { speechSynthesis.pause(); e.target.textContent = '▶'; return; }
     if (speechSynthesis.paused) { speechSynthesis.resume(); e.target.textContent = '❚❚'; return; }
     try { stopMedia(); } catch (x) {}
-    const SEL = 'h1,h2,h3,h4,p,li,blockquote,.tileh,.numrow,.t,.x,.heb,.tl-heb,.card';
+    const SEL = 'h1,h2,h3,h4,summary,p,li,blockquote,.tileh,.numrow,.t,.x,.heb,.tl-heb,.card';
     let els = [...view.querySelectorAll(SEL)].filter((el) => !el.closest('button') && !el.querySelector(SEL) && (el.innerText || '').replace(/[\u0590-\u05FF]+/g, ' ').trim().length > 1);
     if (!els.length) els = [view];
     const queue = []; els.forEach((el) => split((el.innerText || '').replace(/[\u0590-\u05FF]+/g, ' ')).forEach((t) => queue.push([el, t]))); let k = 0;
