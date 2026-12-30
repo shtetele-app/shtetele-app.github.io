@@ -131,32 +131,18 @@
   }
   /* v234 (the user Nov 7 2026 7:11 PM: "from anywhere on earth how long the way takes with the traffic"; Williamsburg -> Boro Park is ~40 min at busy times).
      Every piece of the route gets the best number we really have, in this order:
-       LIVE  = a government road sensor read in the last 20 minutes: NYC DOT (as v227) + shtetl-traffic's /api/spd (NL NDW, Singapore LTA, France DIR,
-               Hong Kong TD, Finland Digitraffic, Victoria DTP) — all free open data that allows reuse;
+       LIVE  = a government road sensor read in the last 20 minutes: NYC DOT (as v227), straight from the city's open data;
        USUAL = the usual speed for that weekday + hour: NYC DOT 8-week medians (ny_typ.json) and MTA bus segment speeds on Brooklyn streets
                (bk_bus.json: ~500 m cells, how much slower the buses there go than at night, by weekday + hour, Jul-Sep 2026, data.ny.gov kufs-yh3x;
                used on street pieces only);
        ESTIMATE = everywhere else: the router's empty-road time x a slow-down for that local weekday + hour and road type, from the same NYC numbers
                (streets: the MTA Brooklyn curve; highways: the NYC DOT curve), softened to 60% outside the New York area. It is labelled "estimate".
      A planned trip later (nav "other day/time") never uses live readings. */
-  var WTB = window.WT_BASE || 'https://shtetl-traffic.sites.tab.bot';
-  var SPDBOX = [[3.2, 50.7, 7.3, 53.7], [103.55, 1.15, 104.1, 1.5], [-5.3, 41.3, 9.7, 51.2], [113.8, 22.15, 114.45, 22.6], [19, 59.5, 32, 70.2], [144.3, -38.5, 145.7, -37.4]];
   var CST = [0.94, 1.0, 1.0, 1.0, 1.0, 1.0, 0.95, 0.88, 0.83, 0.79, 0.76, 0.75, 0.72, 0.7, 0.69, 0.69, 0.7, 0.7, 0.71, 0.72, 0.75, 0.79, 0.82, 0.88, 0.96, 1.0, 1.0, 1.0, 1.0, 0.94, 0.82, 0.7, 0.66, 0.69, 0.69, 0.67, 0.65, 0.65, 0.62, 0.61, 0.61, 0.61, 0.66, 0.71, 0.75, 0.8, 0.85, 0.9, 0.96, 1.0, 1.0, 1.0, 1.0, 0.94, 0.8, 0.68, 0.64, 0.67, 0.67, 0.65, 0.64, 0.63, 0.6, 0.6, 0.6, 0.61, 0.66, 0.71, 0.75, 0.8, 0.84, 0.89, 0.96, 1.0, 1.0, 1.0, 1.0, 0.94, 0.8, 0.68, 0.65, 0.67, 0.67, 0.65, 0.63, 0.62, 0.6, 0.59, 0.59, 0.6, 0.65, 0.7, 0.74, 0.79, 0.83, 0.89, 0.95, 1.0, 1.0, 1.0, 1.0, 0.93, 0.81, 0.68, 0.65, 0.66, 0.66, 0.65, 0.63, 0.62, 0.6, 0.59, 0.59, 0.6, 0.65, 0.69, 0.73, 0.78, 0.82, 0.88, 0.9, 0.99, 1.0, 1.0, 1.0, 0.94, 0.82, 0.69, 0.66, 0.67, 0.66, 0.65, 0.62, 0.61, 0.6, 0.59, 0.59, 0.61, 0.64, 0.69, 0.71, 0.76, 0.8, 0.84, 0.9, 0.97, 1.0, 1.0, 1.0, 1.0, 0.93, 0.85, 0.81, 0.76, 0.73, 0.7, 0.69, 0.68, 0.67, 0.67, 0.67, 0.68, 0.69, 0.7, 0.71, 0.76, 0.79, 0.82], CHW = [0.96, 0.99, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.98, 0.94, 0.9, 0.89, 0.86, 0.84, 0.83, 0.82, 0.8, 0.82, 0.83, 0.88, 0.91, 0.95, 0.97, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.93, 0.84, 0.8, 0.84, 0.83, 0.89, 0.89, 0.9, 0.84, 0.79, 0.67, 0.66, 0.79, 0.88, 0.93, 0.95, 0.97, 0.98, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 0.94, 0.87, 0.79, 0.8, 0.82, 0.85, 0.9, 0.89, 0.84, 0.7, 0.62, 0.58, 0.66, 0.8, 0.9, 0.93, 0.96, 0.96, 0.99, 0.99, 1.0, 1.0, 1.0, 1.0, 0.93, 0.83, 0.78, 0.81, 0.84, 0.88, 0.89, 0.9, 0.8, 0.63, 0.6, 0.64, 0.69, 0.81, 0.91, 0.93, 0.95, 0.95, 0.97, 0.98, 1.0, 1.0, 1.0, 0.99, 0.91, 0.82, 0.74, 0.81, 0.83, 0.81, 0.88, 0.84, 0.75, 0.63, 0.61, 0.6, 0.67, 0.76, 0.87, 0.91, 0.94, 0.95, 0.96, 0.98, 0.99, 1.0, 1.0, 1.0, 0.93, 0.85, 0.85, 0.86, 0.88, 0.87, 0.81, 0.76, 0.68, 0.51, 0.51, 0.53, 0.65, 0.7, 0.83, 0.91, 0.92, 0.93, 0.96, 0.97, 0.98, 1.0, 1.0, 1.0, 1.0, 1.0, 0.97, 0.94, 0.93, 0.91, 0.88, 0.89, 0.81, 0.86, 0.83, 0.81, 0.8, 0.8, 0.83, 0.86, 0.91, 0.94]; /* speed vs night speed, [dow*24+hour], dow 0 = Sunday — streets (MTA Brooklyn) / highways (NYC DOT) */
   var BKB = { s: 40.56, n: 40.74, w: -74.05, e: -73.83 }, BK = null, BKP = null;
   function bk() { if (BK) return Promise.resolve(BK); if (BKP) return BKP;
     BKP = fetch('/map/data/bk_bus.json?v=234').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { BK = j; return j; }).catch(function () { BKP = null; return null; }); return BKP; }
-  function spdGet(bb) { /* one /api/spd call per <=3.5-degree chunk of the route */
-    var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ac) ac.abort(); }, 7000);
-    return fetch(WTB + '/api/spd?b=' + bb.map(function (x) { return x.toFixed(3); }).join(','), { credentials: 'omit', signal: ac ? ac.signal : undefined })
-      .then(function (r) { clearTimeout(to); if (!r.ok) throw 0; return r.json(); }).catch(function () { clearTimeout(to); return null; }); }
-  function spdAll(g) {
-    var ch = [], cur = null; g.forEach(function (c) { var x = c[0], y = c[1];
-      if (cur && Math.max(x, cur[2]) - Math.min(x, cur[0]) < 3.5 && Math.max(y, cur[3]) - Math.min(y, cur[1]) < 3.5) { cur[0] = Math.min(cur[0], x); cur[1] = Math.min(cur[1], y); cur[2] = Math.max(cur[2], x); cur[3] = Math.max(cur[3], y); }
-      else { cur = [x, y, x, y]; ch.push(cur); } });
-    ch = ch.map(function (b) { return [b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01]; }).filter(function (b) { return SPDBOX.some(function (s) { return b[0] < s[2] && b[2] > s[0] && b[1] < s[3] && b[3] > s[1]; }); }).slice(0, 4);
-    if (!ch.length) return Promise.resolve({ p: [], f: [] });
-    return Promise.all(ch.map(spdGet)).then(function (A) { var p = [], f = [];
-      A.forEach(function (j) { if (!j || !j.p) return; var off = f.length; (j.f || []).forEach(function (x) { f.push(x); }); j.p.forEach(function (q) { q[7] = (q[7] || 0) + off; p.push(q); }); }); return { p: p, f: f }; }); }
+  function spdAll() { return Promise.resolve({ p: [], f: [] }); } /* no outside-New York sensor feed now: those roads get the labelled estimate */
   /* a grid over the route's pieces, so thousands of road sensors can be matched fast on a phone */
   function grid(P) { var G = {}, C = 120; for (var i = 0; i < P.length - 1; i++) { var a = P[i], b = P[i + 1], x0 = Math.floor(Math.min(a[0], b[0]) / C), x1 = Math.floor(Math.max(a[0], b[0]) / C), y0 = Math.floor(Math.min(a[1], b[1]) / C), y1 = Math.floor(Math.max(a[1], b[1]) / C);
       for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) { var k = x + ':' + y; (G[k] || (G[k] = [])).push(i); } } return { G: G, C: C }; }

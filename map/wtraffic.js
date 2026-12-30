@@ -3,14 +3,14 @@
    their attribution and their tap-a-road lookups are removed; nothing is requested from any commercial traffic service.
    What stays: the world coverage colours (zoom < 6), the small source bar, "no live traffic here", and tap-a-road speed where a
    government feed gives one (NYC DOT speed lines drawn by travel.js); elsewhere a tap shows nothing. The gov layers stay in travel.js.
-   Shabbos: shtetl-traffic answers 403 to everything (/api/cfg, /countries.json), and then this layer simply shows nothing (no retry loop, no spinner). */
+   Country outlines: /map/countries.json (Natural Earth, public domain). No outside server of our own is needed here; Shabbos closing is the site's shab.js. */
 (function () {
   'use strict';
-  var BASE = window.WT_BASE || 'https://shtetl-traffic.sites.tab.bot';
+  var BASE = window.WT_BASE || '/map';
   var EN = !!window.MAPEN, K = 'jm_wtr';
   var GOV_SPEED = ['FI', 'HK'], GOV_INC = ['US', 'DE', 'ES', 'NZ']; // what Shtetele's own government layers (travel.js) already give
   var GOVA = { ny: [-75.6, 38.9, -73.0, 41.4, 'ניו יארק / ניו דזשערזי', 'New York / New Jersey', '511NY · NYC DOT'], fi: [19.0, 59.6, 31.7, 70.2, 'פינלאנד', 'Finland', 'Fintraffic'], de: [5.8, 47.2, 15.1, 55.1, 'דייטשלאנד (אויטאבאנען)', 'Germany (Autobahns)', 'Autobahn GmbH'], es: [-9.6, 35.8, 4.5, 43.9, 'שפאניע', 'Spain', 'DGT'], es2: [-18.4, 27.4, -13.2, 29.5, 'שפאניע', 'Spain', 'DGT'], hk: [113.8, 22.15, 114.45, 22.57, 'האנג קאנג', 'Hong Kong', 'HK Transport Dept'], nz: [165.8, -47.6, 179, -34, 'ניו זילאנד', 'New Zealand', 'NZTA'] };
-  var ETA_CREDIT = 'NYC DOT · MTA (data.ny.gov) · NDW (CC0) · DIR / Bison Futé (Licence Ouverte 2.0) · Transport Department, Hong Kong · Fintraffic / digitraffic.fi, CC BY 4.0 · Department of Transport and Planning, CC BY 4.0 · Contains information from LTA DataMall which is made available under the terms of the Singapore Open Data Licence version 1.0 (https://beta.data.gov.sg/open-data-license)'; /* v234 */
+  var ETA_CREDIT = 'NYC DOT · MTA (data.ny.gov)';
   var S = { on: false, cfg: null, closed: false, countries: null, cfgT: 0, ready: false, busy: false };
   function T(yi, en) { return EN ? en : yi; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -32,7 +32,7 @@
     m.addSource('wtr-cov', { type: 'geojson', data: S.countries }); m.addLayer({ id: 'wtr-cov', type: 'fill', source: 'wtr-cov', maxzoom: 6, paint: { 'fill-color': covExpr(), 'fill-opacity': 0.38, 'fill-outline-color': '#ffffff' } }, firstSymbol(m)); }
   function rmCov(m) { try { if (m.getLayer('wtr-cov')) m.removeLayer('wtr-cov'); if (m.getSource('wtr-cov')) m.removeSource('wtr-cov'); } catch (e) {} }
   function draw() { var m = M(); if (!m) return; if (!S.on || S.closed) { rmCov(m); bar(); return; } addCov(m); bar(); }
-  function loadCfg() { S.cfgT = Date.now(); return get('/api/cfg').then(function (j) { S.closed = false; S.cfg = j; }).catch(function () { if (!S.closed) S.cfg = S.cfg || {}; }); }
+  function loadCfg() { S.cfgT = Date.now(); S.cfg = S.cfg || {}; return Promise.resolve(); }
   function loadCountries() { if (S.countries || S.closed) return Promise.resolve(); return get('/countries.json').then(function (j) { S.countries = j; }).catch(function () {}); }
   function on() { if (S.busy) return; S.on = true; try { localStorage.setItem(K, '1'); } catch (e) {} S.busy = true;
     whenMap(function () { loadCfg().then(loadCountries).then(function () { S.busy = false; draw(); sheetStatus(); }); }); }
